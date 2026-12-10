@@ -57,6 +57,7 @@ label.l{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
 input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
 .dq{display:flex;gap:6px;margin-top:6px}.dq button{flex:1;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer}.dq button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}.dq button:focus-visible{outline:3px solid var(--acc)}
 .fx{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;cursor:pointer;font-size:15px}.fx input{width:22px;height:22px;accent-color:var(--acc)}
+.amt.sm input{font-size:26px}.amt.sm span{font-size:20px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btn{min-height:50px;border-radius:14px;border:0;font:700 17px inherit;font-family:inherit;cursor:pointer;padding:0 18px}
 .primary{background:var(--acc);color:#fff;width:100%;margin-top:18px}
@@ -143,12 +144,15 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       <label class="l" for="note">Wo / wofür?</label>
       <input class="t" id="note" list="notes" placeholder="z. B. Rewe, Töpferstudio">
       <datalist id="notes"></datalist>
+      <div id="subwrap" hidden><label class="l" for="sub">Welche Designclass?</label><input class="t" id="sub" list="sublist" placeholder="z. B. Pullover-Klasse"><datalist id="sublist"></datalist></div>
       <label class="l" id="catl">Kategorie</label>
       <div class="chips" id="cats" role="group" aria-labelledby="catl"></div>
       <div class="two">
         <div><div id="dwrap"><label class="l" for="date">Datum</label><input class="t" type="date" id="date"></div><div id="mwrap" hidden><label class="l" for="month">Monat</label><input class="t" type="month" id="month"></div><div class="dq" id="dqrow"><button type="button" data-dq="0">Heute</button><button type="button" data-dq="1">Gestern</button></div></div>
         <div><label class="l" id="payl">Zahlung</label><select class="t" id="pay" aria-labelledby="payl"></select></div>
       </div>
+      <div id="ppbox" hidden><label class="fx"><input type="checkbox" id="pp"><span>Über PayPal, Gebühr abziehen</span></label>
+        <div id="ppwrap" hidden><label class="l" for="net">Auf dem Konto angekommen</label><div class="amt sm"><input id="net" inputmode="decimal" placeholder="0,00" aria-label="Gutschrift in Euro"><span>€</span></div><p class="note" id="feeout">Oben den Bruttobetrag eintragen, hier was wirklich ankam.</p></div></div>
       <label class="fx"><input type="checkbox" id="fixed"><span>Fix · kommt jeden Monat wieder</span></label>
       <button class="btn primary" id="save" type="submit">Speichern</button>
       <div class="row" id="editrow" hidden><button class="btn ghost" type="button" id="cancel">Abbrechen</button><button class="btn danger" type="button" id="del">Löschen</button></div>
@@ -183,6 +187,8 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <div class="ylab" id="ylab"></div>
         <h2 class="sub" style="color:var(--ink)">Für die Steuererklärung</h2>
         <table class="taxt" id="taxt"></table>
+        <h2 class="sub" style="color:var(--ink)">Selbständig: Designclass &amp; Ravelry</h2>
+        <table class="taxt" id="biz"></table>
       </section>
       <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="copyfix" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
       <textarea id="csvbox" hidden readonly aria-label="CSV"></textarea>
@@ -196,9 +202,9 @@ const CATS=[
  {id:"food",n:"Supermarkt",c:"#f07d00"},{id:"eat",n:"Restaurant & Café",c:"#d99a00"},{id:"home",n:"Drogerie & Haushalt",c:"#a0522d"},
  {id:"hobby",n:"Freizeit & Hobby",c:"#b04fc4"},{id:"move",n:"Mobilität",c:"#37474f"},{id:"house",n:"Miete",c:"#7a5c48"},{id:"strom",n:"Strom",c:"#fdd835",k:"#3a2f00"},{id:"versich",n:"Versicherungen",c:"#b71c1c",tax:"Steuer: Kranken- und Pflegeversicherung, Haftpflicht, Unfall usw. gehören in die Anlage Vorsorgeaufwand."},
  {id:"health",n:"Gesundheit & Apotheke",c:"#e0475b"},{id:"cloth",n:"Kleidung",c:"#f06292"},{id:"gift",n:"Geschenke",c:"#c2185b"},
- {id:"abo",n:"Handy & Internet",c:"#6f42c1"},{id:"subs",n:"Abos",c:"#e040fb"},{id:"material",n:"Materialkosten",c:"#5c4b8a",tax:"Steuer: als Selbständige Betriebsausgaben (Anlage EÜR), als Angestellte Werbungskosten (Anlage N, Arbeitsmittel). Belege aufheben."},{id:"travel",n:"Reisen",c:"#ff7043"},{id:"etc",n:"Sonstiges",c:"#9e9e9e"},
+ {id:"abo",n:"Handy & Internet",c:"#6f42c1"},{id:"subs",n:"Abos",c:"#e040fb"},{id:"ravfee",n:"Ravelry-Gebühr",c:"#e5989b",biz:1,tax:"Steuer: Betriebsausgabe in der Anlage EÜR (Gebühren)."},{id:"ppfee",n:"PayPal-Gebühr",c:"#b08968",biz:1,tax:"Steuer: Betriebsausgabe in der Anlage EÜR (Gebühren). Wird automatisch aus Brutto minus Gutschrift berechnet."},{id:"material",n:"Materialkosten",c:"#5c4b8a",biz:1,tax:"Steuer: als Selbständige Betriebsausgaben (Anlage EÜR), als Angestellte Werbungskosten (Anlage N, Arbeitsmittel). Belege aufheben."},{id:"travel",n:"Reisen",c:"#ff7043"},{id:"etc",n:"Sonstiges",c:"#9e9e9e"},
  {id:"roundup",n:"Round-Up",c:"#0a8f6a",t:"sav"},{id:"plan",n:"Sparplan / ETF",c:"#13798f",t:"sav"},{id:"savings",n:"Sparkonto / Tagesgeld",c:"#3f9d3a",t:"sav"},{id:"pension",n:"Altersvorsorge",c:"#6b7f1a",t:"sav"},{id:"invest",n:"Einmal investiert",c:"#1b6e3a",t:"sav"},
- {id:"unterhalt",n:"Unterhalt",c:"#1f4fd0",t:"inc",tax:"Steuer: Anlage SO, Unterhaltsleistungen (Realsplitting). Versteuert wird nur der Betrag, den der Zahlende per Anlage U absetzt."},{id:"nachteil",n:"Nachteilsausgleich",c:"#5b8def",t:"inc",tax:"Ausgleich der Steuer-Nachteile aus dem Realsplitting. Gilt ebenfalls als Unterhaltsleistung; steuerlich zählt nur, was in Anlage U steht (Höchstbetrag)."},{id:"gehalt",n:"Gehalt",c:"#0d2f8a",t:"inc",tax:"Steuer: Anlage N (aus der Lohnsteuerbescheinigung)."},{id:"honorar",n:"Honorar / Selbständig",c:"#3949ab",t:"inc",tax:"Steuer: Anlage S bzw. G und EÜR, ggf. Umsatzsteuer."},{id:"kap",n:"Zinsen & Dividenden",c:"#29a3d9",t:"inc",tax:"Steuer: meist über die Bank abgegolten; Anlage KAP nur bei Bedarf."},{id:"erstatt",n:"Erstattungen",c:"#7986cb",t:"inc"},{id:"incetc",n:"Sonstige Einnahmen",c:"#90a4ae",t:"inc"}];
+ {id:"designclass",n:"Designclass",c:"#2e5bff",t:"inc",tax:"Steuer: Einnahmen aus selbständiger Arbeit, Anlage S und Anlage EÜR (Betriebseinnahmen). Bitte die Klasse angeben."},{id:"ravelry",n:"Ravelry",c:"#7c9cff",t:"inc",tax:"Steuer: Einnahmen aus Musterverkauf, Anlage EÜR (Betriebseinnahmen). Ravelry-Gebühren separat als Ausgabe eintragen."},{id:"unterhalt",n:"Unterhalt",c:"#1f4fd0",t:"inc",tax:"Steuer: Anlage SO, Unterhaltsleistungen (Realsplitting). Versteuert wird nur der Betrag, den der Zahlende per Anlage U absetzt."},{id:"nachteil",n:"Nachteilsausgleich",c:"#5b8def",t:"inc",tax:"Ausgleich der Steuer-Nachteile aus dem Realsplitting. Gilt ebenfalls als Unterhaltsleistung; steuerlich zählt nur, was in Anlage U steht (Höchstbetrag)."},{id:"gehalt",n:"Gehalt",c:"#0d2f8a",t:"inc",tax:"Steuer: Anlage N (aus der Lohnsteuerbescheinigung)."},{id:"honorar",n:"Honorar / Selbständig",c:"#3949ab",t:"inc",tax:"Steuer: Anlage S bzw. G und EÜR, ggf. Umsatzsteuer."},{id:"kap",n:"Zinsen & Dividenden",c:"#29a3d9",t:"inc",tax:"Steuer: meist über die Bank abgegolten; Anlage KAP nur bei Bedarf."},{id:"erstatt",n:"Erstattungen",c:"#7986cb",t:"inc"},{id:"incetc",n:"Sonstige Einnahmen",c:"#90a4ae",t:"inc"}];
 CATS.forEach(c=>{c.t=c.t||"exp"});
 const PAY=["Karte","Bar","Überweisung","PayPal"];const PAYMAP={"카드":"Karte","현금":"Bar","계좌이체":"Überweisung"};
 const KEYS=[[/rewe|aldi|lidl|edeka|penny|netto|kaufland|asia|bio/i,"food"],[/\bdm\b|rossmann|müller|ikea/i,"home"],[/\bdb\b|bvg|mvg|hvv|ticket|bahn|tank/i,"move"],[/apotheke|arzt|약국|병원/i,"health"],[/café|cafe|카페|restaurant|bäcker|식당/i,"eat"],[/netflix|spotify|claude|icloud|apple|youtube|disney|prime|chatgpt|abo/i,"subs"],[/handy|telekom|vodafone|o2/i,"abo"],[/도자기|töpfer|kurs|studio|kino|museum/i,"hobby"],[/round.?up|aufrund/i,"roundup"],[/sparplan|etf/i,"plan"],[/tagesgeld|sparkonto/i,"savings"],[/vattenfall|strom|e\.on|eon|tibber|ostrom/i,"strom"],[/gas|miete|stadtwerke|rundfunk|gez/i,"house"],[/versicherung|krankenkasse|\btk\b|aok|barmer|dak|haftpflicht/i,"versich"],[/deutschlandticket/i,"move"],[/internet|vodafone|telekom|1&1|o2/i,"abo"],[/unterhalt/i,"unterhalt"],[/nachteil/i,"nachteil"],[/gehalt|lohn/i,"gehalt"]];
@@ -219,17 +225,21 @@ let store=null,lastNew=null,undoData=null,toastT=null;
 // ---- storage: shared db (owner only) with local fallback
 const LS="haushalt.ledger.v1";
 const local={load(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return []}},save(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}};
-async function put(it){const body={date:it.date,amount:it.amount,cat:it.cat,note:it.note,pay:it.pay,fixed:!!it.fixed,type:cat(it.cat).t,created:it.created,updated:new Date().toISOString()};
+async function put(it){const body={date:it.date,amount:it.amount,cat:it.cat,note:it.note,pay:it.pay,fixed:!!it.fixed,type:cat(it.cat).t,created:it.created,updated:new Date().toISOString()};for(const k of ["sub","net","fee","parent","demo"])if(it[k]!==undefined&&it[k]!==""&&it[k]!==null)body[k]=it[k];
   if(store){await store.doc(it.id).set(body)}else{const a=local.load().filter(x=>x.id!==it.id);a.push({id:it.id,...body});local.save(a);items=a;render()}}
 async function remove(id){if(store){await store.doc(id).delete()}else{const a=local.load().filter(x=>x.id!==id);local.save(a);items=a;render()}}
 const newId=()=>"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 // ---- form
+function formUI(){$("subwrap").hidden=selCat!=="designclass";$("ppbox").hidden=selType!=="inc";$("ppwrap").hidden=selType!=="inc"||!$("pp").checked;feeCalc()}
+function feeCalc(){const b=parseAmt($("amount").value),n=parseAmt($("net").value);$("feeout").textContent=b&&n?(n>b?"Gutschrift ist größer als der Bruttobetrag.":"PayPal-Gebühr: "+eur(b-n)+" (wird als Ausgabe gespeichert)"):"Oben den Bruttobetrag eintragen, hier was wirklich ankam."}
+$("pp").addEventListener("change",formUI);$("net").addEventListener("input",feeCalc);$("amount").addEventListener("input",()=>{if(!$("ppwrap").hidden)feeCalc()});
 function renderChips(){
   document.querySelectorAll(".seg [data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===selType));
   $("eh").textContent=({exp:"Ausgabe",inc:"Einnahme",sav:"Sparen & Investieren"}[selType]+(editing?" bearbeiten":" eintragen"));
   {const tc=cat(selCat);$("taxhint").hidden=!(tc.t===selType&&tc.tax);$("taxhint").textContent=tc.tax||"";}
   $("cats").innerHTML=CATS.filter(c=>c.t===selType).map(c=>`<button type="button" class="chip" style="--c:${c.c};--k:${c.k||"#fff"}" data-c="${c.id}" aria-pressed="${c.id===selCat}"><i>${c.n[0]}</i>${c.n}</button>`).join("");
+  formUI();$("sublist").innerHTML=[...new Set(items.map(x=>x.sub).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join("");
   $("pay").innerHTML=PAY.map(p=>`<option${p===selPay?" selected":""}>${p}</option>`).join("");
 }
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b||b.dataset.t===selType)return;selType=b.dataset.t;selCat={sav:"roundup",inc:"unterhalt",exp:"food"}[selType];if(selType!=="exp")selPay="Überweisung";renderChips()});
@@ -240,12 +250,16 @@ $("note").addEventListener("input",e=>{const v=e.target.value.trim();if(!v)retur
   let c=prev?prev.cat:null;if(!c){for(const [re,id] of KEYS)if(re.test(v)){c=id;break}}
   if(c&&c!==selCat){selCat=c;selType=cat(c).t;renderChips()}});
 function parseAmt(s){s=String(s).trim().replace(/\s|€/g,"");if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");const v=Number(s);return isFinite(v)&&v>0?Math.round(v*100)/100:null}
-function resetForm(keep){const wasEdit=!!editing;editing=null;$("amount").value="";$("note").value="";$("fixed").checked=false;if(!keep||wasEdit)$("date").value=today();fixUI();dqSync();$("save").textContent="Speichern";$("editrow").hidden=true;renderChips();render()}
+function resetForm(keep){const wasEdit=!!editing;editing=null;$("amount").value="";$("note").value="";$("sub").value="";$("pp").checked=false;$("net").value="";$("fixed").checked=false;if(!keep||wasEdit)$("date").value=today();fixUI();dqSync();$("save").textContent="Speichern";$("editrow").hidden=true;renderChips();render()}
 $("f").addEventListener("submit",async e=>{e.preventDefault();
   const amount=parseAmt($("amount").value);if(!amount){$("msg").textContent="Bitte einen Betrag eingeben.";$("amount").focus();return}
   const it={id:editing?editing.id:newId(),date:$("fixed").checked?(($("month").value||today().slice(0,7))+"-01"):($("date").value||today()),amount,cat:selCat,note:$("note").value.trim().slice(0,120),pay:selPay,fixed:$("fixed").checked,created:editing?editing.created:new Date().toISOString()};
+  if(selCat==="designclass")it.sub=$("sub").value.trim().slice(0,80);
+  let fee=0;if(selType==="inc"&&$("pp").checked){const n=parseAmt($("net").value);if(!n||n>amount){$("msg").textContent="Bitte den Betrag eintragen, der auf dem Konto ankam (nicht mehr als brutto).";$("net").focus();return}it.net=n;fee=Math.round((amount-n)*100)/100;it.fee=fee;it.pay="PayPal"}
   $("save").disabled=true;
-  try{await put(it);lastNew=it.id;$("msg").textContent=(editing?"Geändert: ":"Gespeichert: ")+cat(it.cat).n+" "+eur(it.amount);
+  try{await put(it);const fid=it.id+"-fee";
+    if(fee>0)await put({id:fid,parent:it.id,date:it.date,amount:fee,cat:"ppfee",note:"PayPal-Gebühr: "+(it.sub||it.note||cat(it.cat).n),pay:"PayPal",fixed:false,created:it.created});
+    else if(items.some(x=>x.id===fid))await remove(fid);lastNew=it.id;$("msg").textContent=(editing?"Geändert: ":"Gespeichert: ")+cat(it.cat).n+" "+eur(it.amount);
     const [y,m]=it.date.split("-").map(Number);view={y,m};resetForm(true);$("amount").focus()}
   catch(err){$("msg").textContent=err&&err.code==="quota_exceeded"?"Speicher voll. Bitte alte Einträge exportieren und löschen.":"Speichern fehlgeschlagen. Bitte gleich noch einmal versuchen."}
   finally{$("save").disabled=false}});
@@ -256,18 +270,18 @@ function fixUI(){const f=$("fixed").checked;$("dwrap").hidden=f;$("dqrow").hidde
 $("fixed").addEventListener("change",()=>{if($("fixed").checked)$("month").value=($("date").value||today()).slice(0,7);fixUI()});
 $("cancel").addEventListener("click",()=>{resetForm();$("msg").textContent=""});
 $("del").addEventListener("click",async()=>{if(!editing)return;const it=editing;
-  try{await remove(it.id);undoData=it;resetForm();toast("Gelöscht: "+(it.note||cat(it.cat).n))}catch(e){$("msg").textContent="Löschen fehlgeschlagen."}});
+  try{const kids=items.filter(x=>x.parent===it.id);await remove(it.id);for(const k of kids)await remove(k.id);undoData=[it,...kids];resetForm();toast("Gelöscht: "+(it.note||cat(it.cat).n))}catch(e){$("msg").textContent="Löschen fehlgeschlagen."}});
 function edit(id){const it=items.find(x=>x.id===id);if(!it)return;editing=it;
-  $("amount").value=String(it.amount).replace(".",",");$("note").value=it.note||"";$("date").value=it.date;dqSync();selCat=it.cat;selType=typ(it);$("fixed").checked=!!it.fixed;if(it.fixed){$("month").value=it.date.slice(0,7);$("date").value=today()}fixUI();selPay=PAYMAP[it.pay]||it.pay||"Karte";renderChips();
+  $("amount").value=String(it.amount).replace(".",",");$("note").value=it.note||"";$("date").value=it.date;dqSync();selCat=it.cat;selType=typ(it);$("sub").value=it.sub||"";$("pp").checked=!!it.net;$("net").value=it.net?String(it.net).replace(".",","):"";$("fixed").checked=!!it.fixed;if(it.fixed){$("month").value=it.date.slice(0,7);$("date").value=today()}fixUI();selPay=PAYMAP[it.pay]||it.pay||"Karte";renderChips();
   $("save").textContent="Änderung speichern";$("editrow").hidden=false;renderChips();$("msg").textContent="";render();
   $("entry").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});$("amount").focus()}
-async function delItem(id){const it=items.find(x=>x.id===id);if(!it)return;try{await remove(id);if(editing&&editing.id===id)resetForm();undoData=it;toast("Gelöscht: "+(it.note||cat(it.cat).n)+" "+eur(it.amount))}catch(e){$("msg").textContent="Löschen fehlgeschlagen."}}
+async function delItem(id){const it=items.find(x=>x.id===id);if(!it)return;try{const kids=items.filter(x=>x.parent===id);await remove(id);for(const k of kids)await remove(k.id);if(editing&&editing.id===id)resetForm();undoData=[it,...kids];toast("Gelöscht: "+(it.note||cat(it.cat).n)+" "+eur(it.amount))}catch(e){$("msg").textContent="Löschen fehlgeschlagen."}}
 document.addEventListener("click",e=>{const x=e.target.closest(".xdel[data-del]");if(x){delItem(x.dataset.del);return}const b=e.target.closest(".li[data-id]");if(b)edit(b.dataset.id)});
 function toast(t){$("tmsg").textContent=t;$("toast").style.display="flex";clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").style.display="none";undoData=null},7000)}
-$("undo").addEventListener("click",async()=>{if(!undoData)return;const it=undoData;undoData=null;$("toast").style.display="none";try{await put(it)}catch(e){}});
+$("undo").addEventListener("click",async()=>{if(!undoData)return;const list=[].concat(undoData);undoData=null;$("toast").style.display="none";try{for(const it of list)await put(it)}catch(e){}});
 
 // ---- render
-function row(it){const c=cat(it.cat);return `<div class="lw ${typ(it)}"><button type="button" class="li${editing&&editing.id===it.id?" sel":""}${it.id===lastNew?" new":""}" data-id="${esc(it.id)}" style="--c:${c.c};--k:${c.k||"#fff"}"><i>${c.n[0]}</i><span class="d"><b>${esc(it.note||c.n)}</b><span>${it.demo?"<em class=\"demo\">Beispiel</em> ":""}${esc(c.n)}${it.pay?" · "+esc(PAYMAP[it.pay]||it.pay):""}</span></span><span class="num">${eur(it.amount)}</span></button><button type="button" class="xdel" data-del="${esc(it.id)}" aria-label="Löschen: ${esc(it.note||c.n)} ${eur(it.amount)}" title="Löschen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`}
+function row(it){const c=cat(it.cat);return `<div class="lw ${typ(it)}"><button type="button" class="li${editing&&editing.id===it.id?" sel":""}${it.id===lastNew?" new":""}" data-id="${esc(it.id)}" style="--c:${c.c};--k:${c.k||"#fff"}"><i>${c.n[0]}</i><span class="d"><b>${esc(it.note||c.n)}</b><span>${it.demo?"<em class=\"demo\">Beispiel</em> ":""}${esc(c.n)}${it.sub?" · "+esc(it.sub):""}${it.net?" · netto "+eur(it.net):""}${it.pay?" · "+esc(PAYMAP[it.pay]||it.pay):""}</span></span><span class="num">${eur(it.amount)}</span></button><button type="button" class="xdel" data-del="${esc(it.id)}" aria-label="Löschen: ${esc(it.note||c.n)} ${eur(it.amount)}" title="Löschen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`}
 function render(){
   const t=today();
   $("tdate").textContent=dlabel(t);
@@ -319,6 +333,12 @@ function render(){
   $("ylab").innerHTML=MN.map(n=>`<span>${n.slice(0,3)}</span>`).join("");
   const tx=CATS.filter(c=>c.tax).map(c=>({c,v:sum(yi.filter(x=>x.cat===c.id)),n:yi.filter(x=>x.cat===c.id).length})).filter(x=>x.v>0);
   $("taxt").innerHTML=tx.length?tx.map(x=>`<tr><td>${x.c.n} <small>${esc(x.c.tax)}</small></td><td class="num">${eur(x.v)}<small>${x.n} Einträge</small></td></tr>`).join(""):`<tr><td>Noch keine steuerrelevanten Einträge.</td><td></td></tr>`;
+  {const inc=yi.filter(x=>x.cat==="designclass"||x.cat==="ravelry");const cls=[...new Set(yi.filter(x=>x.cat==="designclass").map(x=>x.sub||"ohne Angabe"))];
+   const r=(l,v,n,b)=>`<tr${b?' style="font-weight:800"':""}><td>${l}${n!==undefined?` <small>${n} Einträge</small>`:""}</td><td class="num">${eur(v)}</td></tr>`;
+   const dc=cls.map(k=>{const a=yi.filter(x=>x.cat==="designclass"&&(x.sub||"ohne Angabe")===k);return r("Designclass: "+esc(k),sum(a),a.length)});
+   const rv=yi.filter(x=>x.cat==="ravelry");const E=sum(inc);
+   const fees=["ravfee","ppfee","material"].map(id=>{const a=yi.filter(x=>x.cat===id);return [cat(id).n,sum(a),a.length]});const A=fees.reduce((s,f)=>s+f[1],0);
+   $("biz").innerHTML=(E||A)?dc.join("")+(rv.length?r("Ravelry",sum(rv),rv.length):"")+r("Betriebseinnahmen (brutto)",E,undefined,1)+fees.filter(f=>f[1]).map(f=>r("− "+f[0],f[1],f[2])).join("")+r("Betriebsausgaben",A,undefined,1)+r("Gewinn vor Steuern",E-A,undefined,1)+`<tr><td colspan="2"><small>Für Anlage S und Anlage EÜR. Weitere Ausgaben (z. B. Software, Fachliteratur) hier noch nicht enthalten.</small></td></tr>`:`<tr><td>Noch keine Einnahmen aus Designclass oder Ravelry in diesem Jahr.</td><td></td></tr>`}
   const nd=items.filter(x=>x.demo).length;$("clrdemo").hidden=!nd;$("clrdemo").textContent="Beispieldaten löschen ("+nd+")";
 }
 let copyList=[];
