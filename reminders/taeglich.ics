@@ -26,12 +26,12 @@ DTSTAMP:20261211T000000Z
 DTSTART;TZID=Europe/Berlin:20261211T203000
 DURATION:PT10M
 RRULE:FREQ=DAILY
-SUMMARY:Mümo fragt: Heute schon eingetragen?
+SUMMARY:Moki fragt: Heute schon eingetragen?
 DESCRIPTION:Kurz die Ausgaben von heute eintragen.\nhttps://heepark-apps.github.io/haushalt/
 URL:https://heepark-apps.github.io/haushalt/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mümo fragt: Heute schon eingetragen?
+DESCRIPTION:Moki fragt: Heute schon eingetragen?
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT

@@ -26,12 +26,12 @@ DTSTAMP:20261211T000000Z
 DTSTART;TZID=Europe/Berlin:20261213T190000
 DURATION:PT10M
 RRULE:FREQ=WEEKLY;BYDAY=SU
-SUMMARY:Mümo: Zeit für den Wochenrückblick
+SUMMARY:Moki: Zeit für den Wochenrückblick
 DESCRIPTION:Woche durchsehen: fehlt etwas? Round-Ups und PayPal prüfen.\nhttps://heepark-apps.github.io/haushalt/
 URL:https://heepark-apps.github.io/haushalt/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mümo: Zeit für den Wochenrückblick
+DESCRIPTION:Moki: Zeit für den Wochenrückblick
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
