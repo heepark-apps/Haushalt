@@ -64,6 +64,8 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 @media(prefers-reduced-motion:reduce){.kn svg{animation:none}}
 .bubbles .nudge{position:relative}.bubbles .nudge:first-child::before{content:"";position:absolute;left:-9px;top:22px;border:8px solid transparent;border-right-color:color-mix(in srgb,var(--band) 40%,var(--bg));border-left:0}
 .nudge{border-radius:14px;padding:12px 14px;margin-bottom:12px;background:color-mix(in srgb,var(--band) 10%,var(--bg));border:1.5px solid color-mix(in srgb,var(--band) 40%,var(--bg))}.nudge b{display:block;margin-bottom:2px}.nudge .row{margin-top:8px}.nudge .btn{min-height:40px;font-size:14px;padding:0 12px;flex:none}
+.irow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.irow .num{font-weight:800}.irow select{grid-column:2/4;min-height:40px;padding:6px 10px}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.irow.dup{opacity:.55}.irow .tag{font-size:12px;font-weight:700;color:var(--acc)}
+.ihead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 4px}.ihead b{font-size:16px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btn{min-height:50px;border-radius:14px;border:0;font:700 17px inherit;font-family:inherit;cursor:pointer;padding:0 18px}
 .primary{background:var(--acc);color:#fff;width:100%;margin-top:18px}
@@ -208,6 +210,12 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <button class="btn primary" id="ics" type="button">Zum Kalender hinzufügen</button>
         <p class="note">Klappt das nicht, diese Links in Safari öffnen: <a href="reminders/taeglich.ics">täglich 20:30</a> · <a href="reminders/woechentlich.ics">sonntags 19:00</a> · <a href="reminders/monatlich.ics">am 3. um 19:00</a></p>
       </section>
+      <section class="yr" aria-labelledby="ih">
+        <h2 id="ih">Kontoauszug importieren</h2>
+        <p class="note" style="margin-top:0">CSV-Datei von N26, Trade Republic oder PayPal wählen. Die App erkennt das Format, schlägt Kategorien vor und markiert Einträge, die schon da sind.</p>
+        <label class="btn primary" style="display:grid;place-items:center">CSV-Datei wählen<input type="file" id="csvin" accept=".csv,text/csv,text/plain" hidden></label>
+        <div id="imp"></div>
+      </section>
       <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="copyfix" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
       <textarea id="csvbox" hidden readonly aria-label="CSV"></textarea>
     </section>
@@ -243,7 +251,7 @@ let store=null,lastNew=null,undoData=null,toastT=null;
 // ---- storage: shared db (owner only) with local fallback
 const LS="haushalt.ledger.v1";
 const local={load(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return []}},save(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}};
-async function put(it){const body={date:it.date,amount:it.amount,cat:it.cat,note:it.note,pay:it.pay,fixed:!!it.fixed,type:cat(it.cat).t,created:it.created,updated:new Date().toISOString()};for(const k of ["sub","net","fee","parent","demo"])if(it[k]!==undefined&&it[k]!==""&&it[k]!==null)body[k]=it[k];
+async function put(it){const body={date:it.date,amount:it.amount,cat:it.cat,note:it.note,pay:it.pay,fixed:!!it.fixed,type:cat(it.cat).t,created:it.created,updated:new Date().toISOString()};for(const k of ["sub","net","fee","parent","demo","ikey"])if(it[k]!==undefined&&it[k]!==""&&it[k]!==null)body[k]=it[k];
   if(store){await store.doc(it.id).set(body)}else{const a=local.load().filter(x=>x.id!==it.id);a.push({id:it.id,...body});local.save(a);items=a;render()}}
 async function remove(id){if(store){await store.doc(id).delete()}else{const a=local.load().filter(x=>x.id!==id);local.save(a);items=a;render()}}
 const newId=()=>"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -379,6 +387,52 @@ $("csv").addEventListener("click",async()=>{
   dl("haushalt-"+today()+".csv",csv,"text/csv");
 });
 
+// ---- CSV import (N26, Trade Republic, PayPal, other banks)
+function parseCSV(t){t=t.replace(/^\ufeff/,"");const first=t.split(/\r?\n/)[0]||"";const d=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":(first.match(/\t/g)||[]).length>(first.match(/,/g)||[]).length?"\t":",";
+  const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===d){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.some(x=>x.trim()!==""))rows.push(row);row=[]}else f+=c}
+  row.push(f);if(row.some(x=>x.trim()!==""))rows.push(row);return rows}
+function pDate(v){v=String(v||"").trim();let m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+"-"+m[2]+"-"+m[3];m=v.match(/^(\d{1,2})[./](\d{1,2})[./](\d{2,4})/);if(m){const y=m[3].length===2?"20"+m[3]:m[3];return y+"-"+pad(m[2])+"-"+pad(m[1])}return null}
+function pNum(v){v=String(v||"").trim().replace(/\s|€|EUR/g,"");if(!v)return null;if(/,\d+$/.test(v)&&!/\.\d+$/.test(v))v=v.replace(/\./g,"").replace(",",".");else v=v.replace(/,/g,"");const n=Number(v);return isFinite(n)?n:null}
+const H=(hs,...pats)=>{for(const p of pats){const i=hs.findIndex(h=>p.test(h));if(i>=0)return i}return -1};
+function guessCat(type,text){const t=text.toLowerCase();
+  if(type==="sav")return /sparplan|savings plan|etf/.test(t)?"plan":"roundup";
+  if(type==="inc"){if(/ravelry/.test(t))return "ravelry";if(/unterhalt/.test(t))return "unterhalt";if(/nachteil/.test(t))return "nachteil";if(/zins|interest|dividend/.test(t))return "kap";if(/erstatt|refund|rückzahl|gutschrift/.test(t))return "erstatt";if(/class|kurs|klasse|workshop/.test(t))return "designclass";return "incetc"}
+  if(/ravelry/.test(t))return "ravfee";for(const [re,id] of KEYS)if(re.test(text)&&cat(id).t==="exp")return id;return "etc"}
+let IMP=[];
+function analyse(rows){const hs=rows[0].map(h=>h.trim().toLowerCase());const body=rows.slice(1);let bank="Bank";
+  const iBr=H(hs,/^brutto$|^gross$/),iFee=H(hs,/^gebühr$|^fee$/),iNet=H(hs,/^netto$|^net$/);
+  if(iBr>=0&&iNet>=0){bank="PayPal";const iD=H(hs,/^datum$|^date$/),iN=H(hs,/^name$/),iT=H(hs,/^typ$|^type$/),iS=H(hs,/^status$/),iC=H(hs,/^währung$|^currency$/),iId=H(hs,/transaktionscode|transaction id/),iSub=H(hs,/betreff|subject|artikelbezeichnung|item title/);
+    return {bank,list:body.map(r=>{const br=pNum(r[iBr]),fee=Math.abs(pNum(r[iFee])||0),nt=pNum(r[iNet]),ty=(r[iT]||""),st=(r[iS]||"");const text=[r[iN],ty,iSub>=0?r[iSub]:""].filter(Boolean).join(" · ");
+      const transfer=/bankkonto|bankgutschrift|abbuchung|umbuchung|währungsumrechnung|currency conversion|transfer to bank|general withdrawal|autorisierung|authori[sz]ation|einbehalt|hold/i.test(ty)||(st&&!/abgeschlossen|completed/i.test(st))||(iC>=0&&r[iC]&&r[iC]!=="EUR");
+      const type=br>0?"inc":"exp";return {date:pDate(r[iD]),amount:Math.abs(br||0),net:type==="inc"&&fee?Math.abs(nt):null,fee:type==="inc"?fee:0,type,text,key:"pp:"+(iId>=0?r[iId]:r.join("|")),pay:"PayPal",skip:transfer}})}}
+  const iD=H(hs,/^booking date$|^buchungstag$|^buchungsdatum$|^date$|^datum$/,/date|datum/),iA=H(hs,/^amount \(eur\)$|^betrag \(eur\)$|^amount$|^betrag$/,/amount|betrag/),iP=H(hs,/partner name|^payee$|empfänger|zahlungsempfänger|auftraggeber|counterparty|merchant|^name$/),iR=H(hs,/payment reference|verwendungszweck|reference|^description$|beschreibung/),iT=H(hs,/^type$|transaction type|^typ$|umsatzart|^category$/),iX=H(hs,/^id$|transaction id|transaktions/);
+  if(hs.some(h=>/partner name|partner iban/.test(h))||hs.includes("payee"))bank="N26";else if(hs.some(h=>/datetime|original_amount/.test(h))||hs.some(h=>/^type$/.test(h))&&hs.some(h=>/^category$/.test(h)))bank="Trade Republic";
+  if(iD<0||iA<0)return {bank:null,list:[]};
+  return {bank,list:body.map(r=>{const a=pNum(r[iA]);const text=[iP>=0?r[iP]:"",iR>=0?r[iR]:"",iT>=0?r[iT]:""].map(x=>(x||"").trim()).filter(Boolean).join(" · ");
+    let type=a>=0?"inc":"exp";if(/round.?up|saveback|sparplan|savings plan/i.test(text))type="sav";
+    const skip=/^(buy|sell|kauf|verkauf|trade)$/i.test(iT>=0?(r[iT]||"").trim():"")||/wertpapier|securities/i.test(text)&&type!=="sav";
+    return {date:pDate(r[iD]),amount:Math.abs(a||0),type,text,key:bank.slice(0,2).toLowerCase()+":"+(iX>=0&&r[iX]?r[iX]:r.join("|")),pay:a<0?"Karte":"Überweisung",skip}})}}
+$("csvin").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let txt=await f.text();if(/Ã¤|Ã¶|Ã¼|Ã/.test(txt)===false&&/\ufffd/.test(txt)){try{txt=new TextDecoder("windows-1252").decode(await f.arrayBuffer())}catch(err){}}
+  const rows=parseCSV(txt);if(rows.length<2){$("imp").innerHTML=`<p class="note">Die Datei ist leer oder keine CSV.</p>`;return}
+  const a=analyse(rows);if(!a.bank){$("imp").innerHTML=`<p class="note">Spalten für Datum und Betrag nicht gefunden. Bitte die CSV-Datei direkt aus der Bank-App nehmen.</p>`;return}
+  const keys=new Set(items.map(x=>x.ikey).filter(Boolean));
+  IMP=a.list.filter(x=>x.date&&x.amount>0).map((x,i)=>{const sameKey=keys.has(x.key);const near=items.some(y=>y.date===x.date&&Math.abs(y.amount-x.amount)<0.005&&typ(y)===x.type&&!y.demo);
+    const c=guessCat(x.type,x.text);return {...x,i,cat:c,dup:sameKey||near,on:!(sameKey||near||x.skip)}});
+  renderImp(a.bank)});
+function renderImp(bank){const opts=t=>CATS.map(c=>`<option value="${c.id}"${c.id===t?" selected":""}>${c.t==="inc"?"Einnahme":c.t==="sav"?"Sparen":"Ausgabe"}: ${c.n}</option>`).join("");
+  const n=IMP.filter(x=>x.on).length;
+  $("imp").innerHTML=`<div class="ihead"><b>${esc(bank)}: ${IMP.length} Buchungen, ${IMP.filter(x=>x.dup).length} schon vorhanden</b><button class="btn ghost" type="button" id="impcancel" style="min-height:40px">Abbrechen</button></div>`+
+   IMP.map(x=>`<div class="irow${x.dup?" dup":""}"><input type="checkbox" data-ii="${x.i}"${x.on?" checked":""} aria-label="Übernehmen"><span>${dlabel(x.date)}<small>${esc(x.text||"–")}${x.dup?' <span class="tag">schon vorhanden</span>':x.skip?' <span class="tag">Umbuchung?</span>':""}${x.fee?" · Gebühr "+eur(x.fee):""}</small></span><span class="num" style="color:var(--${x.type==="inc"?"inc":x.type==="sav"?"sav":"ink"})">${x.type==="inc"?"+":""}${eur(x.amount)}</span><select class="t" data-ic="${x.i}" aria-label="Kategorie">${opts(x.cat)}</select></div>`).join("")+
+   `<button class="btn primary" type="button" id="impgo">${n} Einträge übernehmen</button>`}
+$("imp").addEventListener("change",e=>{const c=e.target.closest("[data-ii]"),s=e.target.closest("[data-ic]");if(c){IMP[c.dataset.ii].on=c.checked;$("impgo").textContent=IMP.filter(x=>x.on).length+" Einträge übernehmen"}if(s){const x=IMP[s.dataset.ic];x.cat=s.value;x.type=cat(s.value).t}});
+$("imp").addEventListener("click",async e=>{if(e.target.id==="impcancel"){IMP=[];$("imp").innerHTML="";return}
+  if(e.target.id!=="impgo")return;const list=IMP.filter(x=>x.on);if(!list.length)return;e.target.disabled=true;
+  const a=local.load();const now=new Date().toISOString();
+  for(const x of list){const id=newId()+x.i;const note=(x.text||"").split(" · ")[0].slice(0,120);
+    const it={id,date:x.date,amount:Math.round(x.amount*100)/100,cat:x.cat,note,pay:x.pay,fixed:false,type:cat(x.cat).t,created:now,updated:now,ikey:x.key};
+    if(x.net&&x.fee>0){it.net=Math.round(x.net*100)/100;it.fee=Math.round(x.fee*100)/100;a.push({id:id+"-fee",parent:id,date:x.date,amount:it.fee,cat:"ppfee",note:"PayPal-Gebühr: "+note,pay:"PayPal",fixed:false,type:"exp",created:now,updated:now})}
+    a.push(it)}
+  local.save(a);items=a;IMP=[];$("imp").innerHTML=`<p class="note">${list.length} Einträge übernommen. Rückgängig geht über einzelnes Löschen oder "Backup laden".</p>`;render();renderNudges()});
 // ---- reminders
 const APPURL=location.protocol==="https:"?location.origin+location.pathname:"https://heepark-apps.github.io/haushalt/";
 for(let d=1;d<=28;d++)$("r-md").insertAdjacentHTML("beforeend",`<option value="${d}"${d===3?" selected":""}>${d}.</option>`);
