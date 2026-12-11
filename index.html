@@ -768,12 +768,12 @@ function renderPet(ev){if(!$("pet"))return;const L=petLevel(),st=petStreak(),fed
   if((ev==="first"||ev==="level")&&[3,7,14,30,50,100,200,365].includes(st))party=`🎉 ${st} Tage in Folge! Du bist unglaublich!`;
   if(ev==="level"){const un=ACC.find(a=>a[2]===L.lv);party=(party?party+" ":"")+`🎉 Moki ist jetzt Stufe ${L.lv}!`+(un?` Neu: ${un[1]} zum Anziehen!`:"");say="Juhuu! Ich bin gewachsen, und das nur dank dir!"}
   if(ev==="level"&&PETNS)say+=" "+pick(NOSPEND);PETNS=false;
-  if(ev)PETMSG=say;
+  if(ev){PETMSG=say;PETQUIET=Date.now()+9000}
   const pr=L.nxt?Math.round((L.n-L.cur)/(L.nxt-L.cur)*100):100;
   $("pet").innerHTML=`<div class="pet"><button type="button" class="pm${ev?" jump":""}" id="petm" aria-label="Moki streicheln">${mokiNow()}</button><div><h3>Moki <span class="lv">Stufe ${L.lv}</span></h3><p class="say" role="status">${esc(say)}</p><div class="xp" aria-label="Fortschritt zur nächsten Stufe"><div style="width:${Math.max(4,pr)}%"></div></div><div class="meta"><span>💜 ${L.n} Pflegetage</span>${st>=2?`<span>✨ ${st} Tage am Stück</span>`:""}<span>${L.nxt?`noch ${L.nxt-L.n} bis Stufe ${L.lv+1}`:"höchste Stufe!"}</span></div></div>${party?`<div class="party">${party}</div>`:""}<div class="acc" role="group" aria-label="Moki anziehen">${ACC.filter((a,i)=>L.lv>=a[2]||ACC.findIndex(b=>L.lv<b[2])===i).map(a=>`<button type="button" data-acc="${a[0]}" class="${MK.acc===a[0]?"on":""}"${L.lv<a[2]?" disabled":""}>${L.lv<a[2]?"🔒 ":""}${a[1]}${L.lv<a[2]?` · Stufe ${a[2]}`:""}</button>`).join("")}</div></div>`;
   if(ev)burst(null,ev==="level"||party?14:6)}
 $("pet").addEventListener("click",e=>{const a=e.target.closest("[data-acc]");if(a){MK.acc=MK.acc===a.dataset.acc?"":a.dataset.acc;saveMK();renderPet();return}
-  if(e.target.closest("#petm")){PETMSG=ml(ML.tap);renderPet();const m=$("petm");m.classList.add("jump");burst(null,4)}});
+  if(e.target.closest("#petm")){PETMSG=ml(ML.tap);PETQUIET=Date.now()+5000;renderPet();const m=$("petm");m.classList.add("jump");burst(null,4)}});
 
 const LSMS="haushalt.mokiset";let MS={sound:false,vib:false,play:true};try{MS={...MS,...JSON.parse(localStorage.getItem(LSMS)||"{}")}}catch(e){}
 ["sound","vib","play"].forEach(k=>{const el=$("mk-"+k);if(!el)return;el.checked=!!MS[k];el.addEventListener("change",()=>{MS[k]=el.checked;try{localStorage.setItem(LSMS,JSON.stringify(MS))}catch(e){}if(k==="sound"&&el.checked)chime(1);if(k==="vib"&&el.checked)buzz()})});
@@ -803,6 +803,11 @@ function mokiStart(){const t=today();if(MK.lastGreet!==t){let shown=false;try{sh
   MK.lastOpen=t;saveMK()}
 // corner play
 const MC=document.createElement("div");MC.id="mokic";MC.setAttribute("aria-hidden","true");document.body.appendChild(MC);let MCT=null,MCA=null,MCbusy=false;
+
+/* Moki spielt in der Karte, wenn nichts los ist (nach der Begrüßung). */
+let PETPLAY=0,PETQUIET=0;function petPlay(){const b=$("petm");if(!b||!MS.play||document.hidden||curPage()!=="home"||Date.now()<PETQUIET||$("mokio"))return;
+  const r=Math.random();PETPLAY++;if(r<.45){b.innerHTML=mokiNow("knit")}else if(r<.6){b.innerHTML=mokiNow("sleep")}else if(r<.8){b.innerHTML=mokiNow("happy");burst(null,3)}else{b.innerHTML=mokiNow();b.classList.remove("jump");void b.offsetWidth;b.classList.add("jump")}}
+setInterval(petPlay,6500);
 function cornerSet(mood,bub,fx){MC.innerHTML=mokiNow(mood)+(bub?`<div class="bub">${esc(bub)}</div>`:"")+(fx?`<span class="fx2" style="--dx:-20px">${fx}</span>`:"")}
 function cornerPlay(){if(MCbusy)return;const r=Math.random();if(r<.6)cornerSet("knit");else if(r<.75)cornerSet("sleep");else if(r<.88){cornerSet("happy","",pick(["🫧","🌼"]))}else{cornerSet("happy");MC.classList.remove("hop");void MC.offsetWidth;MC.classList.add("hop")}}
 function cornerOn(){if(!MS.play||curPage()!=="home")return;clearTimeout(MCT);if(!MC.classList.contains("on")){cornerSet("knit");MC.classList.add("on");clearInterval(MCA);MCA=setInterval(cornerPlay,7000)}}
