@@ -60,6 +60,7 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .amt.sm input{font-size:26px}.amt.sm span{font-size:20px}
 .rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
 .mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
+.filebtn{position:relative;overflow:hidden}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 [data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"]{display:block}
 main{grid-template-columns:minmax(0,1fr)!important;max-width:640px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}#entry{position:static!important}
 body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :is(.monthnav,.hsum){display:none}
@@ -272,7 +273,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <a class="back" href="#mehr">‹ Mehr</a>
         <h2 id="ih">Kontoauszug importieren</h2>
         <p class="note" style="margin-top:0">PDF-Kontoauszug oder CSV-Datei von N26, Trade Republic, PayPal oder Stripe wählen. Die Datei wird nur auf diesem Gerät gelesen. Die App erkennt das Format, schlägt Kategorien vor und markiert Einträge, die schon da sind.</p>
-        <label class="btn primary" style="display:grid;place-items:center">PDF oder CSV wählen<input type="file" id="csvin" accept=".csv,.pdf,text/csv,text/plain,application/pdf" hidden></label>
+        <label class="btn primary filebtn" style="display:grid;place-items:center">PDF oder CSV wählen<input type="file" id="csvin" accept=".csv,.pdf,text/csv,text/plain,application/pdf"></label>
         <div id="imp"></div>
       </section>
       <section class="pgsec" aria-labelledby="bh" data-pg="budget">
@@ -306,7 +307,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <a class="back" href="#mehr">‹ Mehr</a>
         <h2 id="dh">Daten &amp; Backup</h2>
         <p class="note" style="margin-top:0">Alle Einträge liegen nur auf diesem Handy. Speichere ab und zu ein Backup, z. B. in iCloud Drive.</p>
-      <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
+      <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost filebtn" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json"></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
       <textarea id="csvbox" hidden readonly aria-label="CSV"></textarea>
       </section>
   </div>
