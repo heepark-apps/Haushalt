@@ -212,8 +212,8 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       </section>
       <section class="yr" aria-labelledby="ih">
         <h2 id="ih">Kontoauszug importieren</h2>
-        <p class="note" style="margin-top:0">CSV-Datei von N26, Trade Republic oder PayPal wählen. Die App erkennt das Format, schlägt Kategorien vor und markiert Einträge, die schon da sind.</p>
-        <label class="btn primary" style="display:grid;place-items:center">CSV-Datei wählen<input type="file" id="csvin" accept=".csv,text/csv,text/plain" hidden></label>
+        <p class="note" style="margin-top:0">PDF-Kontoauszug oder CSV-Datei von N26, Trade Republic oder PayPal wählen. Die Datei wird nur auf diesem Gerät gelesen. Die App erkennt das Format, schlägt Kategorien vor und markiert Einträge, die schon da sind.</p>
+        <label class="btn primary" style="display:grid;place-items:center">PDF oder CSV wählen<input type="file" id="csvin" accept=".csv,.pdf,text/csv,text/plain,application/pdf" hidden></label>
         <div id="imp"></div>
       </section>
       <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="copyfix" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
@@ -412,22 +412,57 @@ function analyse(rows){const hs=rows[0].map(h=>h.trim().toLowerCase());const bod
     let type=a>=0?"inc":"exp";if(/round.?up|saveback|sparplan|savings plan/i.test(text))type="sav";
     const skip=/^(buy|sell|kauf|verkauf|trade)$/i.test(iT>=0?(r[iT]||"").trim():"")||/wertpapier|securities/i.test(text)&&type!=="sav";
     return {date:pDate(r[iD]),amount:Math.abs(a||0),type,text,key:bank.slice(0,2).toLowerCase()+":"+(iX>=0&&r[iX]?r[iX]:r.join("|")),pay:a<0?"Karte":"Überweisung",skip}})}}
-$("csvin").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let txt=await f.text();if(/Ã¤|Ã¶|Ã¼|Ã/.test(txt)===false&&/\ufffd/.test(txt)){try{txt=new TextDecoder("windows-1252").decode(await f.arrayBuffer())}catch(err){}}
+function loadPdfJs(){return new Promise((ok,no)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement("script");sc.src="lib/pdf.min.js";sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="lib/pdf.worker.min.js";ok(window.pdfjsLib)};sc.onerror=no;document.head.appendChild(sc)})}
+const MON={jan:1,feb:2,"mär":3,mar:3,maer:3,apr:4,mai:5,may:5,jun:6,jul:7,aug:8,sep:9,okt:10,oct:10,nov:11,dez:12,dec:12};
+async function pdfLines(buf){const lib=await loadPdfJs();const doc=await lib.getDocument({data:buf}).promise;const pages=[];
+  for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n);const tc=await pg.getTextContent();const its=tc.items.filter(i=>i.str.trim()).map(i=>({s:i.str.trim(),x:i.transform[4],y:i.transform[5],w:i.width||0}));
+    its.sort((a,b)=>b.y-a.y||a.x-b.x);const lines=[];for(const it of its){const l=lines.find(l=>Math.abs(l.y-it.y)<3.5);if(l)l.items.push(it);else lines.push({y:it.y,items:[it]})}
+    lines.forEach(l=>l.items.sort((a,b)=>a.x-b.x));pages.push(lines)}
+  return pages}
+const AMT=/^([-+−–]?)\s?(\d{1,3}(?:\.\d{3})*,\d{2})\s?(€|EUR)?$|^(€|EUR)\s?([-+−–]?)(\d{1,3}(?:\.\d{3})*,\d{2})$/;
+function findDate(txt,year){let m=txt.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);if(m){const y=m[3].length===2?"20"+m[3]:m[3];return y+"-"+pad(m[2])+"-"+pad(m[1])}
+  m=txt.match(/(\d{1,2})\.?\s+(jan|feb|mär|mar|apr|mai|may|jun|jul|aug|sep|okt|oct|nov|dez|dec)[a-zä]*\.?\s*(\d{4})?/i);if(m){const mo=MON[m[2].toLowerCase()];const y=m[3]||year;return y?y+"-"+pad(mo)+"-"+pad(m[1]):null}return null}
+function analysePdf(pages){const all=pages.flat().map(l=>l.items.map(i=>i.s).join(" ")).join("\n");
+  const bank=/trade republic/i.test(all)?"Trade Republic":/n26/i.test(all)?"N26":/paypal/i.test(all)?"PayPal":"PDF";
+  const ym=all.match(/\b(20\d{2})\b/);const year=ym?ym[1]:String(new Date().getFullYear());
+  const list=[];
+  for(const lines of pages){let cols=null;
+    for(let li=0;li<lines.length;li++){const l=lines[li];const txt=l.items.map(i=>i.s).join(" ");
+      if(/zahlungseingang|eingang|gutschrift|haben/i.test(txt)&&/zahlungsausgang|ausgang|belastung|soll/i.test(txt)){cols={};for(const i of l.items){const t=i.s.toLowerCase();if(/eingang|gutschrift|haben/.test(t))cols.inc=i.x+i.w/2;if(/ausgang|belastung|soll/.test(t))cols.exp=i.x+i.w/2;if(/saldo/.test(t))cols.bal=i.x+i.w/2}continue}
+      if(/saldo|kontostand|summe|übertrag|anfangs|endsaldo|gesamt/i.test(txt)&&!/kartenzahlung|überweisung/i.test(txt))continue;
+      const amts=l.items.filter(i=>AMT.test(i.s));if(!amts.length)continue;
+      let d=findDate(txt,year);if(!d&&li>0){const prev=lines[li-1].items.map(i=>i.s).join(" ");d=findDate(prev+" "+txt,year)}if(!d&&li+1<lines.length)d=findDate(lines[li+1].items.map(i=>i.s).join(" "),year);
+      if(!d)continue;
+      let pick=amts[0],type=null;
+      if(cols){const near=k=>cols[k]===undefined?1e9:Math.min(...amts.map(a=>Math.abs(a.x+a.w/2-cols[k])));const cand=amts.filter(a=>cols.bal===undefined||Math.abs(a.x+a.w/2-cols.bal)>25);if(cand.length){pick=cand[0];const c=pick.x+pick.w/2;type=Math.abs(c-(cols.inc??1e9))<Math.abs(c-(cols.exp??1e9))?"inc":"exp"}}
+      const m=pick.s.match(AMT);const sign=(m[1]||m[5]||"");const val=Number((m[2]||m[6]).replace(/\./g,"").replace(",","."));
+      if(!type)type=/[-−–]/.test(sign)?"exp":/[+]/.test(sign)?"inc":"exp";
+      let desc=l.items.filter(i=>!amts.includes(i)).map(i=>i.s).join(" ").replace(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/g,"").replace(/\b\d{1,2}\.?\s+(jan|feb|mär|mar|apr|mai|jun|jul|aug|sep|okt|nov|dez)[a-zä]*\.?(\s*\d{4})?/ig,"").replace(/wertstellung|buchungsdatum|value date/ig,"").replace(/\s+/g," ").trim();
+      if(!desc&&li>0)desc=lines[li-1].items.filter(i=>!AMT.test(i.s)).map(i=>i.s).join(" ").trim();
+      if(/round.?up|saveback|sparplan/i.test(desc))type="sav";
+      list.push({date:d,amount:val,type,text:desc,key:"pdf:"+d+":"+val+":"+desc.slice(0,40),pay:type==="exp"?"Karte":"Überweisung",skip:false})}}
+  return {bank,list}}
+$("csvin").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){$("imp").innerHTML=`<p class="note">PDF wird gelesen …</p>`;let a;try{a=analysePdf(await pdfLines(await f.arrayBuffer()))}catch(err){$("imp").innerHTML=`<p class="note">Das PDF konnte nicht gelesen werden.</p>`;return}
+    if(!a.list.length){$("imp").innerHTML=`<p class="note">Im PDF wurden keine Buchungen erkannt. Die CSV-Datei derselben Bank funktioniert meist zuverlässiger.</p>`;return}
+    prepImp(a);return}let txt=await f.text();if(/Ã¤|Ã¶|Ã¼|Ã/.test(txt)===false&&/\ufffd/.test(txt)){try{txt=new TextDecoder("windows-1252").decode(await f.arrayBuffer())}catch(err){}}
   const rows=parseCSV(txt);if(rows.length<2){$("imp").innerHTML=`<p class="note">Die Datei ist leer oder keine CSV.</p>`;return}
   const a=analyse(rows);if(!a.bank){$("imp").innerHTML=`<p class="note">Spalten für Datum und Betrag nicht gefunden. Bitte die CSV-Datei direkt aus der Bank-App nehmen.</p>`;return}
-  const keys=new Set(items.map(x=>x.ikey).filter(Boolean));
+  prepImp(a)});
+function prepImp(a){const keys=new Set(items.map(x=>x.ikey).filter(Boolean));
   IMP=a.list.filter(x=>x.date&&x.amount>0).map((x,i)=>{const sameKey=keys.has(x.key);const near=items.some(y=>y.date===x.date&&Math.abs(y.amount-x.amount)<0.005&&typ(y)===x.type&&!y.demo);
     const c=guessCat(x.type,x.text);return {...x,i,cat:c,dup:sameKey||near,on:!(sameKey||near||x.skip)}});
-  renderImp(a.bank)});
-function renderImp(bank){const opts=t=>CATS.map(c=>`<option value="${c.id}"${c.id===t?" selected":""}>${c.t==="inc"?"Einnahme":c.t==="sav"?"Sparen":"Ausgabe"}: ${c.n}</option>`).join("");
+  renderImp(a.bank)}
+function demoMonths(){const ms=new Set(IMP.filter(x=>x.on).map(x=>x.date.slice(0,7)));return [...ms].filter(m=>items.some(y=>y.demo&&y.date.slice(0,7)===m)).sort()}
+let BANK="";function renderImp(bank){BANK=bank;const opts=t=>CATS.map(c=>`<option value="${c.id}"${c.id===t?" selected":""}>${c.t==="inc"?"Einnahme":c.t==="sav"?"Sparen":"Ausgabe"}: ${c.n}</option>`).join("");
   const n=IMP.filter(x=>x.on).length;
-  $("imp").innerHTML=`<div class="ihead"><b>${esc(bank)}: ${IMP.length} Buchungen, ${IMP.filter(x=>x.dup).length} schon vorhanden</b><button class="btn ghost" type="button" id="impcancel" style="min-height:40px">Abbrechen</button></div>`+
+  $("imp").innerHTML=`<div class="ihead"><b>${esc(bank)}: ${IMP.length} Buchungen, ${IMP.filter(x=>x.dup).length} schon vorhanden</b>${demoMonths().length?`<small style="flex-basis:100%;color:var(--mute)">Beispieldaten für ${demoMonths().map(m=>MN[Number(m.slice(5))-1]).join(", ")} werden durch die echten Einträge ersetzt.</small>`:""}<button class="btn ghost" type="button" id="impcancel" style="min-height:40px">Abbrechen</button></div>`+
    IMP.map(x=>`<div class="irow${x.dup?" dup":""}"><input type="checkbox" data-ii="${x.i}"${x.on?" checked":""} aria-label="Übernehmen"><span>${dlabel(x.date)}<small>${esc(x.text||"–")}${x.dup?' <span class="tag">schon vorhanden</span>':x.skip?' <span class="tag">Umbuchung?</span>':""}${x.fee?" · Gebühr "+eur(x.fee):""}</small></span><span class="num" style="color:var(--${x.type==="inc"?"inc":x.type==="sav"?"sav":"ink"})">${x.type==="inc"?"+":""}${eur(x.amount)}</span><select class="t" data-ic="${x.i}" aria-label="Kategorie">${opts(x.cat)}</select></div>`).join("")+
    `<button class="btn primary" type="button" id="impgo">${n} Einträge übernehmen</button>`}
-$("imp").addEventListener("change",e=>{const c=e.target.closest("[data-ii]"),s=e.target.closest("[data-ic]");if(c){IMP[c.dataset.ii].on=c.checked;$("impgo").textContent=IMP.filter(x=>x.on).length+" Einträge übernehmen"}if(s){const x=IMP[s.dataset.ic];x.cat=s.value;x.type=cat(s.value).t}});
+$("imp").addEventListener("change",e=>{const c=e.target.closest("[data-ii]"),s=e.target.closest("[data-ic]");if(c){IMP[c.dataset.ii].on=c.checked;renderImp(BANK)}if(s){const x=IMP[s.dataset.ic];x.cat=s.value;x.type=cat(s.value).t}});
 $("imp").addEventListener("click",async e=>{if(e.target.id==="impcancel"){IMP=[];$("imp").innerHTML="";return}
   if(e.target.id!=="impgo")return;const list=IMP.filter(x=>x.on);if(!list.length)return;e.target.disabled=true;
-  const a=local.load();const now=new Date().toISOString();
+  const ms=new Set(list.map(x=>x.date.slice(0,7)));const a=local.load().filter(y=>!(y.demo&&ms.has(y.date.slice(0,7))));const now=new Date().toISOString();
   for(const x of list){const id=newId()+x.i;const note=(x.text||"").split(" · ")[0].slice(0,120);
     const it={id,date:x.date,amount:Math.round(x.amount*100)/100,cat:x.cat,note,pay:x.pay,fixed:false,type:cat(x.cat).t,created:now,updated:now,ikey:x.key};
     if(x.net&&x.fee>0){it.net=Math.round(x.net*100)/100;it.fee=Math.round(x.fee*100)/100;a.push({id:id+"-fee",parent:id,date:x.date,amount:it.fee,cat:"ppfee",note:"PayPal-Gebühr: "+note,pay:"PayPal",fixed:false,type:"exp",created:now,updated:now})}
