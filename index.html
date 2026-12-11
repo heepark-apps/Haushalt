@@ -628,7 +628,7 @@ function renderPet(ev){if(!$("pet"))return;const L=petLevel(),st=petStreak(),fed
   if(ev)burst(null,ev==="level"||party?14:6)}
 $("pet").addEventListener("click",e=>{const a=e.target.closest("[data-acc]");if(a){MK.acc=MK.acc===a.dataset.acc?"":a.dataset.acc;saveMK();renderPet();return}
   if(e.target.closest("#petm")){PETMSG=pick(["Hihi, das kitzelt!","Ich hab dich lieb!","Du machst das so gut mit deinen Finanzen!","Kuschel! 💜","Zusammen schaffen wir das!"]);renderPet();const m=$("petm");m.classList.add("jump");burst(null,4)}});
-if(!MK.init){const s2=new Set(MK.days);items.filter(x=>!x.demo&&x.created).forEach(x=>{const d=new Date(x.created);if(!isNaN(d))s2.add(ymd(d))});MK.days=[...s2].sort();MK.init=1;saveMK()}
+function petBackfill(){if(MK.init>=2)return;const s2=new Set(MK.days);items.filter(x=>!x.demo&&!x.parent).forEach(x=>{for(const k of ["created","updated"]){const d=new Date(x[k]);if(x[k]&&!isNaN(d))s2.add(ymd(d))}});MK.days=[...s2].filter(d=>d<=today()).sort();MK.init=2;saveMK()}
 
 const LSN="haushalt.nudge";let ND={};try{ND=JSON.parse(localStorage.getItem(LSN)||"{}")}catch(e){}
 const saveND=()=>{try{localStorage.setItem(LSN,JSON.stringify(ND))}catch(e){}};
@@ -662,7 +662,7 @@ function demoData(){let seed=7;const r=()=>(seed=seed*16807%2147483647)/21474836
 let started=false;try{started=localStorage.getItem("haushalt.started")==="1"}catch(e){}
 items=local.load();{let ch=false;items.forEach(x=>{if(x.cat==="nachteilback"){x.cat="unterback";x.type="exp";x.sub=x.sub||"Nachteilsausgleich";ch=true}});if(ch)local.save(items);try{for(const k of ["haushalt.rules","haushalt.vorlagen","haushalt.impdraft"]){const v=localStorage.getItem(k);if(v&&v.includes("nachteilback"))localStorage.setItem(k,v.replace(/"nachteilback"/g,unterback))}}catch(e){}}setTimeout(renderTpls,0);{const LSF="haushalt.formdraft";const F=["amount","note","sub"];const save=()=>{try{const o={};F.forEach(k=>o[k]=$(k).value);if(F.some(k=>o[k])&&!editing)localStorage.setItem(LSF,JSON.stringify(o));else localStorage.removeItem(LSF)}catch(e){}};F.forEach(k=>$(k).addEventListener("input",save));$("save").addEventListener("click",()=>setTimeout(save,500));try{const o=JSON.parse(localStorage.getItem(LSF)||"null");if(o)F.forEach(k=>{if(o[k])$(k).value=o[k]})}catch(e){}}setTimeout(()=>{try{const d=JSON.parse(localStorage.getItem(LSD)||"null");if(d&&d.imp&&d.imp.length&&!IMP.length){IMP=d.imp;renderImp(d.bank);const n=document.createElement("p");n.className="note";n.textContent="Dein angefangener Import ist noch da.";$("imp").prepend(n)}}catch(e){}},0);{let ch=false;items.forEach(x=>{if(x.cat==="house"&&!x.sub){const sb=guessSub("house",x.note);if(sb){x.sub=sb;ch=true}}});if(ch)local.save(items)}
 if(!started&&!items.length){items=demoData();local.save(items);try{localStorage.setItem("haushalt.started","1")}catch(e){}}
-render();renderNudges();$("kn2").innerHTML=mokiNow();
+petBackfill();render();renderNudges();$("kn2").innerHTML=mokiNow();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function showUpd(){if($("updbar"))return;const d=document.createElement("div");d.id="updbar";d.setAttribute("role","status");d.innerHTML=`<span>Neue Version da.</span><button type="button" id="updgo">Aktualisieren</button><button type="button" id="updno" aria-label="Später">Später</button>`;document.body.appendChild(d);
   $("updgo").onclick=()=>{saveImpDraft();location.reload()};$("updno").onclick=()=>d.remove()}
