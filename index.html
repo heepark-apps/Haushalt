@@ -613,15 +613,17 @@ function care(){const t=today();if(!MK.days.includes(t)){const lvBefore=petLevel
 function petLevel(){const n=MK.days.length;let lv=1;LVL.forEach((v,i)=>{if(n>=v)lv=i+1});const cur=LVL[lv-1],nxt=LVL[lv]??null;return {n,lv,cur,nxt}}
 function petStreak(){const set=new Set(MK.days);let d=new Date();if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let k=0;while(set.has(ymd(d))){k++;d.setDate(d.getDate()-1)}return k}
 const PRAISE=["Hmm, lecker! Danke fürs Eintragen!","Du bist großartig! Moki ist ganz stolz auf dich.","Yay! Wieder ein Stückchen Überblick. Toll gemacht!","Du kümmerst dich so gut um uns beide!","Mmmh, das hat geschmeckt! Du bist die Beste!","Jeder Eintrag zählt, und du machst das wunderbar!"];
+const NOSPEND=["Ein Tag ohne Ausgaben, super gespart! Aber beim Essen bitte nie sparen. Gönn dir was Leckeres!","Wow, heute nichts ausgegeben! Ich bin stolz auf dich. Und denk dran: Gutes Essen ist kein Luxus, das hast du verdient.","Spartag geschafft! Aber versprich mir, dass du dir trotzdem etwas Feines kochst oder kaufst.","Klasse gespart! Nur beim Essen nicht knausern, ja? Dein Bauch und ich wollen, dass es dir gut geht.","Null Ausgaben heute, du Sparheldin! Aber für Obst, Gemüse und etwas Süßes darf immer Geld da sein."];
 const HELLO=["Schön, dass du da bist! Magst du mich heute füttern? Einfach eine Ausgabe eintragen.","Hallo! Ich hab mich auf dich gefreut. Was gab es heute?","Da bist du ja! Ein kleiner Eintrag und ich hüpfe vor Freude."];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function burst(el,n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const box=$("pet").querySelector(".pet");if(!box)return;for(let i=0;i<n;i++){const b=document.createElement("span");b.className="burst";b.textContent=pick(["💜","💗","✨","⭐","🌸"]);b.style.left=(30+Math.random()*60)+"px";b.style.top=(60+Math.random()*20)+"px";b.style.setProperty("--dx",(Math.random()*80-40)+"px");b.style.animationDelay=(i*90)+"ms";box.appendChild(b);setTimeout(()=>b.remove(),1800+i*90)}}
-let PETMSG="";
+let PETMSG="",PETNS=false;
 function renderPet(ev){if(!$("pet"))return;const L=petLevel(),st=petStreak(),fed=MK.days.includes(today());
   let say=PETMSG||(fed?pick(["Heute schon satt und glücklich. Danke dir!","Ich bin so zufrieden heute. Du bist toll!","Bauch voll, Herz voll. Danke!"]):pick(HELLO));let party="";
-  if(ev==="first"||ev==="again"){say=pick(PRAISE);if(st>=2&&ev==="first")say+=` ${st} Tage am Stück!`}
+  if(ev==="first"||ev==="again"){say=PETNS?pick(NOSPEND):pick(PRAISE);if(st>=2&&ev==="first")say+=` ${st} Tage am Stück!`}
   if((ev==="first"||ev==="level")&&[3,7,14,30,50,100,200,365].includes(st))party=`🎉 ${st} Tage in Folge! Du bist unglaublich!`;
   if(ev==="level"){const un=ACC.find(a=>a[2]===L.lv);party=(party?party+" ":"")+`🎉 Moki ist jetzt Stufe ${L.lv}!`+(un?` Neu: ${un[1]} zum Anziehen!`:"");say="Juhuu! Ich bin gewachsen, und das nur dank dir!"}
+  if(ev==="level"&&PETNS)say+=" "+pick(NOSPEND);PETNS=false;
   if(ev)PETMSG=say;
   const pr=L.nxt?Math.round((L.n-L.cur)/(L.nxt-L.cur)*100):100;
   $("pet").innerHTML=`<div class="pet"><button type="button" class="pm${ev?" jump":""}" id="petm" aria-label="Moki streicheln">${mokiNow()}</button><div><h3>Moki <span class="lv">Stufe ${L.lv}</span></h3><p class="say" role="status">${esc(say)}</p><div class="xp" aria-label="Fortschritt zur nächsten Stufe"><div style="width:${Math.max(4,pr)}%"></div></div><div class="meta"><span>💜 ${L.n} Pflegetage</span>${st>=2?`<span>✨ ${st} Tage am Stück</span>`:""}<span>${L.nxt?`noch ${L.nxt-L.n} bis Stufe ${L.lv+1}`:"höchste Stufe!"}</span></div></div>${party?`<div class="party">${party}</div>`:""}<div class="acc" role="group" aria-label="Moki anziehen">${ACC.filter((a,i)=>L.lv>=a[2]||ACC.findIndex(b=>L.lv<b[2])===i).map(a=>`<button type="button" data-acc="${a[0]}" class="${MK.acc===a[0]?"on":""}"${L.lv<a[2]?" disabled":""}>${L.lv<a[2]?"🔒 ":""}${a[1]}${L.lv<a[2]?` · Stufe ${a[2]}`:""}</button>`).join("")}</div></div>`;
@@ -641,7 +643,7 @@ function renderNudges(){const n=[],now=new Date(),t=today();
   if(now.getDate()>=md&&!(ND.months||[]).includes(pm)){const [py,pmm]=pm.split("-").map(Number);n.push(`<div class="nudge"><b>Kontoauszug ${MN[pmm-1]} abgleichen</b>Leg den Kontoauszug neben die App und trag nach, was fehlt. Ich warte hier!<div class="row"><button class="btn ghost" data-n="month" data-m="${pm}">Abgeglichen</button></div></div>`)}
   $("nudges").innerHTML=n.length?`<div class="bubbles">${n.join("")}</div>`:"";renderPet()}
 $("nudges").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const k=b.dataset.n;
-  if(k==="nospend"){ND.nospend=today();care()}if(k==="week")ND.week=weekKey(new Date());if(k==="month"){ND.months=(ND.months||[]).concat(b.dataset.m).slice(-24)}saveND();renderNudges()});
+  if(k==="nospend"){ND.nospend=today();PETNS=true;care()}if(k==="week")ND.week=weekKey(new Date());if(k==="month"){ND.months=(ND.months||[]).concat(b.dataset.m).slice(-24)}saveND();renderNudges()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();renderNudges()}});
 $("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:1,saved:new Date().toISOString(),items},null,1),"application/json");$("msg").textContent="Backup gespeichert. Am besten in iCloud Drive oder Dateien ablegen."});
 $("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");if(!a.length)throw 0;
