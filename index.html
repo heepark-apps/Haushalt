@@ -104,7 +104,7 @@ h2.sub{font-size:17px;margin:22px 0 8px;color:var(--sav)}
 .empty{color:var(--mute);padding:14px 4px;font-size:15px}
 .ribbon{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--field);margin:6px 0 14px}
 .ribbon div{background:var(--c);min-width:3px}
-.cats{display:grid;gap:12px}.cattap{cursor:pointer;border-radius:10px;padding:4px 6px;margin:-4px -6px}.cattap:active,.cattap.open{background:#f6f1ec}.cattap .cnt{color:var(--mute);font-size:13px;font-weight:600}.catlist{margin:-4px 0 6px;padding:4px 0 4px 10px;border-left:3px solid var(--line)}
+.cats{display:grid;gap:12px}.anatips{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:10px}.anatips .kn svg{width:64px;height:auto}.anatips ul{margin:0;padding:12px 14px 12px 28px;border-radius:14px;background:#f3eefc;border:1.5px solid #ddd0f7;display:grid;gap:6px;font-size:15px}.pbar{height:8px;border-radius:6px;background:#f6f1ec;overflow:hidden;margin-top:3px}.pbar>div{height:100%;background:var(--c)}.cattap{cursor:pointer;border-radius:10px;padding:4px 6px;margin:-4px -6px}.cattap:active,.cattap.open{background:#f6f1ec}.cattap .cnt{color:var(--mute);font-size:13px;font-weight:600}.catlist{margin:-4px 0 6px;padding:4px 0 4px 10px;border-left:3px solid var(--line)}
 .cat>span:first-child{overflow-wrap:anywhere;line-height:1.25}
 .cat{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "b b";column-gap:10px;row-gap:4px;align-items:baseline;font-size:15px}.cat>span:first-child{grid-area:l}.cat>.bar{grid-area:b}.cat>.num{grid-area:v}
 .bar{height:12px;border-radius:6px;background:var(--field);overflow:hidden}.bar div{height:100%;background:var(--c);border-radius:6px}
@@ -195,6 +195,8 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <div class="legend"><span style="--c:var(--inc)">Einnahmen</span><span style="--c:var(--acc)">Ausgaben</span><span style="--c:var(--sav)">Gespart</span></div>
         <div class="ychart" id="ychart" role="img" aria-label="Einnahmen, Ausgaben und Sparen pro Monat"></div>
         <div class="ylab" id="ylab"></div>
+        <h2 class="sub" style="color:var(--ink)">Jahresanalyse</h2>
+        <div id="ana"></div>
         <h2 class="sub" style="color:var(--ink)">Für die Steuererklärung</h2>
         <table class="taxt" id="taxt"></table>
         <h2 class="sub" style="color:var(--ink)">Selbständig: Designclass &amp; Ravelry</h2>
@@ -252,7 +254,7 @@ const MN=["Januar","Februar","März","April","Mai","Juni","Juli","August","Septe
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 const today=()=>ymd(new Date());
 const dlabel=s=>{const [y,m,d]=s.split("-").map(Number);const w=new Date(y,m-1,d).getDay();return WD[w]+", "+d+". "+MN[m-1]};
-const OPENC=new Set();let RETY=null;
+const OPENC=new Set();let RETY=null,ANA="";
 let selType="exp",items=[],editing=null,selCat="food",selPay="Karte",view=(()=>{const d=new Date();return {y:d.getFullYear(),m:d.getMonth()+1}})();
 let store=null,lastNew=null,undoData=null,toastT=null;
 
@@ -395,6 +397,31 @@ function render(){
    $("uh").innerHTML=rr("Nachteilsausgleich erhalten",sum(N),N.length)+(bN.length?rr("− Rückzahlung Nachteilsausgleich",sum(bN),bN.length):"")+rr("= Nachteilsausgleich endgültig",sum(N)-sum(bN),undefined,1)
     +rr("Unterhalt erhalten",sum(U),U.length)+(bU.length?rr("− Rückzahlung Unterhalt",sum(bU),bU.length):"")+rr("= Unterhalt endgültig",sum(U)-sum(bU),undefined,1)
     +rr("Gesamt endgültig",sum(U)+sum(N)-sum(bk),undefined,1)+`<tr><td colspan="2"><small>Mit der Anlage U des Unterhaltszahlers abgleichen: steuerlich zählt der Betrag, der dort angegeben ist.</small></td></tr>`}
+  {const ex=yi.filter(x=>typ(x)==="exp"),inc=yi.filter(x=>typ(x)==="inc"),sv=yi.filter(x=>typ(x)==="sav");const I=sum(inc),E=sum(ex),S=sum(sv);
+   const am=mon.map((m,i)=>({...m,i,bal:m.inc-m.exp-m.sav})).filter(m=>m.inc||m.exp||m.sav);const pct=v=>(isFinite(v)?Math.round(v*100):0)+" %";
+   const box=$("ana");if(!am.length){box.innerHTML=`<p class="empty">Für ${view.y} gibt es noch keine Einträge.</p>`;ANA="";}else{
+   const fixE=sum(ex.filter(x=>x.fixed));const byc=CATS.filter(c=>c.t==="exp").map(c=>({c,v:sum(ex.filter(x=>x.cat===c.id)),n:ex.filter(x=>x.cat===c.id).length})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+   const hi=[...am].sort((a,b)=>b.exp-a.exp)[0],lo=[...am].sort((a,b)=>a.exp-b.exp)[0];const neg=am.filter(m=>m.bal<0);
+   const big=[...ex].filter(x=>!x.fixed).sort((a,b)=>b.amount-a.amount).slice(0,5);
+   const g=id=>sum(yi.filter(x=>x.cat===id));const bizE=g("designclass")+g("ravelry")+g("designrav"),bizA=g("ravfee")+g("ppfee")+g("stripefee")+g("material");
+   const unt=g("unterhalt")+g("nachteil")-g("unterback"),kap=g("kap");
+   const last=am[am.length-1].i;const trend=byc.slice(0,8).map(x=>{const a=ex.filter(y=>y.cat===x.c.id&&!y.fixed);const r3=a.filter(y=>{const m=Number(y.date.slice(5,7))-1;return m>last-3&&m<=last});const before=a.filter(y=>Number(y.date.slice(5,7))-1<=last-3);const nb=am.filter(m=>m.i<=last-3).length;if(!nb||!before.length)return null;const avgB=sum(before)/nb,avgR=sum(r3)/Math.min(3,am.length);return avgR>avgB*1.3&&avgR-avgB>20?{c:x.c,avgB,avgR}:null}).filter(Boolean);
+   const demo=yi.some(x=>x.demo);const tips=[];
+   if(demo)tips.push("Achtung: In diesem Jahr sind noch Beispieldaten dabei. Die Analyse stimmt erst mit deinen echten Einträgen.");
+   if(am.length<12&&view.y===new Date().getFullYear())tips.push(`Bisher ${am.length} Monate mit Einträgen. Die Analyse wird genauer, je vollständiger das Jahr ist.`);
+   const sq=I?S/I:0;if(I){if(sq>=0.2)tips.push(`Super! Du hast ${pct(sq)} deiner Einnahmen gespart oder investiert.`);else if(sq<0.1)tips.push(`Deine Sparquote liegt bei ${pct(sq)}. Schon ein kleiner fester Sparplan am Monatsanfang hilft.`);else tips.push(`Deine Sparquote liegt bei ${pct(sq)}. Gut dabei!`)}
+   if(neg.length)tips.push(`In ${neg.length} ${neg.length===1?"Monat":"Monaten"} war am Ende weniger da als vorher (${neg.map(m=>MN[m.i]).join(", ")}). Schau dir dort die größten Posten an.`);
+   if(E&&fixE/E>0.6)tips.push(`${pct(fixE/E)} deiner Ausgaben sind Fixkosten. Verträge (Versicherung, Strom, Handy) einmal im Jahr zu prüfen lohnt sich.`);
+   const varTop=byc.find(x=>!["house","versich","strom","abo","steuer"].includes(x.c.id));if(varTop)tips.push(`Größter veränderbarer Posten: ${varTop.c.n} mit ${eur(varTop.v)} (Ø ${eur(varTop.v/am.length)} pro Monat).`);
+   if(g("subs")>0)tips.push(`Abos kosten dich ${eur(g("subs"))} im Jahr. Nutzt du alle noch?`);
+   trend.slice(0,2).forEach(t=>tips.push(`${t.c.n} ist zuletzt gestiegen: Ø ${eur(t.avgR)} pro Monat statt vorher ${eur(t.avgB)}.`));
+   const kn=(()=>{try{return KNAEULI}catch(e){return ""}})();
+   const rr=(l,v,b)=>`<tr${b?' style="font-weight:800"':""}><td>${l}</td><td class="num">${v}</td></tr>`;
+   box.innerHTML=`<div class="anatips"><div class="kn">${kn}</div><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`+
+   `<table class="taxt">`+rr("Einnahmen",eur(I))+rr("Ausgaben",eur(E))+rr("Gespart &amp; investiert",eur(S))+rr("Übrig",eur(I-E-S),1)+rr("Sparquote",pct(sq))+rr("Fixkosten-Anteil",E?pct(fixE/E):"–")+rr("Ø Ausgaben pro Monat",eur(E/am.length))+rr("Teuerster Monat",`${MN[hi.i]} · ${eur(hi.exp)}`)+rr("Sparsamster Monat",`${MN[lo.i]} · ${eur(lo.exp)}`)+(bizE||bizA?rr("Designclass &amp; Ravelry: Gewinn",eur(bizE-bizA)):"")+(unt?rr("Unterhalt &amp; Ausgleich (netto)",eur(unt)):"")+(kap?rr("Kapitalerträge",eur(kap)):"")+`</table>`+
+   `<h3 class="l" style="margin-top:16px">Wohin das Geld ging</h3><div class="cats">`+byc.slice(0,8).map(x=>`<div style="--c:${x.c.c}"><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px"><span>${x.c.n} <small style="color:var(--mute)">${pct(x.v/E)} · Ø ${eur(x.v/am.length)}/Monat</small></span><b class="num">${eur(x.v)}</b></div><div class="pbar"><div style="width:${Math.max(1,x.v/byc[0].v*100)}%"></div></div></div>`).join("")+`</div>`+
+   (big.length?`<h3 class="l" style="margin-top:16px">Größte Einzelausgaben</h3><div>${big.map(row).join("")}</div>`:"");
+   ANA=[`Haushaltsbuch ${view.y}: Zusammenfassung (nur Summen)`,`Monate mit Einträgen: ${am.length}${demo?" (enthält Beispieldaten)":""}`,`Einnahmen ${eur(I)} · Ausgaben ${eur(E)} · Gespart/investiert ${eur(S)} · Übrig ${eur(I-E-S)}`,`Sparquote ${pct(sq)} · Fixkosten ${eur(fixE)} (${E?pct(fixE/E):"–"} der Ausgaben)`,"","Pro Monat (Einnahmen / Ausgaben / Gespart):",...am.map(m=>`${MN[m.i]}: ${eur(m.inc)} / ${eur(m.exp)} / ${eur(m.sav)}`),"","Ausgaben nach Kategorie:",...byc.map(x=>`${x.c.n}: ${eur(x.v)}`),"","Einnahmen nach Kategorie:",...CATS.filter(c=>c.t==="inc").map(c=>[c,g(c.id)]).filter(x=>x[1]>0).map(([c,v])=>`${c.n}: ${eur(v)}`),"","Sparen nach Kategorie:",...CATS.filter(c=>c.t==="sav").map(c=>[c,g(c.id)]).filter(x=>x[1]>0).map(([c,v])=>`${c.n}: ${eur(v)}`),"",`Selbständig: Einnahmen ${eur(bizE)}, Gebühren+Material ${eur(bizA)}, Gewinn ${eur(bizE-bizA)}`].join("\n")}}
   const nd=items.filter(x=>x.demo).length;$("clrdemo").hidden=!nd;$("clrdemo").textContent="Beispieldaten löschen ("+nd+")";
 }
 let copyList=[];
