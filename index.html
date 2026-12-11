@@ -104,7 +104,7 @@ h2.sub{font-size:17px;margin:22px 0 8px;color:var(--sav)}
 .empty{color:var(--mute);padding:14px 4px;font-size:15px}
 .ribbon{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--field);margin:6px 0 14px}
 .ribbon div{background:var(--c);min-width:3px}
-.cats{display:grid;gap:12px}
+.cats{display:grid;gap:12px}.cattap{cursor:pointer;border-radius:10px;padding:4px 6px;margin:-4px -6px}.cattap:active,.cattap.open{background:#f6f1ec}.cattap .cnt{color:var(--mute);font-size:13px;font-weight:600}.catlist{margin:-4px 0 6px;padding:4px 0 4px 10px;border-left:3px solid var(--line)}
 .cat>span:first-child{overflow-wrap:anywhere;line-height:1.25}
 .cat{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "b b";column-gap:10px;row-gap:4px;align-items:baseline;font-size:15px}.cat>span:first-child{grid-area:l}.cat>.bar{grid-area:b}.cat>.num{grid-area:v}
 .bar{height:12px;border-radius:6px;background:var(--field);overflow:hidden}.bar div{height:100%;background:var(--c);border-radius:6px}
@@ -252,6 +252,7 @@ const MN=["Januar","Februar","März","April","Mai","Juni","Juli","August","Septe
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 const today=()=>ymd(new Date());
 const dlabel=s=>{const [y,m,d]=s.split("-").map(Number);const w=new Date(y,m-1,d).getDay();return WD[w]+", "+d+". "+MN[m-1]};
+const OPENC=new Set();let RETY=null;
 let selType="exp",items=[],editing=null,selCat="food",selPay="Karte",view=(()=>{const d=new Date();return {y:d.getFullYear(),m:d.getMonth()+1}})();
 let store=null,lastNew=null,undoData=null,toastT=null;
 
@@ -295,7 +296,7 @@ $("note").addEventListener("input",e=>{const v=e.target.value.trim();if(!v)retur
   let c=prev?prev.cat:null;if(!c){const t=tpls().find(t=>alnum(t.note)&&alnum(t.note)===alnum(v));if(t)c=t.cat}if(!c){for(const [re,id] of KEYS)if(re.test(v)){c=id;break}}
   if(c&&c!==selCat){selCat=c;selType=cat(c).t;renderChips()}});
 function parseAmt(s){s=String(s).trim().replace(/\s|€/g,"");if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");const v=Number(s);return isFinite(v)&&v>0?Math.round(v*100)/100:null}
-function resetForm(keep){const wasEdit=!!editing;editing=null;$("amount").value="";$("note").value="";$("sub").value="";$("pp").checked=false;$("net").value="";$("fixed").checked=false;if(!keep||wasEdit)$("date").value=today();fixUI();dqSync();$("save").textContent="Speichern";$("editrow").hidden=true;renderChips();render()}
+function resetForm(keep){if(RETY!==null){const y=RETY;RETY=null;setTimeout(()=>scrollTo({top:y,behavior:"auto"}),80)}const wasEdit=!!editing;editing=null;$("amount").value="";$("note").value="";$("sub").value="";$("pp").checked=false;$("net").value="";$("fixed").checked=false;if(!keep||wasEdit)$("date").value=today();fixUI();dqSync();$("save").textContent="Speichern";$("editrow").hidden=true;renderChips();render()}
 $("f").addEventListener("submit",async e=>{e.preventDefault();
   const amount=parseAmt($("amount").value);if(!amount){$("msg").textContent="Bitte einen Betrag eingeben.";$("amount").focus();return}
   const it={id:editing?editing.id:newId(),date:$("fixed").checked?(($("month").value||today().slice(0,7))+"-01"):($("date").value||today()),amount,cat:selCat,note:$("note").value.trim().slice(0,120),pay:selPay,fixed:$("fixed").checked,created:editing?editing.created:new Date().toISOString()};
@@ -321,7 +322,11 @@ function edit(id){const it=items.find(x=>x.id===id);if(!it)return;editing=it;
   $("save").textContent="Änderung speichern";$("editrow").hidden=false;renderChips();$("msg").textContent="";render();
   $("entry").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});$("amount").focus()}
 async function delItem(id){const it=items.find(x=>x.id===id);if(!it)return;try{const kids=items.filter(x=>x.parent===id);await remove(id);for(const k of kids)await remove(k.id);if(editing&&editing.id===id)resetForm();undoData=[it,...kids];toast("Gelöscht: "+(it.note||cat(it.cat).n)+" "+eur(it.amount))}catch(e){$("msg").textContent="Löschen fehlgeschlagen."}}
-document.addEventListener("click",e=>{const x=e.target.closest(".xdel[data-del]");if(x){delItem(x.dataset.del);return}const b=e.target.closest(".li[data-id]");if(b)edit(b.dataset.id)});
+function catBlock(x,mx,arr){const op=OPENC.has(x.c.id);const list=arr.filter(y=>y.cat===x.c.id||cat(y.cat).of===x.c.id).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="cat cattap${op?" open":""}" style="--c:${x.c.c}" role="button" tabindex="0" aria-expanded="${op}" data-copen="${x.c.id}"><span>${x.c.n} <small class="cnt">${list.length} ${op?"▴":"▾"}</small></span><div class="bar"><div style="width:${Math.max(2,x.v/mx*100)}%"></div></div><span class="num">${eur(x.v)}</span></div>`+(op?`<div class="catlist">${list.map(row).join("")}<p class="note" style="margin:4px 0 0">Eintrag antippen, um Details (Beschreibung, Kategorie, Betrag) zu ändern.</p></div>`:"")}
+document.addEventListener("click",e=>{const co=e.target.closest("[data-copen]");if(co){const id=co.dataset.copen;OPENC.has(id)?OPENC.delete(id):OPENC.add(id);render();return}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-copen]")){e.preventDefault();e.target.click()}});
+document.addEventListener("click",e=>{const x=e.target.closest(".xdel[data-del]");if(x){delItem(x.dataset.del);return}const b=e.target.closest(".li[data-id]");if(b){RETY=b.closest(".catlist")?scrollY:null;edit(b.dataset.id)}});
 function toast(t){$("tmsg").textContent=t;$("toast").style.display="flex";clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").style.display="none";undoData=null},7000)}
 $("undo").addEventListener("click",async()=>{if(!undoData)return;const list=[].concat(undoData);undoData=null;$("toast").style.display="none";try{for(const it of list)await put(it)}catch(e){}});
 
@@ -354,13 +359,13 @@ function render(){
     ["Einnahmen",eur(itotal)],["Ausgaben",eur(total)],["Gespart & investiert",eur(stotal)],["Übrig",eur(itotal-total-stotal)],["davon Fixkosten",eur(sum(mi.filter(x=>x.fixed)))],["Variable Ausgaben",eur(sum(mi.filter(x=>!x.fixed)))],
     ...(diff===null?[]:[["Ausgaben zum Vormonat",(diff>0?"+":"")+diff+"%"]])].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join("");
   const iby=CATS.filter(c=>c.t==="inc"&&!c.neg).map(c=>({c,v:sum(inCat(mn,c.id))})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const imax=iby.length?iby[0].v:1;
-  $("inch").hidden=!iby.length;$("icats").innerHTML=iby.map(x=>`<div class="cat" style="--c:${x.c.c}"><span>${x.c.n}</span><div class="bar"><div style="width:${Math.max(2,x.v/imax*100)}%"></div></div><span class="num">${eur(x.v)}</span></div>`).join("");
+  $("inch").hidden=!iby.length;$("icats").innerHTML=iby.map(x=>catBlock(x,imax,mn)).join("");
   const sby=CATS.filter(c=>c.t==="sav").map(c=>({c,v:sum(ms.filter(x=>x.cat===c.id))})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const smax=sby.length?sby[0].v:1;
-  $("savh").hidden=!sby.length;$("scats").innerHTML=sby.map(x=>`<div class="cat" style="--c:${x.c.c}"><span>${x.c.n}</span><div class="bar"><div style="width:${Math.max(2,x.v/smax*100)}%"></div></div><span class="num">${eur(x.v)}</span></div>`).join("");
+  $("savh").hidden=!sby.length;$("scats").innerHTML=sby.map(x=>catBlock(x,smax,ms)).join("");
   const by=CATS.filter(c=>c.t==="exp").map(c=>({c,v:mi.filter(x=>x.cat===c.id).reduce((s,x)=>s+x.amount,0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
   const max=by.length?by[0].v:1;
   $("ribbon").innerHTML=by.map(x=>`<div style="--c:${x.c.c};flex:${x.v}"></div>`).join("");
-  $("mcats").innerHTML=by.length?by.map(x=>`<div class="cat" style="--c:${x.c.c}"><span>${x.c.n}</span><div class="bar"><div style="width:${Math.max(2,x.v/max*100)}%"></div></div><span class="num">${eur(x.v)}</span></div>`).join(""):`<p class="empty">In diesem Monat noch keine Einträge.</p>`;
+  $("mcats").innerHTML=by.length?by.map(x=>catBlock(x,max,mi)).join(""):`<p class="empty">In diesem Monat noch keine Einträge.</p>`;
   const mfix=mall.filter(x=>x.fixed).sort((a,b)=>({inc:0,exp:1,sav:2}[typ(a)]-{inc:0,exp:1,sav:2}[typ(b)])||b.amount-a.amount);
   $("fixblock").innerHTML=mfix.length?`<div class="day"><h3><span>Fix diesen Monat</span><span class="num">${eur(sum(mfix.filter(x=>typ(x)==="exp")))}</span></h3>${mfix.map(row).join("")}</div>`:"";
   const mvar=mall.filter(x=>!x.fixed);const days=[...new Set(mvar.map(x=>x.date))].sort().reverse();
