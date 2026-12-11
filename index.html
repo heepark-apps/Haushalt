@@ -60,7 +60,7 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .amt.sm input{font-size:26px}.amt.sm span{font-size:20px}
 .rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
 .mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
-.filebtn{position:relative;overflow:hidden}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.pet .pm .mk-n1,.pet .pm .mk-n2{animation-duration:2s}.filebtn{position:relative;overflow:hidden}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 [data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"]{display:block}
 main{grid-template-columns:minmax(0,1fr)!important;max-width:640px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}#entry{position:static!important}
 body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :is(.monthnav,.hsum){display:none}
@@ -807,10 +807,10 @@ const MC=document.createElement("div");MC.id="mokic";MC.setAttribute("aria-hidde
 /* Moki spielt in der Karte, wenn nichts los ist (nach der Begrüßung). */
 let PETQUIET=0,PETT=0;function petOK(){return $("petm")&&MS.play&&!document.hidden&&curPage()==="home"&&Date.now()>=PETQUIET&&!$("mokio")}
 function petIdle(){if(petOK())$("petm").innerHTML=mokiNow("knit")}
-function petPlay(){if(!petOK())return;const b=$("petm"),r=Math.random();if(r<.5){petIdle();return}
+function petPlay(){if(!petOK())return;const b=$("petm"),r=Math.random();if(r<.35){petIdle();return}if(r<.55){b.innerHTML=mokiNow("happy");clearTimeout(PETT);PETT=setTimeout(petIdle,12000);return}
   if(r<.67)b.innerHTML=mokiNow("sleep");else if(r<.84){b.innerHTML=mokiNow("happy");burst(null,3)}else{b.innerHTML=mokiNow("happy");b.classList.remove("jump");void b.offsetWidth;b.classList.add("jump")}
-  clearTimeout(PETT);PETT=setTimeout(petIdle,r<.67?4000:2500)}
-setInterval(petPlay,5000);
+  clearTimeout(PETT);PETT=setTimeout(petIdle,r<.67?8000:4000)}
+setInterval(petPlay,25000);
 function cornerSet(mood,bub,fx){MC.innerHTML=mokiNow(mood)+(bub?`<div class="bub">${esc(bub)}</div>`:"")+(fx?`<span class="fx2" style="--dx:-20px">${fx}</span>`:"")}
 function cornerPlay(){if(MCbusy)return;const r=Math.random();if(r<.6)cornerSet("knit");else if(r<.75)cornerSet("sleep");else if(r<.88){cornerSet("happy","",pick(["🫧","🌼"]))}else{cornerSet("happy");MC.classList.remove("hop");void MC.offsetWidth;MC.classList.add("hop")}}
 function cornerOn(){if(!MS.play||curPage()!=="home")return;clearTimeout(MCT);if(!MC.classList.contains("on")){cornerSet("knit");MC.classList.add("on");clearInterval(MCA);MCA=setInterval(cornerPlay,7000)}}
