@@ -61,7 +61,17 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
 .mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
-@media(prefers-reduced-motion:reduce){.kn svg{animation:none}}
+.pet{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(135deg,#f4eeff,#fff5f9);border:1.5px solid #e6dafb;margin-bottom:12px;position:relative;overflow:hidden}
+.pet .pm{width:104px;height:96px;border:0;background:none;padding:0;cursor:pointer}.pet .pm svg{width:104px;height:96px;display:block;animation:bob 2.6s ease-in-out infinite}.pet .pm.jump svg{animation:jump .6s ease}
+@keyframes jump{30%{transform:translateY(-14px) scale(1.05)}60%{transform:translateY(0) scale(.97,1.03)}}
+.pet h3{margin:0;font-size:17px}.pet .lv{font-size:13px;color:#6b5bd6;font-weight:700}.pet .say{margin:6px 0 4px;font-size:15px;line-height:1.35}
+.pet .xp{height:8px;border-radius:6px;background:#e9e1fb;overflow:hidden}.pet .xp>div{height:100%;background:linear-gradient(90deg,#b79cf5,#ff8fb3);border-radius:6px}
+.pet .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);margin-top:5px}
+.acc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.acc button{border:1.5px solid #e2d6fa;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:13px;color:var(--ink)}.acc button.on{background:#6b5bd6;color:#fff;border-color:#6b5bd6}.acc button[disabled]{opacity:.45}
+.burst{position:absolute;pointer-events:none;font-size:20px;animation:fly 1.4s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-90px) scale(1.2)}}
+.party{grid-column:1/-1;background:#fff;border-radius:12px;padding:8px 10px;font-weight:700;color:#6b5bd6;font-size:14px}
+@media(prefers-reduced-motion:reduce){.kn svg,.pet .pm svg,.pet .pm.jump svg{animation:none}.burst{display:none}}
 .bubbles .nudge{position:relative}.bubbles .nudge:first-child::before{content:"";position:absolute;left:-9px;top:22px;border:8px solid transparent;border-right-color:color-mix(in srgb,var(--band) 40%,var(--bg));border-left:0}
 .nudge{border-radius:14px;padding:12px 14px;margin-bottom:12px;background:color-mix(in srgb,var(--band) 10%,var(--bg));border:1.5px solid color-mix(in srgb,var(--band) 40%,var(--bg))}.nudge b{display:block;margin-bottom:2px}.nudge .row{margin-top:8px}.nudge .btn{min-height:40px;font-size:14px;padding:0 12px;flex:none}
 .irow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.irow .num{font-weight:800}.irow select{grid-column:2/4;min-height:40px;padding:6px 10px}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.irow.dup{opacity:.55}.irow .tag{font-size:12px;font-weight:700;color:var(--acc)}.irow.trf{opacity:.6}.irow.trf .num{text-decoration:line-through}.irow .tag.tr{color:#6b5bd6}.saverow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.saverow .btn{margin:0}.tpls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.tpl{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;max-width:100%}.tpl button{border:0;background:none;font:inherit;padding:8px 4px 8px 12px;color:var(--ink);font-size:14px;text-align:left;min-width:0;overflow-wrap:anywhere}.tpl button b{font-weight:800}.tpl .tx{padding:8px 10px 8px 6px;color:var(--mute);font-size:16px;line-height:1}#updbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px;align-items:center;background:#1e2a4a;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:15px}#updbar span{flex:1}#updbar button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;background:#fff;color:#1e2a4a}#updbar #updno{background:transparent;color:#cfd8ff}.irow .tag.rl{color:var(--mute)}.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
@@ -145,6 +155,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
 </header>
 <main>
   <section class="card" id="entry" aria-labelledby="eh">
+    <div id="pet"></div>
     <div id="nudges"></div>
     <h2 id="eh">Ausgabe eintragen</h2>
       <div class="seg" role="group" aria-label="Art"><button type="button" data-t="exp" style="--tc:var(--acc)">Ausgabe</button><button type="button" data-t="inc" style="--tc:var(--inc)">Einnahme</button><button type="button" data-t="sav" style="--tc:var(--sav)">Sparen &amp; Investieren</button></div>
@@ -261,7 +272,8 @@ let store=null,lastNew=null,undoData=null,toastT=null;
 // ---- storage: shared db (owner only) with local fallback
 const LS="haushalt.ledger.v1";
 const local={load(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return []}},save(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}};
-async function put(it){const body={date:it.date,amount:it.amount,cat:it.cat,note:it.note,pay:it.pay,fixed:!!it.fixed,type:cat(it.cat).t,created:it.created,updated:new Date().toISOString()};for(const k of ["sub","net","fee","parent","demo","ikey"])if(it[k]!==undefined&&it[k]!==""&&it[k]!==null)body[k]=it[k];
+let CARET=null;function careSoon(){clearTimeout(CARET);CARET=setTimeout(()=>{try{care()}catch(e){}},250)}
+async function put(it){if(!it.demo&&!it.parent)careSoon();const body={date:it.date,amount:it.amount,cat:it.cat,note:it.note,pay:it.pay,fixed:!!it.fixed,type:cat(it.cat).t,created:it.created,updated:new Date().toISOString()};for(const k of ["sub","net","fee","parent","demo","ikey"])if(it[k]!==undefined&&it[k]!==""&&it[k]!==null)body[k]=it[k];
   if(store){await store.doc(it.id).set(body)}else{const a=local.load().filter(x=>x.id!==it.id);a.push({id:it.id,...body});local.save(a);items=a;render()}}
 async function remove(id){if(store){await store.doc(id).delete()}else{const a=local.load().filter(x=>x.id!==id);local.save(a);items=a;render()}}
 function guessSub(c,t){if(c==="kap")return /zins|interest/i.test(t||"")?"Zinsen":/dividend|ausschütt|distribution|ertrag/i.test(t||"")?"Dividende":"";if(c==="unterback")return /unterhalt/i.test(t||"")&&!/nachteil/i.test(t||"")?"Unterhalt":"Nachteilsausgleich";if(c==="steuer"){t=(t||"").toLowerCase();if(/steuerberat|lohnsteuerhilfe/.test(t))return "Steuerberatung";if(/umsatzst|\bust\b|ust-?va/.test(t))return "Umsatzsteuer";if(/vorauszahl|\bvz\b/.test(t))return "Einkommensteuer-Vorauszahlung";if(/kirchenst|soli/.test(t))return "Kirchensteuer & Soli";if(/einkommenst|\best\b|nachzahl/.test(t))return "Einkommensteuer-Nachzahlung";return ""}if(c==="steuerback"){t=(t||"").toLowerCase();if(/umsatzst|\bust\b/.test(t))return "Umsatzsteuer";if(/einkommenst|\best\b/.test(t))return "Einkommensteuer";return ""}if(c!=="house")return "";t=(t||"").toLowerCase();if(/nachzahl/.test(t))return "Nebenkosten-Nachzahlung";if(/park|stellplatz|garage/.test(t))return "Parkplatz";if(/nebenkost/.test(t))return "Nebenkosten";if(/rundfunk|gez/.test(t))return "Rundfunkbeitrag";if(/\bgas\b/.test(t))return "Gas";if(/miete|vermiet|hausverwalt/.test(t))return "Miete";return ""}
@@ -415,7 +427,7 @@ function render(){
    const varTop=byc.find(x=>!["house","versich","strom","abo","steuer"].includes(x.c.id));if(varTop)tips.push(`Größter veränderbarer Posten: ${varTop.c.n} mit ${eur(varTop.v)} (Ø ${eur(varTop.v/am.length)} pro Monat).`);
    if(g("subs")>0)tips.push(`Abos kosten dich ${eur(g("subs"))} im Jahr. Nutzt du alle noch?`);
    trend.slice(0,2).forEach(t=>tips.push(`${t.c.n} ist zuletzt gestiegen: Ø ${eur(t.avgR)} pro Monat statt vorher ${eur(t.avgB)}.`));
-   const kn=(()=>{try{return KNAEULI}catch(e){return ""}})();
+   const kn=(()=>{try{return mokiNow()}catch(e){return ""}})();
    const rr=(l,v,b)=>`<tr${b?' style="font-weight:800"':""}><td>${l}</td><td class="num">${v}</td></tr>`;
    box.innerHTML=`<div class="anatips"><div class="kn">${kn}</div><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`+
    `<table class="taxt">`+rr("Einnahmen",eur(I))+rr("Ausgaben",eur(E))+rr("Gespart &amp; investiert",eur(S))+rr("Übrig",eur(I-E-S),1)+rr("Sparquote",pct(sq))+rr("Fixkosten-Anteil",E?pct(fixE/E):"–")+rr("Ø Ausgaben pro Monat",eur(E/am.length))+rr("Teuerster Monat",`${MN[hi.i]} · ${eur(hi.exp)}`)+rr("Sparsamster Monat",`${MN[lo.i]} · ${eur(lo.exp)}`)+(bizE||bizA?rr("Designclass &amp; Ravelry: Gewinn",eur(bizE-bizA)):"")+(unt?rr("Unterhalt &amp; Ausgleich (netto)",eur(unt)):"")+(kap?rr("Kapitalerträge",eur(kap)):"")+`</table>`+
@@ -566,7 +578,7 @@ $("imp").addEventListener("click",async e=>{if(e.target.id==="impcancel"){IMP=[]
     const it={id,date:x.date,amount:Math.round(x.amount*100)/100,cat:x.cat,note,...(x.cat==="designclass"&&x.subj?{sub:String(x.subj).slice(0,80)}:{}),pay:x.pay,fixed:false,type:cat(x.cat).t,created:now,updated:now,ikey:x.key};{const sb=guessSub(x.cat,x.text);if(sb)it.sub=sb}
     if(x.net&&x.fee>0){it.net=Math.round(x.net*100)/100;it.fee=Math.round(x.fee*100)/100;a.push({id:id+"-fee",parent:id,date:x.date,amount:it.fee,cat:x.feecat||"ppfee",note:cat(x.feecat||"ppfee").n+": "+(it.sub||note),pay:x.pay||"PayPal",fixed:false,type:"exp",created:now,updated:now})}
     a.push(it)}
-  local.save(a);items=a;IMP=[];saveImpDraft();$("imp").innerHTML=`<p class="note">${list.length} Einträge übernommen. Rückgängig geht über einzelnes Löschen oder "Backup laden".</p>`;render();renderNudges()});
+  local.save(a);items=a;IMP=[];saveImpDraft();careSoon();$("imp").innerHTML=`<p class="note">${list.length} Einträge übernommen. Rückgängig geht über einzelnes Löschen oder "Backup laden".</p>`;render();renderNudges()});
 // ---- reminders
 const APPURL=location.protocol==="https:"?location.origin+location.pathname:"https://heepark-apps.github.io/haushalt/";
 for(let d=1;d<=28;d++)$("r-md").insertAdjacentHTML("beforeend",`<option value="${d}"${d===3?" selected":""}>${d}.</option>`);
@@ -582,6 +594,42 @@ $("ics").addEventListener("click",()=>{if(!$("r-d").checked&&!$("r-w").checked&&
   const ics=makeICS();const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);a.download="haushalt-erinnerungen.ics";document.body.appendChild(a);a.click();a.remove()});
 // ---- nudges (in the app)
 const KNAEULI=`<svg viewBox="0 6 120 110" aria-hidden="true"><defs><radialGradient id="mumo" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e9ddff"/><stop offset="1" stop-color="#a98bf0"/></radialGradient></defs><ellipse cx="60" cy="110" rx="30" ry="4.5" fill="#000" opacity=".1"/><path d="M60 22c26 0 40 22 40 50 0 24-14 36-40 36S20 96 20 72c0-28 14-50 40-50z" fill="url(#mumo)"/><ellipse cx="44" cy="22" rx="7" ry="9" fill="#a98bf0" transform="rotate(-20 44 22)"/><ellipse cx="76" cy="22" rx="7" ry="9" fill="#a98bf0" transform="rotate(20 76 22)"/><ellipse cx="44" cy="25" rx="3" ry="4" fill="#ffc6d9" transform="rotate(-20 44 25)"/><ellipse cx="76" cy="25" rx="3" ry="4" fill="#ffc6d9" transform="rotate(20 76 25)"/><ellipse cx="46" cy="66" rx="5" ry="6.5" fill="#221b19"/><ellipse cx="74" cy="66" rx="5" ry="6.5" fill="#221b19"/><circle cx="48" cy="63.5" r="1.8" fill="#fff"/><circle cx="76" cy="63.5" r="1.8" fill="#fff"/><ellipse cx="37" cy="77" rx="6" ry="3.5" fill="#ff8fb3" opacity=".75"/><ellipse cx="83" cy="77" rx="6" ry="3.5" fill="#ff8fb3" opacity=".75"/><path d="M56 76q4 4 8 0" fill="none" stroke="#221b19" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="48" cy="106" rx="8" ry="4" fill="#9677e6"/><ellipse cx="72" cy="106" rx="8" ry="4" fill="#9677e6"/><ellipse cx="22" cy="78" rx="5" ry="8" fill="#a98bf0" transform="rotate(25 22 78)"/><ellipse cx="98" cy="78" rx="5" ry="8" fill="#a98bf0" transform="rotate(-25 98 78)"/></svg>`;
+const LSM="haushalt.moki";let MK={days:[],acc:"",seen:0};try{MK={...MK,...JSON.parse(localStorage.getItem(LSM)||"{}")}}catch(e){}
+const saveMK=()=>{try{localStorage.setItem(LSM,JSON.stringify(MK))}catch(e){}};
+const LVL=[0,3,7,14,21,30,45,60,90,120,180,250,365];
+const ACC=[["schleife","Schleife",2],["blume","Blume",3],["brille","Brille",4],["schal","Schal",5],["muetze","Mütze",6],["krone","Krone",8],["sterne","Sternchen",10]];
+function mokiSVG(o={}){let s=KNAEULI;const gid="mk"+Math.random().toString(36).slice(2,7);s=s.replace('id="mumo"',`id="${gid}"`).replace("url(#mumo)",`url(#${gid})`);
+  if(o.happy)s=s.replace('<path d="M56 76q4 4 8 0"','<path d="M53 75q7 8 14 0"');
+  const a={schleife:'<g transform="translate(60 24)"><path d="M0 0l-12-7v14z M0 0l12-7v14z" fill="#ff6f9f"/><circle r="3.5" fill="#ff3d7f"/></g>',
+   blume:'<g transform="translate(82 34)">'+[0,72,144,216,288].map(r=>`<ellipse cx="0" cy="-6" rx="4" ry="6" fill="#fff3a8" transform="rotate(${r})"/>`).join("")+'<circle r="3.5" fill="#ffb300"/></g>',
+   brille:'<g fill="none" stroke="#3b2f5c" stroke-width="2.2"><circle cx="46" cy="66" r="10"/><circle cx="74" cy="66" r="10"/><path d="M56 66h8"/></g>',
+   schal:'<path d="M28 90q32 14 64 0l-2 8q-30 12-60 0z" fill="#ff8f5a"/><path d="M76 96l6 16h-9l-3-14z" fill="#ff7a40"/>',
+   muetze:'<path d="M30 40q30-30 60 0q-30-8-60 0z" fill="#4f8df7"/><rect x="28" y="38" width="64" height="8" rx="4" fill="#2f6fe0"/><circle cx="60" cy="14" r="6" fill="#fff"/>',
+   krone:'<path d="M42 32l6-16 12 10 12-10 6 16z" fill="#ffc83d" stroke="#e0a100" stroke-width="1.5"/><circle cx="60" cy="24" r="2.5" fill="#ff5c8a"/>',
+   sterne:'<g fill="#ffcf3d"><path d="M14 30l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><path d="M104 20l1.5 4 4 .5-3 2.5 1 4-3.5-2-3.5 2 1-4-3-2.5 4-.5z"/><path d="M108 56l1 3 3 .4-2.2 1.8.7 3-2.5-1.6-2.5 1.6.7-3-2.2-1.8 3-.4z"/></g>'};
+  if(o.acc&&a[o.acc])s=s.replace("</svg>",a[o.acc]+"</svg>");return s}
+function mokiNow(){return mokiSVG({happy:true,acc:MK.acc})}
+function care(){const t=today();if(!MK.days.includes(t)){const lvBefore=petLevel().lv;MK.days.push(t);MK.days=[...new Set(MK.days)].sort().slice(-800);saveMK();const lvAfter=petLevel().lv;renderPet(lvAfter>lvBefore?"level":"first")}else renderPet("again")}
+function petLevel(){const n=MK.days.length;let lv=1;LVL.forEach((v,i)=>{if(n>=v)lv=i+1});const cur=LVL[lv-1],nxt=LVL[lv]??null;return {n,lv,cur,nxt}}
+function petStreak(){const set=new Set(MK.days);let d=new Date();if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let k=0;while(set.has(ymd(d))){k++;d.setDate(d.getDate()-1)}return k}
+const PRAISE=["Hmm, lecker! Danke fürs Eintragen!","Du bist großartig! Moki ist ganz stolz auf dich.","Yay! Wieder ein Stückchen Überblick. Toll gemacht!","Du kümmerst dich so gut um uns beide!","Mmmh, das hat geschmeckt! Du bist die Beste!","Jeder Eintrag zählt, und du machst das wunderbar!"];
+const HELLO=["Schön, dass du da bist! Magst du mich heute füttern? Einfach eine Ausgabe eintragen.","Hallo! Ich hab mich auf dich gefreut. Was gab es heute?","Da bist du ja! Ein kleiner Eintrag und ich hüpfe vor Freude."];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function burst(el,n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const box=$("pet").querySelector(".pet");if(!box)return;for(let i=0;i<n;i++){const b=document.createElement("span");b.className="burst";b.textContent=pick(["💜","💗","✨","⭐","🌸"]);b.style.left=(30+Math.random()*60)+"px";b.style.top=(60+Math.random()*20)+"px";b.style.setProperty("--dx",(Math.random()*80-40)+"px");b.style.animationDelay=(i*90)+"ms";box.appendChild(b);setTimeout(()=>b.remove(),1800+i*90)}}
+let PETMSG="";
+function renderPet(ev){if(!$("pet"))return;const L=petLevel(),st=petStreak(),fed=MK.days.includes(today());
+  let say=PETMSG||(fed?pick(["Heute schon satt und glücklich. Danke dir!","Ich bin so zufrieden heute. Du bist toll!","Bauch voll, Herz voll. Danke!"]):pick(HELLO));let party="";
+  if(ev==="first"||ev==="again"){say=pick(PRAISE);if(st>=2&&ev==="first")say+=` ${st} Tage am Stück!`}
+  if((ev==="first"||ev==="level")&&[3,7,14,30,50,100,200,365].includes(st))party=`🎉 ${st} Tage in Folge! Du bist unglaublich!`;
+  if(ev==="level"){const un=ACC.find(a=>a[2]===L.lv);party=(party?party+" ":"")+`🎉 Moki ist jetzt Stufe ${L.lv}!`+(un?` Neu: ${un[1]} zum Anziehen!`:"");say="Juhuu! Ich bin gewachsen, und das nur dank dir!"}
+  if(ev)PETMSG=say;
+  const pr=L.nxt?Math.round((L.n-L.cur)/(L.nxt-L.cur)*100):100;
+  $("pet").innerHTML=`<div class="pet"><button type="button" class="pm${ev?" jump":""}" id="petm" aria-label="Moki streicheln">${mokiNow()}</button><div><h3>Moki <span class="lv">Stufe ${L.lv}</span></h3><p class="say" role="status">${esc(say)}</p><div class="xp" aria-label="Fortschritt zur nächsten Stufe"><div style="width:${Math.max(4,pr)}%"></div></div><div class="meta"><span>💜 ${L.n} Pflegetage</span>${st>=2?`<span>✨ ${st} Tage am Stück</span>`:""}<span>${L.nxt?`noch ${L.nxt-L.n} bis Stufe ${L.lv+1}`:"höchste Stufe!"}</span></div></div>${party?`<div class="party">${party}</div>`:""}<div class="acc" role="group" aria-label="Moki anziehen">${ACC.filter((a,i)=>L.lv>=a[2]||ACC.findIndex(b=>L.lv<b[2])===i).map(a=>`<button type="button" data-acc="${a[0]}" class="${MK.acc===a[0]?"on":""}"${L.lv<a[2]?" disabled":""}>${L.lv<a[2]?"🔒 ":""}${a[1]}${L.lv<a[2]?` · Stufe ${a[2]}`:""}</button>`).join("")}</div></div>`;
+  if(ev)burst(null,ev==="level"||party?14:6)}
+$("pet").addEventListener("click",e=>{const a=e.target.closest("[data-acc]");if(a){MK.acc=MK.acc===a.dataset.acc?"":a.dataset.acc;saveMK();renderPet();return}
+  if(e.target.closest("#petm")){PETMSG=pick(["Hihi, das kitzelt!","Ich hab dich lieb!","Du machst das so gut mit deinen Finanzen!","Kuschel! 💜","Zusammen schaffen wir das!"]);renderPet();const m=$("petm");m.classList.add("jump");burst(null,4)}});
+if(!MK.init){const s2=new Set(MK.days);items.filter(x=>!x.demo&&x.created).forEach(x=>{const d=new Date(x.created);if(!isNaN(d))s2.add(ymd(d))});MK.days=[...s2].sort();MK.init=1;saveMK()}
+
 const LSN="haushalt.nudge";let ND={};try{ND=JSON.parse(localStorage.getItem(LSN)||"{}")}catch(e){}
 const saveND=()=>{try{localStorage.setItem(LSN,JSON.stringify(ND))}catch(e){}};
 function weekKey(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return ymd(x)}
@@ -591,9 +639,9 @@ function renderNudges(){const n=[],now=new Date(),t=today();
   const wk=weekKey(now);if(now.getDay()===0||now.getDay()===1){if(ND.week!==wk){const from=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-7));const w=items.filter(x=>x.date>from&&x.date<=t&&typ(x)==="exp"&&!x.fixed);n.push(`<div class="nudge"><b>Wochenrückblick mit Moki</b>Letzte 7 Tage: ${eur(w.reduce((a,x)=>a+x.amount,0))} in ${w.length} Einträgen. Fehlt etwas?<div class="row"><button class="btn ghost" data-n="week">Erledigt</button></div></div>`)}}
   const pm=now.getMonth()===0?(now.getFullYear()-1)+"-12":now.getFullYear()+"-"+pad(now.getMonth());const md=Number($("r-md").value)||3;
   if(now.getDate()>=md&&!(ND.months||[]).includes(pm)){const [py,pmm]=pm.split("-").map(Number);n.push(`<div class="nudge"><b>Kontoauszug ${MN[pmm-1]} abgleichen</b>Leg den Kontoauszug neben die App und trag nach, was fehlt. Ich warte hier!<div class="row"><button class="btn ghost" data-n="month" data-m="${pm}">Abgeglichen</button></div></div>`)}
-  $("nudges").innerHTML=n.length?`<div class="mascot"><div class="kn">${KNAEULI}</div><div class="bubbles">${n.join("")}</div></div>`:""}
+  $("nudges").innerHTML=n.length?`<div class="bubbles">${n.join("")}</div>`:"";renderPet()}
 $("nudges").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const k=b.dataset.n;
-  if(k==="nospend")ND.nospend=today();if(k==="week")ND.week=weekKey(new Date());if(k==="month"){ND.months=(ND.months||[]).concat(b.dataset.m).slice(-24)}saveND();renderNudges()});
+  if(k==="nospend"){ND.nospend=today();care()}if(k==="week")ND.week=weekKey(new Date());if(k==="month"){ND.months=(ND.months||[]).concat(b.dataset.m).slice(-24)}saveND();renderNudges()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();renderNudges()}});
 $("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:1,saved:new Date().toISOString(),items},null,1),"application/json");$("msg").textContent="Backup gespeichert. Am besten in iCloud Drive oder Dateien ablegen."});
 $("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");if(!a.length)throw 0;
@@ -614,7 +662,7 @@ function demoData(){let seed=7;const r=()=>(seed=seed*16807%2147483647)/21474836
 let started=false;try{started=localStorage.getItem("haushalt.started")==="1"}catch(e){}
 items=local.load();{let ch=false;items.forEach(x=>{if(x.cat==="nachteilback"){x.cat="unterback";x.type="exp";x.sub=x.sub||"Nachteilsausgleich";ch=true}});if(ch)local.save(items);try{for(const k of ["haushalt.rules","haushalt.vorlagen","haushalt.impdraft"]){const v=localStorage.getItem(k);if(v&&v.includes("nachteilback"))localStorage.setItem(k,v.replace(/"nachteilback"/g,unterback))}}catch(e){}}setTimeout(renderTpls,0);{const LSF="haushalt.formdraft";const F=["amount","note","sub"];const save=()=>{try{const o={};F.forEach(k=>o[k]=$(k).value);if(F.some(k=>o[k])&&!editing)localStorage.setItem(LSF,JSON.stringify(o));else localStorage.removeItem(LSF)}catch(e){}};F.forEach(k=>$(k).addEventListener("input",save));$("save").addEventListener("click",()=>setTimeout(save,500));try{const o=JSON.parse(localStorage.getItem(LSF)||"null");if(o)F.forEach(k=>{if(o[k])$(k).value=o[k]})}catch(e){}}setTimeout(()=>{try{const d=JSON.parse(localStorage.getItem(LSD)||"null");if(d&&d.imp&&d.imp.length&&!IMP.length){IMP=d.imp;renderImp(d.bank);const n=document.createElement("p");n.className="note";n.textContent="Dein angefangener Import ist noch da.";$("imp").prepend(n)}}catch(e){}},0);{let ch=false;items.forEach(x=>{if(x.cat==="house"&&!x.sub){const sb=guessSub("house",x.note);if(sb){x.sub=sb;ch=true}}});if(ch)local.save(items)}
 if(!started&&!items.length){items=demoData();local.save(items);try{localStorage.setItem("haushalt.started","1")}catch(e){}}
-render();renderNudges();$("kn2").innerHTML=KNAEULI;
+render();renderNudges();$("kn2").innerHTML=mokiNow();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function showUpd(){if($("updbar"))return;const d=document.createElement("div");d.id="updbar";d.setAttribute("role","status");d.innerHTML=`<span>Neue Version da.</span><button type="button" id="updgo">Aktualisieren</button><button type="button" id="updno" aria-label="Später">Später</button>`;document.body.appendChild(d);
   $("updgo").onclick=()=>{saveImpDraft();location.reload()};$("updno").onclick=()=>d.remove()}
