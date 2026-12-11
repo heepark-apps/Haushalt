@@ -419,7 +419,7 @@ function parseCSV(t){t=t.replace(/^\ufeff/,"");const first=t.split(/\r?\n/)[0]||
 function pDate(v){v=String(v||"").trim();let m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+"-"+m[2]+"-"+m[3];m=v.match(/^(\d{1,2})[./](\d{1,2})[./](\d{2,4})/);if(m){const y=m[3].length===2?"20"+m[3]:m[3];return y+"-"+pad(m[2])+"-"+pad(m[1])}return null}
 function pNum(v){v=String(v||"").trim().replace(/\s|€|EUR/g,"");if(!v)return null;if(/,\d+$/.test(v)&&!/\.\d+$/.test(v))v=v.replace(/\./g,"").replace(",",".");else v=v.replace(/,/g,"");const n=Number(v);return isFinite(n)?n:null}
 const H=(hs,...pats)=>{for(const p of pats){const i=hs.findIndex(h=>p.test(h));if(i>=0)return i}return -1};
-function guessCat(type,text,bank){const t=text.toLowerCase();if(bank==="Stripe"&&type==="inc")return "designclass";
+function guessCat(type,text,bank){const t=text.toLowerCase();if(bank==="Stripe"&&type==="inc")return "designclass";if(type==="inc"&&/paypal|stripe/.test(t)&&!/ravelry/.test(t))return "designclass";
   if(type==="sav")return /round.?up|aufrund|saveback/.test(t)?"roundup":/sparplan|savings plan/.test(t)?"plan":/buy trade|kauf|handel|trade|wertpapier/.test(t)?"invest":/etf/.test(t)?"plan":"roundup";
   if(type==="inc"){if(/finanzamt|steuerkasse|steuererstatt/.test(t))return "steuerback";if(/ravelry/.test(t))return "ravelry";if(/unterhalt/.test(t))return "unterhalt";if(/nachteil/.test(t))return "nachteil";if(/zins|interest|dividend|ausschütt|distribution|^ertrag|ertrag ·/.test(t))return "kap";if(/erstatt|refund|rückzahl|gutschrift/.test(t))return "erstatt";if(/class|kurs|klasse|workshop/.test(t))return "designclass";return "incetc"}
   if(/ravelry/.test(t))return "ravfee";for(const [re,id] of KEYS)if(re.test(text)&&cat(id).t==="exp")return id;return "etc"}
@@ -432,16 +432,17 @@ function ownTokens(){return ($("ownacc").value||"").split(/[,;\n]/).map(x=>normT
 const LSRU="haushalt.rules";function rules(){try{return JSON.parse(localStorage.getItem(LSRU)||"{}")}catch(e){return {}}}
 function partyKey(x){const p=normT((x.text||"").split(" · ")[0]).trim();return p.length>=3?x.dir+"|"+p:""}
 function rulesUI(){const n=Object.keys(rules()).length;const b=$("rulesclr");b.hidden=!n;b.textContent=`Gemerkte Zuordnungen löschen (${n})`}
-function addOwn(name){name=(name||"").trim();if(name.length<3)return;const cur=$("ownacc").value.split(",").map(x=>x.trim()).filter(Boolean);if(cur.some(c=>normT(c)===normT(name)))return;cur.push(name);$("ownacc").value=cur.join(", ");try{localStorage.setItem(LSO,$("ownacc").value)}catch(e){}}
+function addOwn(name){name=(name||"").trim();if(name.length<3||PROV.test(name))return;const cur=$("ownacc").value.split(",").map(x=>x.trim()).filter(Boolean);if(cur.some(c=>normT(c)===normT(name)))return;cur.push(name);$("ownacc").value=cur.join(", ");try{localStorage.setItem(LSO,$("ownacc").value)}catch(e){}}
 $("rulesclr").addEventListener("click",e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Wirklich löschen? Nochmal tippen";setTimeout(()=>{b.dataset.arm="";rulesUI()},3000);return}localStorage.removeItem(LSRU);b.dataset.arm="";rulesUI()});
 rulesUI();
+const PROV=/paypal|stripe|klarna|trade ?republic|\bn26\b|amazon pay|google pay|apple pay|sumup/i;
 function trList(){try{return JSON.parse(localStorage.getItem(LST)||"[]")}catch(e){return []}}
 function isTransfer(bank,x){const t=normT(x.text);const tn=t.replace(/\s/g,"");
   if(/umbuchung|eigenes konto|eigene konten|übertrag zwischen|kontoübertrag|own account|between accounts/.test(t))return true;
   if(bank!=="Trade Republic"&&/trade republic/.test(t)&&!/zinsen|interest/.test(t))return true;
   if(bank==="Trade Republic"&&/\bn26\b/.test(t))return true;
-  if(x.type==="inc"&&bank!=="PayPal"&&bank!=="Stripe"&&/paypal|stripe/.test(t))return true;
-  for(const o of ownTokens()){if(t.includes(o)||tn.includes(o.replace(/\s/g,"")))return true}
+  if(x.type==="inc"&&bank!=="PayPal"&&bank!=="Stripe"&&/paypal|stripe/.test(t)){const pf=/stripe/.test(t)?"st:":"pp:";const d1=new Date(x.date).getTime();if(items.some(y=>y.ikey&&y.ikey.startsWith(pf)&&typ(y)==="inc"&&d1-new Date(y.date).getTime()<=30*864e5&&d1>=new Date(y.date).getTime()))return true}
+  for(const o of ownTokens()){if(PROV.test(o))continue;if(t.includes(o)||tn.includes(o.replace(/\s/g,"")))return true}
   const d0=new Date(x.date).getTime();
   return trList().some(y=>Math.abs(y.amount-x.amount)<0.005&&y.type!==x.type&&y.bank!==bank&&Math.abs(new Date(y.date).getTime()-d0)<=4*864e5)}
 function analyse(rows){const hs=rows[0].map(h=>h.trim().toLowerCase());const body=rows.slice(1);let bank="Bank";
@@ -506,8 +507,10 @@ $("csvin").addEventListener("change",async e=>{const f=e.target.files[0];e.targe
   const rows=parseCSV(txt);if(rows.length<2){$("imp").innerHTML=`<p class="note">Die Datei ist leer oder keine CSV.</p>`;return}
   const a=analyse(rows);if(!a.bank){$("imp").innerHTML=`<p class="note">Spalten für Datum und Betrag nicht gefunden. Bitte die CSV-Datei direkt aus der Bank-App nehmen.</p>`;return}
   prepImp(a)});
+function ppMerchant(x){const m=(x.text||"").match(/(?:ihr einkauf bei|einkauf bei|purchase at|zahlung an|payment to)\s+([^,·]+?)(?:\s*[,·]|\s+\d|$)/i);return m?m[1].trim().slice(0,60):""}
 function prepImp(a){const keys=new Set(items.map(x=>x.ikey).filter(Boolean));
-  IMP=a.list.filter(x=>x.date&&x.amount>0).map((x,i)=>{const sameKey=keys.has(x.key);const near=items.some(y=>y.date===x.date&&Math.abs(y.amount-x.amount)<0.005&&typ(y)===x.type&&!y.demo);
+  IMP=a.list.filter(x=>x.date&&x.amount>0).map((x,i)=>{if(a.bank!=="PayPal"&&x.type==="exp"&&/paypal/i.test(x.text||"")){const mc=ppMerchant(x);x={...x,pay:"PayPal",text:(mc?mc+" (PayPal) · ":"")+x.text}}
+    const sameKey=keys.has(x.key);const d0=new Date(x.date).getTime();const near=items.some(y=>!y.demo&&typ(y)===x.type&&Math.abs(y.amount-x.amount)<0.005&&(y.date===x.date||((y.pay==="PayPal"||y.pay==="Stripe")!==(x.pay==="PayPal"||x.pay==="Stripe")||y.pay===x.pay&&x.pay==="PayPal")&&Math.abs(new Date(y.date).getTime()-d0)<=3*864e5));
     x={...x,dir:x.type};let c=guessCat(x.type,x.text,a.bank);const tr=x.type!=="sav"&&isTransfer(a.bank,x);let rl=false;
     if(!tr&&x.dir==="exp"&&/nachteil|unterhalt/i.test(x.text||""))c="unterback";
     if(!tr){const xt=alnum(x.text);const tp=tpls().find(t=>alnum(t.note).length>=4&&xt.includes(alnum(t.note))&&(cat(t.cat).t==="exp")===(x.dir==="exp"));if(tp){c=tp.cat;x.type=cat(tp.cat).t;x.subj=x.subj||tp.sub;var rlT=true}}
