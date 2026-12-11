@@ -64,7 +64,7 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 @media(prefers-reduced-motion:reduce){.kn svg{animation:none}}
 .bubbles .nudge{position:relative}.bubbles .nudge:first-child::before{content:"";position:absolute;left:-9px;top:22px;border:8px solid transparent;border-right-color:color-mix(in srgb,var(--band) 40%,var(--bg));border-left:0}
 .nudge{border-radius:14px;padding:12px 14px;margin-bottom:12px;background:color-mix(in srgb,var(--band) 10%,var(--bg));border:1.5px solid color-mix(in srgb,var(--band) 40%,var(--bg))}.nudge b{display:block;margin-bottom:2px}.nudge .row{margin-top:8px}.nudge .btn{min-height:40px;font-size:14px;padding:0 12px;flex:none}
-.irow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.irow .num{font-weight:800}.irow select{grid-column:2/4;min-height:40px;padding:6px 10px}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.irow.dup{opacity:.55}.irow .tag{font-size:12px;font-weight:700;color:var(--acc)}
+.irow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.irow .num{font-weight:800}.irow select{grid-column:2/4;min-height:40px;padding:6px 10px}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.irow.dup{opacity:.55}.irow .tag{font-size:12px;font-weight:700;color:var(--acc)}.irow.trf{opacity:.6}.irow.trf .num{text-decoration:line-through}.irow .tag.tr{color:#6b5bd6}
 .ihead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 4px}.ihead b{font-size:16px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btn{min-height:50px;border-radius:14px;border:0;font:700 17px inherit;font-family:inherit;cursor:pointer;padding:0 18px}
@@ -213,6 +213,9 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       <section class="yr" aria-labelledby="ih">
         <h2 id="ih">Kontoauszug importieren</h2>
         <p class="note" style="margin-top:0">PDF-Kontoauszug oder CSV-Datei von N26, Trade Republic oder PayPal wählen. Die Datei wird nur auf diesem Gerät gelesen. Die App erkennt das Format, schlägt Kategorien vor und markiert Einträge, die schon da sind.</p>
+        <label class="l" for="ownacc">Meine eigenen Konten (für Umbuchungen)</label>
+        <input class="t" id="ownacc" autocomplete="off" placeholder="z. B. dein Name, Trade Republic, N26, IBAN-Ende 1234">
+        <p class="note" style="margin-top:4px">Geld zwischen deinen eigenen Konten (z. B. N26 → Trade Republic) ist keine Einnahme und keine Ausgabe. Solche Buchungen werden als „Umbuchung“ erkannt und nicht gezählt. Mehrere Angaben mit Komma trennen. Bleibt nur auf diesem Gerät.</p>
         <label class="btn primary" style="display:grid;place-items:center">PDF oder CSV wählen<input type="file" id="csvin" accept=".csv,.pdf,text/csv,text/plain,application/pdf" hidden></label>
         <div id="imp"></div>
       </section>
@@ -402,6 +405,19 @@ function guessCat(type,text){const t=text.toLowerCase();
   if(type==="inc"){if(/ravelry/.test(t))return "ravelry";if(/unterhalt/.test(t))return "unterhalt";if(/nachteil/.test(t))return "nachteil";if(/zins|interest|dividend/.test(t))return "kap";if(/erstatt|refund|rückzahl|gutschrift/.test(t))return "erstatt";if(/class|kurs|klasse|workshop/.test(t))return "designclass";return "incetc"}
   if(/ravelry/.test(t))return "ravfee";for(const [re,id] of KEYS)if(re.test(text)&&cat(id).t==="exp")return id;return "etc"}
 let IMP=[];
+const LSO="haushalt.ownacc",LST="haushalt.transfers";
+try{$("ownacc").value=localStorage.getItem(LSO)||""}catch(e){}
+$("ownacc").addEventListener("change",()=>{try{localStorage.setItem(LSO,$("ownacc").value.trim())}catch(e){}});
+const normT=t=>String(t||"").toLowerCase().replace(/\s+/g," ");
+function ownTokens(){return ($("ownacc").value||"").split(/[,;\n]/).map(x=>normT(x).trim()).filter(x=>x.length>=3).map(x=>x.replace(/^iban-?ende\s*/,""))}
+function trList(){try{return JSON.parse(localStorage.getItem(LST)||"[]")}catch(e){return []}}
+function isTransfer(bank,x){const t=normT(x.text);const tn=t.replace(/\s/g,"");
+  if(/umbuchung|eigenes konto|eigene konten|übertrag zwischen|kontoübertrag|own account|between accounts/.test(t))return true;
+  if(bank!=="Trade Republic"&&/trade republic/.test(t)&&!/zinsen|interest/.test(t))return true;
+  if(bank==="Trade Republic"&&/\bn26\b/.test(t))return true;
+  for(const o of ownTokens()){if(t.includes(o)||tn.includes(o.replace(/\s/g,"")))return true}
+  const d0=new Date(x.date).getTime();
+  return trList().some(y=>Math.abs(y.amount-x.amount)<0.005&&y.type!==x.type&&y.bank!==bank&&Math.abs(new Date(y.date).getTime()-d0)<=4*864e5)}
 function analyse(rows){const hs=rows[0].map(h=>h.trim().toLowerCase());const body=rows.slice(1);let bank="Bank";
   const iBr=H(hs,/^brutto$|^gross$/),iFee=H(hs,/^gebühr$|^fee$/),iNet=H(hs,/^netto$|^net$/);
   if(iBr>=0&&iNet>=0){bank="PayPal";const iD=H(hs,/^datum$|^date$/),iN=H(hs,/^name$/),iT=H(hs,/^typ$|^type$/),iS=H(hs,/^status$/),iC=H(hs,/^währung$|^currency$/),iId=H(hs,/transaktionscode|transaction id/),iSub=H(hs,/betreff|subject|artikelbezeichnung|item title/);
@@ -454,17 +470,19 @@ $("csvin").addEventListener("change",async e=>{const f=e.target.files[0];e.targe
   prepImp(a)});
 function prepImp(a){const keys=new Set(items.map(x=>x.ikey).filter(Boolean));
   IMP=a.list.filter(x=>x.date&&x.amount>0).map((x,i)=>{const sameKey=keys.has(x.key);const near=items.some(y=>y.date===x.date&&Math.abs(y.amount-x.amount)<0.005&&typ(y)===x.type&&!y.demo);
-    const c=guessCat(x.type,x.text);return {...x,i,cat:c,dup:sameKey||near,on:!(sameKey||near||x.skip)}});
+    const c=guessCat(x.type,x.text);const tr=x.type!=="sav"&&isTransfer(a.bank,x);return {...x,i,cat:tr?"__tr":c,tr,dup:!tr&&(sameKey||near),on:!(tr||sameKey||near||x.skip)}});
   renderImp(a.bank)}
 function demoMonths(){const ms=new Set(IMP.filter(x=>x.on).map(x=>x.date.slice(0,7)));return [...ms].filter(m=>items.some(y=>y.demo&&y.date.slice(0,7)===m)).sort()}
-let BANK="";function renderImp(bank){BANK=bank;const opts=t=>CATS.map(c=>`<option value="${c.id}"${c.id===t?" selected":""}>${c.t==="inc"?"Einnahme":c.t==="sav"?"Sparen":"Ausgabe"}: ${c.n}</option>`).join("");
+let BANK="";function renderImp(bank){BANK=bank;const opts=t=>`<option value="__tr"${t==="__tr"?" selected":""}>Umbuchung (zählt nicht)</option>`+CATS.map(c=>`<option value="${c.id}"${c.id===t?" selected":""}>${c.t==="inc"?"Einnahme":c.t==="sav"?"Sparen":"Ausgabe"}: ${c.n}</option>`).join("");
   const n=IMP.filter(x=>x.on).length;
-  $("imp").innerHTML=`<div class="ihead"><b>${esc(bank)}: ${IMP.length} Buchungen, ${IMP.filter(x=>x.dup).length} schon vorhanden</b>${demoMonths().length?`<small style="flex-basis:100%;color:var(--mute)">Beispieldaten für ${demoMonths().map(m=>MN[Number(m.slice(5))-1]).join(", ")} werden durch die echten Einträge ersetzt.</small>`:""}<button class="btn ghost" type="button" id="impcancel" style="min-height:40px">Abbrechen</button></div>`+
-   IMP.map(x=>`<div class="irow${x.dup?" dup":""}"><input type="checkbox" data-ii="${x.i}"${x.on?" checked":""} aria-label="Übernehmen"><span>${dlabel(x.date)}<small>${esc(x.text||"–")}${x.dup?' <span class="tag">schon vorhanden</span>':x.skip?' <span class="tag">Umbuchung?</span>':""}${x.fee?" · Gebühr "+eur(x.fee):""}</small></span><span class="num" style="color:var(--${x.type==="inc"?"inc":x.type==="sav"?"sav":"ink"})">${x.type==="inc"?"+":""}${eur(x.amount)}</span><select class="t" data-ic="${x.i}" aria-label="Kategorie">${opts(x.cat)}</select></div>`).join("")+
+  $("imp").innerHTML=`<div class="ihead"><b>${esc(bank)}: ${IMP.length} Buchungen, ${IMP.filter(x=>x.dup).length} schon vorhanden${IMP.some(x=>x.tr)?`, ${IMP.filter(x=>x.tr).length} Umbuchungen`:""}</b>${demoMonths().length?`<small style="flex-basis:100%;color:var(--mute)">Beispieldaten für ${demoMonths().map(m=>MN[Number(m.slice(5))-1]).join(", ")} werden durch die echten Einträge ersetzt.</small>`:""}<button class="btn ghost" type="button" id="impcancel" style="min-height:40px">Abbrechen</button></div>`+
+   IMP.map(x=>`<div class="irow${x.dup?" dup":""}${x.tr?" trf":""}"><input type="checkbox" data-ii="${x.i}"${x.on?" checked":""} aria-label="Übernehmen"><span>${dlabel(x.date)}<small>${esc(x.text||"–")}${x.tr?' <span class="tag tr">Umbuchung, zählt nicht</span>':x.dup?' <span class="tag">schon vorhanden</span>':x.skip?' <span class="tag">Umbuchung?</span>':""}${x.fee?" · Gebühr "+eur(x.fee):""}</small></span><span class="num" style="color:var(--${x.type==="inc"?"inc":x.type==="sav"?"sav":"ink"})">${x.type==="inc"?"+":""}${eur(x.amount)}</span><select class="t" data-ic="${x.i}" aria-label="Kategorie">${opts(x.cat)}</select></div>`).join("")+
    `<button class="btn primary" type="button" id="impgo">${n} Einträge übernehmen</button>`}
-$("imp").addEventListener("change",e=>{const c=e.target.closest("[data-ii]"),s=e.target.closest("[data-ic]");if(c){IMP[c.dataset.ii].on=c.checked;renderImp(BANK)}if(s){const x=IMP[s.dataset.ic];x.cat=s.value;x.type=cat(s.value).t}});
+$("imp").addEventListener("change",e=>{const c=e.target.closest("[data-ii]"),s=e.target.closest("[data-ic]");if(c){IMP[c.dataset.ii].on=c.checked;renderImp(BANK)}if(s){const x=IMP[s.dataset.ic];if(s.value==="__tr"){x.tr=true;x.cat="__tr";x.on=false}else{const was=x.tr;x.tr=false;x.cat=s.value;x.type=cat(s.value).t;if(was)x.on=true}renderImp(BANK)}});
 $("imp").addEventListener("click",async e=>{if(e.target.id==="impcancel"){IMP=[];$("imp").innerHTML="";return}
-  if(e.target.id!=="impgo")return;const list=IMP.filter(x=>x.on);if(!list.length)return;e.target.disabled=true;
+  if(e.target.id!=="impgo")return;const list=IMP.filter(x=>x.on&&!x.tr);
+  {const trs=trList();const ks=new Set(trs.map(y=>y.key));for(const x of IMP)if(x.tr&&!ks.has(x.key))trs.push({key:x.key,date:x.date,amount:Math.round(x.amount*100)/100,type:x.type,bank:BANK});try{localStorage.setItem(LST,JSON.stringify(trs.slice(-500)))}catch(err){}}
+  if(!list.length){IMP=[];$("imp").innerHTML=`<p class="note">Nichts übernommen. Umbuchungen wurden gemerkt.</p>`;return}e.target.disabled=true;
   const ms=new Set(list.map(x=>x.date.slice(0,7)));const a=local.load().filter(y=>!(y.demo&&ms.has(y.date.slice(0,7))));const now=new Date().toISOString();
   for(const x of list){const id=newId()+x.i;const note=(x.text||"").split(" · ")[0].slice(0,120);
     const it={id,date:x.date,amount:Math.round(x.amount*100)/100,cat:x.cat,note,pay:x.pay,fixed:false,type:cat(x.cat).t,created:now,updated:now,ikey:x.key};{const sb=guessSub(x.cat,note);if(sb)it.sub=sb}
