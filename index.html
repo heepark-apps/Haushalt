@@ -731,12 +731,38 @@ function petLevel(){const n=MK.days.length;let lv=1;LVL.forEach((v,i)=>{if(n>=v)
 function petStreak(){const set=new Set(MK.days);let d=new Date();if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let k=0;while(set.has(ymd(d))){k++;d.setDate(d.getDate()-1)}return k}
 const PRAISE=["Hmm, lecker! Danke fürs Eintragen!","Du bist großartig! Moki ist ganz stolz auf dich.","Yay! Wieder ein Stückchen Überblick. Toll gemacht!","Du kümmerst dich so gut um uns beide!","Mmmh, das hat geschmeckt! Du bist die Beste!","Jeder Eintrag zählt, und du machst das wunderbar!"];
 const NOSPEND=["Ein Tag ohne Ausgaben, super gespart! Aber beim Essen bitte nie sparen. Gönn dir was Leckeres!","Wow, heute nichts ausgegeben! Ich bin stolz auf dich. Und denk dran: Gutes Essen ist kein Luxus, das hast du verdient.","Spartag geschafft! Aber versprich mir, dass du dir trotzdem etwas Feines kochst oder kaufst.","Klasse gespart! Nur beim Essen nicht knausern, ja? Dein Bauch und ich wollen, dass es dir gut geht.","Null Ausgaben heute, du Sparheldin! Aber für Obst, Gemüse und etwas Süßes darf immer Geld da sein."];
-const HELLO=["Schön, dass du da bist! Magst du mich heute füttern? Einfach eine Ausgabe eintragen.","Hallo! Ich hab mich auf dich gefreut. Was gab es heute?","Da bist du ja! Ein kleiner Eintrag und ich hüpfe vor Freude."];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function burst(el,n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const box=$("pet").querySelector(".pet");if(!box)return;for(let i=0;i<n;i++){const b=document.createElement("span");b.className="burst";b.textContent=pick(["💜","💗","✨","⭐","🌸"]);b.style.left=(30+Math.random()*60)+"px";b.style.top=(60+Math.random()*20)+"px";b.style.setProperty("--dx",(Math.random()*80-40)+"px");b.style.animationDelay=(i*90)+"ms";box.appendChild(b);setTimeout(()=>b.remove(),1800+i*90)}}
+/* Mokis Sätze: [Deutsch, Koreanisch]. Moki redet wie ein Freund, Geld nur ab und zu. */
+const KO=(window.HH_LANG||"ko")==="ko";const ml=a=>{const x=pick(a);return KO?x[1]:x[0]};
+const SEASON=(()=>{const m=new Date().getMonth();return m<2||m===11?"w":m<5?"f":m<8?"s":"h"})();
+const ML={
+ morning:[["Guten Morgen! Gut geschlafen?","좋은 아침! 잘 잤어?"],["Morgen! Hast du schon gefrühstückt?","좋은 아침! 아침은 먹었어?"],["Ein neuer Tag! Ich hab mich auf dich gefreut.","새로운 하루야! 너 기다리고 있었어."]],
+ day:[["Da bist du ja! Wie läuft dein Tag?","왔구나! 오늘 하루는 어때?"],["Hallo! Hast du schon was Leckeres gegessen?","안녕! 맛있는 거 먹었어?"],["Schön, dich zu sehen. Mach zwischendurch mal Pause, ja?","보니까 좋다. 중간중간 좀 쉬어 가, 알았지?"]],
+ evening:[["Da bist du ja! Wie war dein Tag?","왔구나! 오늘 하루는 어땠어?"],["Guten Abend! Jetzt ist Zeit zum Ausruhen.","좋은 저녁! 이제 푹 쉴 시간이야."],["Du hast heute bestimmt viel geschafft. Gut gemacht!","오늘도 많은 일 했지? 수고했어!"]],
+ night:[["Noch wach? Vergiss nicht zu schlafen.","아직 안 잤어? 잠은 꼭 자야 해."],["Psst, es ist schon spät. Morgen ist auch noch ein Tag.","쉿, 벌써 늦었어. 내일도 있으니까 천천히 해."]],
+ mon:[["Montag! Wir starten ganz entspannt in die Woche.","월요일이다! 이번 주도 천천히 시작하자."]],
+ fri:[["Freitag! Hast du schon was Schönes fürs Wochenende vor?","금요일이야! 주말에 뭐 재밌는 거 할 거야?"]],
+ wkend:[["Wochenende! Gönn dir heute etwas Ruhe.","주말이다! 오늘은 좀 쉬엄쉬엄 해."],["Endlich Wochenende. Ich stricke heute ganz gemütlich.","드디어 주말. 나는 오늘 느긋하게 뜨개질할 거야."]],
+ w:[["Draußen ist es kalt. Zieh dich warm an!","밖에 춥다. 따뜻하게 입고 다녀!"],["Bei der Kälte will ich nur Tee und Decke.","이렇게 추운 날엔 따뜻한 차랑 담요가 최고야."]],
+ f:[["Draußen blüht alles. Riechst du den Frühling?","밖에 꽃이 피었어. 봄 냄새 나?"]],
+ s:[["So warm heute! Denk ans Trinken.","오늘 덥다! 물 많이 마셔."],["Ein Eis wäre jetzt schön, oder?","지금 아이스크림 하나 먹으면 좋겠다, 그치?"]],
+ h:[["Die Blätter werden bunt. Ich mag den Herbst.","나뭇잎이 물들었어. 나는 가을이 좋아."],["Regen am Fenster… ich hätte gern einen warmen Tee.","창밖에 비 온다… 따뜻한 차 마시고 싶다."]],
+ muse:[["Mein Schal ist fast fertig. Ich zeig ihn dir, wenn er fertig ist!","목도리 거의 다 떴어. 완성되면 보여 줄게!"],["Ich hab heute ein neues Muster ausprobiert. Hihi.","오늘 새로운 무늬 떠 봤어. 히히."],["Weißt du was? Ich bin gern bei dir.","있잖아, 나는 너랑 있는 게 좋아."],["Ich hab ein bisschen geträumt… von Zimtschnecken.","나 잠깐 꿈꿨어… 시나몬롤 꿈."]],
+ cheer:[["War heute anstrengend? Mach langsam, ja?","오늘 좀 힘들었지? 쉬엄쉬엄 해."],["Du machst das viel besser, als du denkst.","너는 생각보다 훨씬 잘하고 있어."],["Ich bin immer auf deiner Seite.","나는 언제나 네 편이야."],["Atme mal tief durch. Du schaffst das.","숨 한번 크게 쉬어 봐. 너는 할 수 있어."]],
+ away:[["Ich hab dich vermisst! Wie geht's dir?","보고 싶었어! 잘 지냈어?"],["Da bist du wieder! Ich freu mich so.","다시 왔구나! 너무 반가워."]],
+ awaynote:[["Kein Stress wegen der verpassten Tage. Die holen wir später ganz entspannt mit dem Kontoauszug nach.","못 적은 날은 걱정 마. 나중에 은행 내역으로 천천히 채우면 돼."]],
+ fed:[["Danke, dass du mir erzählt hast. Zusammen fühlt es sich gut an.","알려 줘서 고마워. 같이 하니까 든든해."],["Was hast du heute Schönes gemacht?","오늘은 뭐 좋은 일 있었어?"],["Du kümmerst dich so gut um uns beide.","너는 우리 둘 다 정말 잘 챙기고 있어."]],
+ exp:[["Danke fürs Erzählen!","알려 줘서 고마워!"],["Hast du was Leckeres gegessen? Ich bin neugierig!","맛있는 거 먹었어? 나도 궁금하다!"],["Notiert! Zusammen ist es leichter.","적어 뒀어! 같이 하니까 쉽다."],["Gut, dass du an dich denkst.","너 자신도 잘 챙기고 있구나."]],
+ inc:[["Oh, wie schön! Das hast du dir verdient.","와, 좋다! 네가 열심히 한 덕분이야."],["Juhu! Deine Arbeit lohnt sich.","야호! 네 노력이 빛을 보네."]],
+ sav:[["Für dein Zukunfts-Ich! Das ist lieb von dir.","미래의 너를 위한 선물이야! 멋지다."],["Ein kleines Stück Sicherheit mehr. Super!","든든함이 조금 더 쌓였어. 최고야!"]],
+ tap:[["Hihi, das kitzelt!","히히, 간지러워!"],["Ich hab dich lieb!","너 좋아해!"],["Kuschel! 💜","꼬옥! 💜"],["Zusammen schaffen wir alles.","우리 같이면 뭐든 할 수 있어."],["Möchtest du kurz mit mir stricken?","잠깐 나랑 뜨개질할래?"]]
+};
+function mokiChat(fed){const h=new Date().getHours(),wd=new Date().getDay(),pool=[];const tod=h<5||h>=23?"night":h<11?"morning":h<17?"day":"evening";
+  pool.push(...ML[tod],...ML.muse,...ML.cheer,...ML[SEASON]);if(wd===1)pool.push(...ML.mon);if(wd===5)pool.push(...ML.fri);if(wd===0||wd===6)pool.push(...ML.wkend);if(fed)pool.push(...ML.fed,...ML.fed);return ml(pool)}
 let PETMSG="",PETNS=false;
 function renderPet(ev){if(!$("pet"))return;const L=petLevel(),st=petStreak(),fed=MK.days.includes(today());
-  let say=PETMSG||(fed?pick(["Heute schon satt und glücklich. Danke dir!","Ich bin so zufrieden heute. Du bist toll!","Bauch voll, Herz voll. Danke!"]):pick(HELLO));let party="";
+  let say=PETMSG||mokiChat(fed);let party="";
   if(ev==="first"||ev==="again"){say=PETNS?pick(NOSPEND):pick(PRAISE);if(st>=2&&ev==="first")say+=` ${st} Tage am Stück!`}
   if((ev==="first"||ev==="level")&&[3,7,14,30,50,100,200,365].includes(st))party=`🎉 ${st} Tage in Folge! Du bist unglaublich!`;
   if(ev==="level"){const un=ACC.find(a=>a[2]===L.lv);party=(party?party+" ":"")+`🎉 Moki ist jetzt Stufe ${L.lv}!`+(un?` Neu: ${un[1]} zum Anziehen!`:"");say="Juhuu! Ich bin gewachsen, und das nur dank dir!"}
@@ -746,7 +772,7 @@ function renderPet(ev){if(!$("pet"))return;const L=petLevel(),st=petStreak(),fed
   $("pet").innerHTML=`<div class="pet"><button type="button" class="pm${ev?" jump":""}" id="petm" aria-label="Moki streicheln">${mokiNow()}</button><div><h3>Moki <span class="lv">Stufe ${L.lv}</span></h3><p class="say" role="status">${esc(say)}</p><div class="xp" aria-label="Fortschritt zur nächsten Stufe"><div style="width:${Math.max(4,pr)}%"></div></div><div class="meta"><span>💜 ${L.n} Pflegetage</span>${st>=2?`<span>✨ ${st} Tage am Stück</span>`:""}<span>${L.nxt?`noch ${L.nxt-L.n} bis Stufe ${L.lv+1}`:"höchste Stufe!"}</span></div></div>${party?`<div class="party">${party}</div>`:""}<div class="acc" role="group" aria-label="Moki anziehen">${ACC.filter((a,i)=>L.lv>=a[2]||ACC.findIndex(b=>L.lv<b[2])===i).map(a=>`<button type="button" data-acc="${a[0]}" class="${MK.acc===a[0]?"on":""}"${L.lv<a[2]?" disabled":""}>${L.lv<a[2]?"🔒 ":""}${a[1]}${L.lv<a[2]?` · Stufe ${a[2]}`:""}</button>`).join("")}</div></div>`;
   if(ev)burst(null,ev==="level"||party?14:6)}
 $("pet").addEventListener("click",e=>{const a=e.target.closest("[data-acc]");if(a){MK.acc=MK.acc===a.dataset.acc?"":a.dataset.acc;saveMK();renderPet();return}
-  if(e.target.closest("#petm")){PETMSG=pick(["Hihi, das kitzelt!","Ich hab dich lieb!","Du machst das so gut mit deinen Finanzen!","Kuschel! 💜","Zusammen schaffen wir das!"]);renderPet();const m=$("petm");m.classList.add("jump");burst(null,4)}});
+  if(e.target.closest("#petm")){PETMSG=ml(ML.tap);renderPet();const m=$("petm");m.classList.add("jump");burst(null,4)}});
 
 const LSMS="haushalt.mokiset";let MS={sound:false,vib:false,play:true};try{MS={...MS,...JSON.parse(localStorage.getItem(LSMS)||"{}")}}catch(e){}
 ["sound","vib","play"].forEach(k=>{const el=$("mk-"+k);if(!el)return;el.checked=!!MS[k];el.addEventListener("change",()=>{MS[k]=el.checked;try{localStorage.setItem(LSMS,JSON.stringify(MS))}catch(e){}if(k==="sound"&&el.checked)chime(1);if(k==="vib"&&el.checked)buzz()})});
@@ -760,9 +786,10 @@ function closeOverlay(){const d=$("mokio");if(d)d.remove()}
 addEventListener("keydown",e=>{if(e.key==="Escape")closeOverlay()});
 const daysBetween=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
 function greetLines(){const h=new Date().getHours();const L=[];const last=MK.lastOpen||(MK.days.length?MK.days[MK.days.length-1]:null);const away=last?daysBetween(last,today()):0;
-  if(away>=3){L.push(["Da bist du ja!",`Ich hab dich vermisst und freu mich riesig, dass du wieder da bist. Verpasste Tage kannst du ganz entspannt mit dem Kontoauszug nachholen.`])}
-  else L.push([h<5?"Noch wach?":h<11?"Guten Morgen!":h<17?"Hallo!":h<22?"Guten Abend!":"Schön, dich zu sehen!",pick(["Schön, dass du da bist. Ich hab schon gestrickt und auf dich gewartet.","Ich freu mich so, dich zu sehen! Was steht heute an?","Da ist ja mein Lieblingsmensch! Lass uns zusammen den Überblick behalten."])]);
-  const st=budgetState(new Date().getFullYear(),new Date().getMonth()+1);if(st)L.push(["",{happy:"Dein Budget sieht super aus. Weiter so!",focus:"Beim Budget sind wir gut unterwegs. Ein bisschen achtsam, dann passt es.",cheer:"Beim Budget wird es knapp, aber kein Stress: Wir schaffen das zusammen!"}[st.mood]]);
+  const wd=new Date().getDay(),tod=h<5||h>=23?"night":h<11?"morning":h<17?"day":"evening";
+  if(away>=3)L.push([KO?"보고 싶었어!":"Ich hab dich vermisst!",ml(ML.away.slice(1))+" "+ml(ML.awaynote)]);
+  else{const extra=wd===1?ML.mon:wd===5?ML.fri:(wd===0||wd===6)?ML.wkend:ML[SEASON];L.push([{night:KO?"아직 안 잤어?":"Noch wach?",morning:KO?"좋은 아침!":"Guten Morgen!",day:KO?"안녕!":"Hallo!",evening:KO?"좋은 저녁!":"Guten Abend!"}[tod],ml(ML[tod].concat(extra,ML.cheer))])}
+  const st=budgetState(new Date().getFullYear(),new Date().getMonth()+1);if(st&&Math.random()<.3)L.push(["",{happy:"Dein Budget sieht super aus. Weiter so!",focus:"Beim Budget sind wir gut unterwegs. Ein bisschen achtsam, dann passt es.",cheer:"Beim Budget wird es knapp, aber kein Stress: Wir schaffen das zusammen!"}[st.mood]]);
   return {L,away}}
 function monthClose(){const now=new Date();const pmD=new Date(now.getFullYear(),now.getMonth()-1,1);const pk=pmD.getFullYear()+"-"+pad(pmD.getMonth()+1);MK.closed=MK.closed||[];
   if(MK.closed.includes(pk))return false;const mi=items.filter(x=>!x.demo&&x.date.slice(0,7)===pk);if(!mi.length){MK.closed.push(pk);saveMK();return false}
@@ -780,8 +807,8 @@ function cornerPlay(){if(MCbusy)return;const r=Math.random();if(r<.6)cornerSet("
 function cornerOn(){if(!MS.play||curPage()!=="home")return;clearTimeout(MCT);if(!MC.classList.contains("on")){cornerSet("knit");MC.classList.add("on");clearInterval(MCA);MCA=setInterval(cornerPlay,7000)}}
 function cornerOff(){clearTimeout(MCT);MCT=setTimeout(()=>{if(MCbusy)return;MC.classList.remove("on");clearInterval(MCA)},500)}
 $("f").addEventListener("focusin",cornerOn);$("f").addEventListener("focusout",()=>setTimeout(()=>{if(!$("f").contains(document.activeElement))cornerOff()},50));
-function mokiReact(t){const lines={exp:["Lecker, danke!","Notiert! Du machst das super.","Mmh, eingetragen!","Danke fürs Füttern!"],inc:["Juhu, Geld ist reingekommen!","Yay, Einnahme! Toll!","Wie schön, Geld auf dem Konto!"],sav:["Gespart! Du bist toll.","Für dein Zukunfts-Ich! Super!","Sparschwein freut sich!"]}[t]||["Danke!"];
-  MCbusy=true;clearTimeout(MCT);cornerSet(t==="exp"?"happy":"cheer",pick(lines),t==="sav"?"🐷":t==="inc"?"👏":"💜");MC.classList.add("on");MC.classList.remove("hop");void MC.offsetWidth;MC.classList.add("hop");chime(0);buzz();
+function mokiReact(t){const k=ML[t]?t:"exp";
+  MCbusy=true;clearTimeout(MCT);cornerSet(t==="exp"?"happy":"cheer",ml(ML[k]),t==="sav"?"🐷":t==="inc"?"👏":"💜");MC.classList.add("on");MC.classList.remove("hop");void MC.offsetWidth;MC.classList.add("hop");chime(0);buzz();
   setTimeout(()=>{MCbusy=false;if($("f").contains(document.activeElement)&&MS.play)cornerSet("knit");else{MC.classList.remove("on");clearInterval(MCA)}},2600)}
 function petBackfill(){if(MK.init>=2)return;const s2=new Set(MK.days);items.filter(x=>!x.demo&&!x.parent).forEach(x=>{for(const k of ["created","updated"]){const d=new Date(x[k]);if(x[k]&&!isNaN(d))s2.add(ymd(d))}});MK.days=[...s2].filter(d=>d<=today()).sort();MK.init=2;saveMK()}
 
