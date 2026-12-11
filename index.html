@@ -58,6 +58,12 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .dq{display:flex;gap:6px;margin-top:6px}.dq button{flex:1;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer}.dq button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}.dq button:focus-visible{outline:3px solid var(--acc)}
 .fx{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;cursor:pointer;font-size:15px}.fx input{width:22px;height:22px;accent-color:var(--acc)}
 .amt.sm input{font-size:26px}.amt.sm span{font-size:20px}
+.rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
+.mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.kn svg{animation:none}}
+.bubbles .nudge{position:relative}.bubbles .nudge:first-child::before{content:"";position:absolute;left:-9px;top:22px;border:8px solid transparent;border-right-color:color-mix(in srgb,var(--band) 40%,var(--bg));border-left:0}
+.nudge{border-radius:14px;padding:12px 14px;margin-bottom:12px;background:color-mix(in srgb,var(--band) 10%,var(--bg));border:1.5px solid color-mix(in srgb,var(--band) 40%,var(--bg))}.nudge b{display:block;margin-bottom:2px}.nudge .row{margin-top:8px}.nudge .btn{min-height:40px;font-size:14px;padding:0 12px;flex:none}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btn{min-height:50px;border-radius:14px;border:0;font:700 17px inherit;font-family:inherit;cursor:pointer;padding:0 18px}
 .primary{background:var(--acc);color:#fff;width:100%;margin-top:18px}
@@ -137,6 +143,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
 </header>
 <main>
   <section class="card" id="entry" aria-labelledby="eh">
+    <div id="nudges"></div>
     <h2 id="eh">Ausgabe eintragen</h2>
       <div class="seg" role="group" aria-label="Art"><button type="button" data-t="exp" style="--tc:var(--acc)">Ausgabe</button><button type="button" data-t="inc" style="--tc:var(--inc)">Einnahme</button><button type="button" data-t="sav" style="--tc:var(--sav)">Sparen &amp; Investieren</button></div>
     <form id="f" autocomplete="off">
@@ -189,6 +196,17 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <table class="taxt" id="taxt"></table>
         <h2 class="sub" style="color:var(--ink)">Selbständig: Designclass &amp; Ravelry</h2>
         <table class="taxt" id="biz"></table>
+      </section>
+      <section class="yr" aria-labelledby="rh">
+        <div class="mascot"><div class="kn" id="kn2"></div><h2 id="rh" style="align-self:center">Erinnerungen von Knäuli</h2></div>
+        <p class="note" style="margin-top:0">Die App kann sich auf dem iPhone nicht selbst melden. Darum kommen die Erinnerungen über deinen Kalender: einmal hinzufügen, dann erinnert er dich automatisch. Ein Tipp auf den Link in der Erinnerung öffnet die App.</p>
+        <div class="rem">
+          <label class="fx"><input type="checkbox" id="r-d" checked><span>Täglich um</span></label><input class="t tm" type="time" id="r-dt" value="20:30">
+          <label class="fx"><input type="checkbox" id="r-w" checked><span>Wöchentlich am</span></label><span class="rr"><select class="t" id="r-wd"><option value="MO">Montag</option><option value="TU">Dienstag</option><option value="WE">Mittwoch</option><option value="TH">Donnerstag</option><option value="FR">Freitag</option><option value="SA">Samstag</option><option value="SU" selected>Sonntag</option></select><input class="t tm" type="time" id="r-wt" value="19:00"></span>
+          <label class="fx"><input type="checkbox" id="r-m" checked><span>Monatlich am</span></label><span class="rr"><select class="t" id="r-md"></select><input class="t tm" type="time" id="r-mt" value="19:00"></span>
+        </div>
+        <button class="btn primary" id="ics" type="button">Zum Kalender hinzufügen</button>
+        <p class="note">Klappt das nicht, diese Links in Safari öffnen: <a href="reminders/taeglich.ics">täglich 20:30</a> · <a href="reminders/woechentlich.ics">sonntags 19:00</a> · <a href="reminders/monatlich.ics">am 3. um 19:00</a></p>
       </section>
       <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="copyfix" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
       <textarea id="csvbox" hidden readonly aria-label="CSV"></textarea>
@@ -260,7 +278,7 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();
   try{await put(it);const fid=it.id+"-fee";
     if(fee>0)await put({id:fid,parent:it.id,date:it.date,amount:fee,cat:"ppfee",note:"PayPal-Gebühr: "+(it.sub||it.note||cat(it.cat).n),pay:"PayPal",fixed:false,created:it.created});
     else if(items.some(x=>x.id===fid))await remove(fid);lastNew=it.id;$("msg").textContent=(editing?"Geändert: ":"Gespeichert: ")+cat(it.cat).n+" "+eur(it.amount);
-    const [y,m]=it.date.split("-").map(Number);view={y,m};resetForm(true);$("amount").focus()}
+    const [y,m]=it.date.split("-").map(Number);view={y,m};resetForm(true);renderNudges();$("amount").focus()}
   catch(err){$("msg").textContent=err&&err.code==="quota_exceeded"?"Speicher voll. Bitte alte Einträge exportieren und löschen.":"Speichern fehlgeschlagen. Bitte gleich noch einmal versuchen."}
   finally{$("save").disabled=false}});
 function dqSync(){const v=$("date").value,y=new Date();y.setDate(y.getDate()-1);document.querySelectorAll("[data-dq]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.dq==="0"&&v===today())||(b.dataset.dq==="1"&&v===ymd(y))))}
@@ -361,6 +379,34 @@ $("csv").addEventListener("click",async()=>{
   dl("haushalt-"+today()+".csv",csv,"text/csv");
 });
 
+// ---- reminders
+const APPURL=location.protocol==="https:"?location.origin+location.pathname:"https://heepark-apps.github.io/haushalt/";
+for(let d=1;d<=28;d++)$("r-md").insertAdjacentHTML("beforeend",`<option value="${d}"${d===3?" selected":""}>${d}.</option>`);
+const LSR="haushalt.reminders";try{const o=JSON.parse(localStorage.getItem(LSR)||"null");if(o)for(const k in o){const el=$(k);if(el){if(el.type==="checkbox")el.checked=o[k];else el.value=o[k]}}}catch(e){}
+document.querySelectorAll(".rem input,.rem select").forEach(el=>el.addEventListener("change",()=>{const o={};document.querySelectorAll(".rem input,.rem select").forEach(x=>o[x.id]=x.type==="checkbox"?x.checked:x.value);try{localStorage.setItem(LSR,JSON.stringify(o))}catch(e){}}));
+function icsEvent(uid,title,desc,start,rrule){const st=start.replace(/[-:]/g,"");return ["BEGIN:VEVENT","UID:"+uid+"@haushalt","DTSTAMP:20261211T000000Z","DTSTART;TZID=Europe/Berlin:"+st,"DURATION:PT10M","RRULE:"+rrule,"SUMMARY:"+title,"DESCRIPTION:"+desc+"\\n"+APPURL,"URL:"+APPURL,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+title,"TRIGGER:PT0M","END:VALARM","END:VEVENT"]}
+function makeICS(){const t=new Date();const base=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());const ev=[];
+  if($("r-d").checked)ev.push(...icsEvent("daily","Knäuli fragt: Heute schon eingetragen?","Kurz die Ausgaben von heute eintragen.",base+"T"+$("r-dt").value+":00","FREQ=DAILY"));
+  if($("r-w").checked)ev.push(...icsEvent("weekly","Knäuli: Zeit für den Wochenrückblick","Woche durchsehen: fehlt etwas? Round-Ups und PayPal prüfen.",base+"T"+$("r-wt").value+":00","FREQ=WEEKLY;BYDAY="+$("r-wd").value));
+  if($("r-m").checked)ev.push(...icsEvent("monthly","Knäuli: Kontoauszug abgleichen","Kontoauszug mit der App vergleichen, Fixkosten übernehmen, Belege ablegen.",base+"T"+$("r-mt").value+":00","FREQ=MONTHLY;BYMONTHDAY="+$("r-md").value));
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Haushaltsbuch//DE","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VTIMEZONE","TZID:Europe/Berlin","BEGIN:DAYLIGHT","TZOFFSETFROM:+0100","TZOFFSETTO:+0200","TZNAME:CEST","DTSTART:19700329T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","END:DAYLIGHT","BEGIN:STANDARD","TZOFFSETFROM:+0200","TZOFFSETTO:+0100","TZNAME:CET","DTSTART:19701025T030000","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","END:STANDARD","END:VTIMEZONE",...ev,"END:VCALENDAR"].join("\r\n")}
+$("ics").addEventListener("click",()=>{if(!$("r-d").checked&&!$("r-w").checked&&!$("r-m").checked){$("msg").textContent="Bitte mindestens eine Erinnerung auswählen.";return}
+  const ics=makeICS();const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);a.download="haushalt-erinnerungen.ics";document.body.appendChild(a);a.click();a.remove()});
+// ---- nudges (in the app)
+const KNAEULI=`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="kg" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffb3a6"/><stop offset="1" stop-color="#f0624d"/></radialGradient></defs><line x1="70" y1="10" x2="52" y2="44" stroke="#c9a46a" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="9" r="5.5" fill="#ffd23f"/><line x1="90" y1="16" x2="66" y2="46" stroke="#c9a46a" stroke-width="5" stroke-linecap="round"/><circle cx="91" cy="15" r="5.5" fill="#ffd23f"/><ellipse cx="60" cy="112" rx="34" ry="5" fill="#000" opacity=".12"/><circle cx="60" cy="70" r="40" fill="url(#kg)"/><g fill="none" stroke="#d94a36" stroke-width="2.6" stroke-linecap="round" opacity=".8"><path d="M26 56c18-10 46-12 66 4"/><path d="M22 74c22-14 54-14 76 2"/><path d="M30 94c18-10 42-10 60 0"/><path d="M44 32c-8 22-8 52 4 76"/><path d="M78 34c8 22 8 50-4 72"/></g><path d="M96 84c10 6 14 14 6 22s-18 4-14-4" fill="none" stroke="#f0624d" stroke-width="3" stroke-linecap="round"/><ellipse cx="47" cy="70" rx="5" ry="6.5" fill="#221b19"/><ellipse cx="73" cy="70" rx="5" ry="6.5" fill="#221b19"/><circle cx="49" cy="67.5" r="1.8" fill="#fff"/><circle cx="75" cy="67.5" r="1.8" fill="#fff"/><ellipse cx="38" cy="81" rx="6" ry="3.5" fill="#ff8fa0" opacity=".8"/><ellipse cx="82" cy="81" rx="6" ry="3.5" fill="#ff8fa0" opacity=".8"/><path d="M54 80q6 6 12 0" fill="none" stroke="#221b19" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+const LSN="haushalt.nudge";let ND={};try{ND=JSON.parse(localStorage.getItem(LSN)||"{}")}catch(e){}
+const saveND=()=>{try{localStorage.setItem(LSN,JSON.stringify(ND))}catch(e){}};
+function weekKey(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return ymd(x)}
+function renderNudges(){const n=[],now=new Date(),t=today();
+  const todayVar=items.filter(x=>x.date===t&&!x.fixed);
+  if(now.getHours()>=17&&!todayVar.length&&ND.nospend!==t)n.push(`<div class="nudge"><b>Hallo, ich bin Knäuli! Schon eingetragen?</b>Für heute sehe ich noch nichts. Hast du nichts ausgegeben? Dann tipp einfach unten.<div class="row"><button class="btn ghost" data-n="nospend">Heute nichts ausgegeben</button></div></div>`);
+  const wk=weekKey(now);if(now.getDay()===0||now.getDay()===1){if(ND.week!==wk){const from=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-7));const w=items.filter(x=>x.date>from&&x.date<=t&&typ(x)==="exp"&&!x.fixed);n.push(`<div class="nudge"><b>Wochenrückblick mit Knäuli</b>Letzte 7 Tage: ${eur(w.reduce((a,x)=>a+x.amount,0))} in ${w.length} Einträgen. Fehlt etwas?<div class="row"><button class="btn ghost" data-n="week">Erledigt</button></div></div>`)}}
+  const pm=now.getMonth()===0?(now.getFullYear()-1)+"-12":now.getFullYear()+"-"+pad(now.getMonth());const md=Number($("r-md").value)||3;
+  if(now.getDate()>=md&&!(ND.months||[]).includes(pm)){const [py,pmm]=pm.split("-").map(Number);n.push(`<div class="nudge"><b>Kontoauszug ${MN[pmm-1]} abgleichen</b>Leg den Kontoauszug neben die App und trag nach, was fehlt. Ich warte hier!<div class="row"><button class="btn ghost" data-n="month" data-m="${pm}">Abgeglichen</button></div></div>`)}
+  $("nudges").innerHTML=n.length?`<div class="mascot"><div class="kn">${KNAEULI}</div><div class="bubbles">${n.join("")}</div></div>`:""}
+$("nudges").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const k=b.dataset.n;
+  if(k==="nospend")ND.nospend=today();if(k==="week")ND.week=weekKey(new Date());if(k==="month"){ND.months=(ND.months||[]).concat(b.dataset.m).slice(-24)}saveND();renderNudges()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();renderNudges()}});
 $("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:1,saved:new Date().toISOString(),items},null,1),"application/json");$("msg").textContent="Backup gespeichert. Am besten in iCloud Drive oder Dateien ablegen."});
 $("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");if(!a.length)throw 0;
   const m=new Map(items.map(x=>[x.id,x]));a.forEach(x=>m.set(String(x.id),x));items=[...m.values()];local.save(items);render();$("msg").textContent=a.length+" Einträge aus dem Backup geladen."}catch(err){$("msg").textContent="Diese Datei ist kein gültiges Backup."}e.target.value=""});
@@ -380,7 +426,7 @@ function demoData(){let seed=7;const r=()=>(seed=seed*16807%2147483647)/21474836
 let started=false;try{started=localStorage.getItem("haushalt.started")==="1"}catch(e){}
 items=local.load();
 if(!started&&!items.length){items=demoData();local.save(items);try{localStorage.setItem("haushalt.started","1")}catch(e){}}
-render();
+render();renderNudges();$("kn2").innerHTML=KNAEULI;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
