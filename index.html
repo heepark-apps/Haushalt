@@ -60,6 +60,15 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .amt.sm input{font-size:26px}.amt.sm span{font-size:20px}
 .rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
 .mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
+[data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"]{display:block}
+main{grid-template-columns:minmax(0,1fr)!important;max-width:640px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}#entry{position:static!important}
+body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :is(.monthnav,.hsum){display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:6px 0;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600;border-radius:12px}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabbar circle{fill:currentColor}
+.tabbar a[aria-current="page"]{color:var(--band)}
+body[data-page="mehr"] .menu{display:grid}.pgsec h2{margin-top:0}.menu{gap:10px}.mi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none}.mi b{display:block;font-size:17px}.mi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.mi i{font-style:normal;font-size:24px;color:var(--mute)}
+.back{display:inline-block;margin:0 0 10px;color:var(--band);text-decoration:none;font-weight:700;font-size:15px;padding:6px 0}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
 .pet{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(135deg,#f4eeff,#fff5f9);border:1.5px solid #e6dafb;margin-bottom:12px;position:relative;overflow:hidden}
 .pet .pm{width:104px;height:96px;border:0;background:none;padding:0;cursor:pointer}.pet .pm svg{width:104px;height:96px;display:block;animation:bob 2.6s ease-in-out infinite}.pet .pm.jump svg{animation:jump .6s ease}
@@ -74,7 +83,7 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 @media(prefers-reduced-motion:reduce){.kn svg,.pet .pm svg,.pet .pm.jump svg{animation:none}.burst{display:none}}
 .bubbles .nudge{position:relative}.bubbles .nudge:first-child::before{content:"";position:absolute;left:-9px;top:22px;border:8px solid transparent;border-right-color:color-mix(in srgb,var(--band) 40%,var(--bg));border-left:0}
 .nudge{border-radius:14px;padding:12px 14px;margin-bottom:12px;background:color-mix(in srgb,var(--band) 10%,var(--bg));border:1.5px solid color-mix(in srgb,var(--band) 40%,var(--bg))}.nudge b{display:block;margin-bottom:2px}.nudge .row{margin-top:8px}.nudge .btn{min-height:40px;font-size:14px;padding:0 12px;flex:none}
-.irow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.irow .num{font-weight:800}.irow select{grid-column:2/4;min-height:40px;padding:6px 10px}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.irow.dup{opacity:.55}.irow .tag{font-size:12px;font-weight:700;color:var(--acc)}.irow.trf{opacity:.6}.irow.trf .num{text-decoration:line-through}.irow .tag.tr{color:#6b5bd6}.saverow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.saverow .btn{margin:0}.tpls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.tpl{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;max-width:100%}.tpl button{border:0;background:none;font:inherit;padding:8px 4px 8px 12px;color:var(--ink);font-size:14px;text-align:left;min-width:0;overflow-wrap:anywhere}.tpl button b{font-weight:800}.tpl .tx{padding:8px 10px 8px 6px;color:var(--mute);font-size:16px;line-height:1}#updbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px;align-items:center;background:#1e2a4a;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:15px}#updbar span{flex:1}#updbar button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;background:#fff;color:#1e2a4a}#updbar #updno{background:transparent;color:#cfd8ff}.irow .tag.rl{color:var(--mute)}.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
+.irow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.irow .num{font-weight:800}.irow select{grid-column:2/4;min-height:40px;padding:6px 10px}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.irow.dup{opacity:.55}.irow .tag{font-size:12px;font-weight:700;color:var(--acc)}.irow.trf{opacity:.6}.irow.trf .num{text-decoration:line-through}.irow .tag.tr{color:#6b5bd6}.saverow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.saverow .btn{margin:0}.tpls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.tpl{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;max-width:100%}.tpl button{border:0;background:none;font:inherit;padding:8px 4px 8px 12px;color:var(--ink);font-size:14px;text-align:left;min-width:0;overflow-wrap:anywhere}.tpl button b{font-weight:800}.tpl .tx{padding:8px 10px 8px 6px;color:var(--mute);font-size:16px;line-height:1}#updbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px;align-items:center;background:#1e2a4a;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:15px}#updbar span{flex:1}#updbar button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;background:#fff;color:#1e2a4a}#updbar #updno{background:transparent;color:#cfd8ff}.irow .tag.rl{color:var(--mute)}.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
 .ihead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 4px}.ihead b{font-size:16px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btn{min-height:50px;border-radius:14px;border:0;font:700 17px inherit;font-family:inherit;cursor:pointer;padding:0 18px}
@@ -133,7 +142,7 @@ h2.sub{font-size:17px;margin:22px 0 8px;color:var(--sav)}
 .day{margin-top:16px}.day h3{font-size:14px;color:var(--mute);margin:0 0 2px;display:flex;justify-content:space-between;font-weight:600}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tools .btn{min-height:44px;font-size:15px}
 .note{font-size:14px;color:var(--mute);margin:10px 0 0}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 18px;display:none;align-items:center;gap:12px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100vw - 32px)}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 18px;display:none;align-items:center;gap:12px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100vw - 32px)}
 #toast button{background:transparent;color:var(--bg);border:1.5px solid currentColor;border-radius:10px;min-height:40px;padding:0 12px;font:700 15px inherit;font-family:inherit;cursor:pointer}
 #status{font-size:13px;color:var(--mute);margin-top:12px}
 textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:10px}
@@ -154,7 +163,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
   </div>
 </header>
 <main>
-  <section class="card" id="entry" aria-labelledby="eh">
+  <section class="card" id="entry" aria-labelledby="eh" data-pg="home">
     <div id="pet"></div>
     <div id="nudges"></div>
     <h2 id="eh">Ausgabe eintragen</h2>
@@ -183,7 +192,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
     <div id="status">Gespeichert auf diesem Gerät.</div>
   </section>
   <div>
-    <section class="receipt" aria-labelledby="th">
+    <section class="receipt" aria-labelledby="th" data-pg="home">
       <div class="rhead"><h2 id="th">Heute</h2><small id="tdate"></small></div>
       <div id="today"></div>
       <p class="note">Eintrag antippen zum Ändern, Papierkorb zum Löschen. Einnahmen und Sparen zählen nicht zu den Ausgaben. Alles bleibt nur auf diesem Gerät. Fixposten haben kein Datum, nur einen Monat, und lassen sich jeden Monat mit einem Klick übernehmen.</p>
@@ -191,7 +200,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       <div class="rsav rinc" id="tincrow" hidden><span>Einnahmen</span><b class="num" id="tinc"></b></div>
       <div class="rsav" id="tsavrow" hidden><span>Gespart &amp; investiert</span><b class="num" id="tsav"></b></div>
     </section>
-    <section aria-labelledby="mh">
+    <section aria-labelledby="mh" data-pg="monat">
       <h2 id="mh">Dieser Monat</h2>
       <div class="stats" id="stats"></div>
       <div class="ribbon" id="ribbon" aria-hidden="true"></div>
@@ -199,8 +208,10 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       <h2 class="sub ih" id="inch" hidden>Einnahmen</h2><div class="cats" id="icats"></div>
       <h2 class="sub" id="savh" hidden>Sparen &amp; Investieren</h2><div class="cats" id="scats"></div>
       <div id="fixblock"></div>
+      <button class="btn ghost" id="copyfix" type="button" hidden></button>
       <div id="days"></div>
-      <section class="yr" aria-labelledby="yh">
+    </section>
+      <section class="pgsec" aria-labelledby="yh" data-pg="jahr">
         <h2 id="yh">Jahr</h2>
         <div class="stats" id="ystats"></div>
         <div class="legend"><span style="--c:var(--inc)">Einnahmen</span><span style="--c:var(--acc)">Ausgaben</span><span style="--c:var(--sav)">Gespart</span></div>
@@ -215,7 +226,15 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <div id="uhwrap" hidden><h2 class="sub" style="color:var(--ink)">Unterhalt &amp; Nachteilsausgleich (Jahresabrechnung)</h2>
         <table class="taxt" id="uh"></table></div>
       </section>
-      <section class="yr" aria-labelledby="rh">
+      <section class="pgsec menu" data-pg="mehr" aria-labelledby="mmh">
+        <h2 id="mmh">Mehr</h2>
+        <a class="mi" href="#import"><span><b>Kontoauszug importieren</b><small>PDF oder CSV von N26, Trade Republic, PayPal, Stripe</small></span><i>›</i></a>
+        <a class="mi" href="#konten"><span><b>Konten &amp; Zuordnungen</b><small>Eigene Konten, gemerkte Kategorien</small></span><i>›</i></a>
+        <a class="mi" href="#erinnerung"><span><b>Erinnerungen</b><small>Täglich, wöchentlich, monatlich im Kalender</small></span><i>›</i></a>
+        <a class="mi" href="#daten"><span><b>Daten &amp; Backup</b><small>Sichern, laden, exportieren</small></span><i>›</i></a>
+      </section>
+      <section class="pgsec" aria-labelledby="rh" data-pg="erinnerung">
+        <a class="back" href="#mehr">‹ Mehr</a>
         <div class="mascot"><div class="kn" id="kn2"></div><h2 id="rh" style="align-self:center">Erinnerungen von Moki</h2></div>
         <p class="note" style="margin-top:0">Die App kann sich auf dem iPhone nicht selbst melden. Darum kommen die Erinnerungen über deinen Kalender: einmal hinzufügen, dann erinnert er dich automatisch. Ein Tipp auf den Link in der Erinnerung öffnet die App.</p>
         <div class="rem">
@@ -226,21 +245,31 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <button class="btn primary" id="ics" type="button">Zum Kalender hinzufügen</button>
         <p class="note">Klappt das nicht, diese Links in Safari öffnen: <a href="reminders/taeglich.ics">täglich 20:30</a> · <a href="reminders/woechentlich.ics">sonntags 19:00</a> · <a href="reminders/monatlich.ics">am 3. um 19:00</a></p>
       </section>
-      <section class="yr" aria-labelledby="ih">
+      <section class="pgsec" aria-labelledby="ih" data-pg="import">
+        <a class="back" href="#mehr">‹ Mehr</a>
         <h2 id="ih">Kontoauszug importieren</h2>
         <p class="note" style="margin-top:0">PDF-Kontoauszug oder CSV-Datei von N26, Trade Republic, PayPal oder Stripe wählen. Die Datei wird nur auf diesem Gerät gelesen. Die App erkennt das Format, schlägt Kategorien vor und markiert Einträge, die schon da sind.</p>
-        <label class="l" for="ownacc">Meine eigenen Konten (für Umbuchungen)</label>
-        <input class="t" id="ownacc" autocomplete="off" placeholder="z. B. dein Name, Trade Republic, N26, IBAN-Ende 1234">
-        <p class="note" style="margin-top:4px">Geld zwischen deinen eigenen Konten (z. B. N26 → Trade Republic) ist keine Einnahme und keine Ausgabe. Solche Buchungen werden als „Umbuchung“ erkannt und nicht gezählt. Mehrere Angaben mit Komma trennen. Bleibt nur auf diesem Gerät.</p>
-        <p class="note" style="margin-top:0">Wenn du beim Import eine Kategorie änderst, merkt sich die App das für diesen Namen und ordnet ihn beim nächsten Mal genauso zu. <button type="button" class="linkbtn" id="rulesclr" hidden></button></p>
         <label class="btn primary" style="display:grid;place-items:center">PDF oder CSV wählen<input type="file" id="csvin" accept=".csv,.pdf,text/csv,text/plain,application/pdf" hidden></label>
         <div id="imp"></div>
       </section>
-      <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="copyfix" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
+      <section class="pgsec" aria-labelledby="kh" data-pg="konten">
+        <a class="back" href="#mehr">‹ Mehr</a>
+        <h2 id="kh">Konten &amp; Zuordnungen</h2>
+        <label class="l" for="ownacc" style="margin-top:0">Meine eigenen Konten (für Umbuchungen)</label>
+        <input class="t" id="ownacc" autocomplete="off" placeholder="z. B. dein Name, IBAN-Ende 1234">
+        <p class="note" style="margin-top:4px">Geld zwischen deinen eigenen Konten (z. B. N26 → Trade Republic) ist keine Einnahme und keine Ausgabe. Solche Buchungen werden als „Umbuchung“ erkannt und nicht gezählt. Mehrere Angaben mit Komma trennen. Bleibt nur auf diesem Gerät.</p>
+        <p class="note" style="margin-top:0">Wenn du beim Import eine Kategorie änderst, merkt sich die App das für diesen Namen und ordnet ihn beim nächsten Mal genauso zu. <button type="button" class="linkbtn" id="rulesclr" hidden></button></p>
+      </section>
+      <section class="pgsec" aria-labelledby="dh" data-pg="daten">
+        <a class="back" href="#mehr">‹ Mehr</a>
+        <h2 id="dh">Daten &amp; Backup</h2>
+        <p class="note" style="margin-top:0">Alle Einträge liegen nur auf diesem Handy. Speichere ab und zu ein Backup, z. B. in iCloud Drive.</p>
+      <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
       <textarea id="csvbox" hidden readonly aria-label="CSV"></textarea>
-    </section>
+      </section>
   </div>
 </main>
+<nav class="tabbar" aria-label="Bereiche"><a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Eintragen</span></a><a href="#monat" data-tab="monat"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Monat</span></a><a href="#jahr" data-tab="jahr"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>Jahr</span></a><a href="#mehr" data-tab="mehr"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg><span>Mehr</span></a></nav>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo" type="button">Rückgängig</button></div>
 <script>
 {
@@ -265,7 +294,12 @@ const MN=["Januar","Februar","März","April","Mai","Juni","Juli","August","Septe
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 const today=()=>ymd(new Date());
 const dlabel=s=>{const [y,m,d]=s.split("-").map(Number);const w=new Date(y,m-1,d).getDay();return WD[w]+", "+d+". "+MN[m-1]};
-const OPENC=new Set();let RETY=null,ANA="";
+const OPENC=new Set();let RETY=null,RETPG=null,ANA="";
+const PAGES=["home","monat","jahr","mehr","import","konten","erinnerung","daten"];
+function curPage(){return document.body.dataset.page||"home"}
+function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["import","konten","erinnerung","daten"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(!noScroll)scrollTo(0,0)}
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+go(location.hash.slice(1),true);
 let selType="exp",items=[],editing=null,selCat="food",selPay="Karte",view=(()=>{const d=new Date();return {y:d.getFullYear(),m:d.getMonth()+1}})();
 let store=null,lastNew=null,undoData=null,toastT=null;
 
@@ -310,7 +344,7 @@ $("note").addEventListener("input",e=>{const v=e.target.value.trim();if(!v)retur
   let c=prev?prev.cat:null;if(!c){const t=tpls().find(t=>alnum(t.note)&&alnum(t.note)===alnum(v));if(t)c=t.cat}if(!c){for(const [re,id] of KEYS)if(re.test(v)){c=id;break}}
   if(c&&c!==selCat){selCat=c;selType=cat(c).t;renderChips()}});
 function parseAmt(s){s=String(s).trim().replace(/\s|€/g,"");if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");const v=Number(s);return isFinite(v)&&v>0?Math.round(v*100)/100:null}
-function resetForm(keep){if(RETY!==null){const y=RETY;RETY=null;setTimeout(()=>scrollTo({top:y,behavior:"auto"}),80)}const wasEdit=!!editing;editing=null;$("amount").value="";$("note").value="";$("sub").value="";$("pp").checked=false;$("net").value="";$("fixed").checked=false;if(!keep||wasEdit)$("date").value=today();fixUI();dqSync();$("save").textContent="Speichern";$("editrow").hidden=true;renderChips();render()}
+function resetForm(keep){if(RETPG){go(RETPG,true);RETPG=null}if(RETY!==null){const y=RETY;RETY=null;setTimeout(()=>scrollTo({top:y,behavior:"auto"}),80)}const wasEdit=!!editing;editing=null;$("amount").value="";$("note").value="";$("sub").value="";$("pp").checked=false;$("net").value="";$("fixed").checked=false;if(!keep||wasEdit)$("date").value=today();fixUI();dqSync();$("save").textContent="Speichern";$("editrow").hidden=true;renderChips();render()}
 $("f").addEventListener("submit",async e=>{e.preventDefault();
   const amount=parseAmt($("amount").value);if(!amount){$("msg").textContent="Bitte einen Betrag eingeben.";$("amount").focus();return}
   const it={id:editing?editing.id:newId(),date:$("fixed").checked?(($("month").value||today().slice(0,7))+"-01"):($("date").value||today()),amount,cat:selCat,note:$("note").value.trim().slice(0,120),pay:selPay,fixed:$("fixed").checked,created:editing?editing.created:new Date().toISOString()};
@@ -340,7 +374,7 @@ function catBlock(x,mx,arr){const op=OPENC.has(x.c.id);const list=arr.filter(y=>
   return `<div class="cat cattap${op?" open":""}" style="--c:${x.c.c}" role="button" tabindex="0" aria-expanded="${op}" data-copen="${x.c.id}"><span>${x.c.n} <small class="cnt">${list.length} ${op?"▴":"▾"}</small></span><div class="bar"><div style="width:${Math.max(2,x.v/mx*100)}%"></div></div><span class="num">${eur(x.v)}</span></div>`+(op?`<div class="catlist">${list.map(row).join("")}<p class="note" style="margin:4px 0 0">Eintrag antippen, um Details (Beschreibung, Kategorie, Betrag) zu ändern.</p></div>`:"")}
 document.addEventListener("click",e=>{const co=e.target.closest("[data-copen]");if(co){const id=co.dataset.copen;OPENC.has(id)?OPENC.delete(id):OPENC.add(id);render();return}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-copen]")){e.preventDefault();e.target.click()}});
-document.addEventListener("click",e=>{const x=e.target.closest(".xdel[data-del]");if(x){delItem(x.dataset.del);return}const b=e.target.closest(".li[data-id]");if(b){RETY=b.closest(".catlist")?scrollY:null;edit(b.dataset.id)}});
+document.addEventListener("click",e=>{const x=e.target.closest(".xdel[data-del]");if(x){delItem(x.dataset.del);return}const b=e.target.closest(".li[data-id]");if(b){const pg=curPage();RETPG=pg!=="home"?pg:null;RETY=(b.closest(".catlist")||RETPG)?scrollY:null;if(RETPG)go("home",true);edit(b.dataset.id)}});
 function toast(t){$("tmsg").textContent=t;$("toast").style.display="flex";clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").style.display="none";undoData=null},7000)}
 $("undo").addEventListener("click",async()=>{if(!undoData)return;const list=[].concat(undoData);undoData=null;$("toast").style.display="none";try{for(const it of list)await put(it)}catch(e){}});
 
@@ -640,7 +674,7 @@ function renderNudges(){const n=[],now=new Date(),t=today();
   if(now.getHours()>=17&&!todayVar.length&&ND.nospend!==t)n.push(`<div class="nudge"><b>Hallo, ich bin Moki! Schon eingetragen?</b>Für heute sehe ich noch nichts. Hast du nichts ausgegeben? Dann tipp einfach unten.<div class="row"><button class="btn ghost" data-n="nospend">Heute nichts ausgegeben</button></div></div>`);
   const wk=weekKey(now);if(now.getDay()===0||now.getDay()===1){if(ND.week!==wk){const from=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-7));const w=items.filter(x=>x.date>from&&x.date<=t&&typ(x)==="exp"&&!x.fixed);n.push(`<div class="nudge"><b>Wochenrückblick mit Moki</b>Letzte 7 Tage: ${eur(w.reduce((a,x)=>a+x.amount,0))} in ${w.length} Einträgen. Fehlt etwas?<div class="row"><button class="btn ghost" data-n="week">Erledigt</button></div></div>`)}}
   const pm=now.getMonth()===0?(now.getFullYear()-1)+"-12":now.getFullYear()+"-"+pad(now.getMonth());const md=Number($("r-md").value)||3;
-  if(now.getDate()>=md&&!(ND.months||[]).includes(pm)){const [py,pmm]=pm.split("-").map(Number);n.push(`<div class="nudge"><b>Kontoauszug ${MN[pmm-1]} abgleichen</b>Leg den Kontoauszug neben die App und trag nach, was fehlt. Ich warte hier!<div class="row"><button class="btn ghost" data-n="month" data-m="${pm}">Abgeglichen</button></div></div>`)}
+  if(now.getDate()>=md&&!(ND.months||[]).includes(pm)){const [py,pmm]=pm.split("-").map(Number);n.push(`<div class="nudge"><b>Kontoauszug ${MN[pmm-1]} abgleichen</b>Leg den Kontoauszug neben die App und trag nach, was fehlt. Ich warte hier!<div class="row"><a class="btn ghost" href="#import" style="display:grid;place-items:center;text-decoration:none">Importieren</a><button class="btn ghost" data-n="month" data-m="${pm}">Abgeglichen</button></div></div>`)}
   $("nudges").innerHTML=n.length?`<div class="bubbles">${n.join("")}</div>`:"";renderPet()}
 $("nudges").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const k=b.dataset.n;
   if(k==="nospend"){ND.nospend=today();PETNS=true;care()}if(k==="week")ND.week=weekKey(new Date());if(k==="month"){ND.months=(ND.months||[]).concat(b.dataset.m).slice(-24)}saveND();renderNudges()});
