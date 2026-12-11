@@ -462,7 +462,7 @@ function analyse(rows){const hs=rows[0].map(h=>h.trim().toLowerCase());const bod
   return {bank,list:body.map(r=>{const a=pNum(r[iA]);const text=[iP>=0?r[iP]:"",iR>=0?r[iR]:"",iT>=0?r[iT]:""].map(x=>(x||"").trim()).filter(Boolean).join(" · ");
     let type=a>=0?"inc":"exp";if(/round.?up|saveback|sparplan|savings plan/i.test(text))type="sav";
     const tt=iT>=0?(r[iT]||"").trim():"";if(type==="exp"&&(/^(buy|kauf|trade|handel)$/i.test(tt)||/buy trade/i.test(text)))type="sav";
-    const skip=type==="inc"&&(/^(sell|verkauf)$/i.test(tt)||/sell trade/i.test(text));const skipwhy=skip?"Wertpapierverkauf":"";
+    const mm=/managed euro fund|geldmarktfonds|money market/i.test(text);const skip=mm||type==="inc"&&(/^(sell|verkauf)$/i.test(tt)||/sell trade/i.test(text));const skipwhy=mm?"Geldmarktfonds, zählt nicht":skip?"Wertpapierverkauf":"";
     return {date:pDate(r[iD]),amount:Math.abs(a||0),type,text,key:bank.slice(0,2).toLowerCase()+":"+(iX>=0&&r[iX]?r[iX]:r.join("|")),pay:a<0?"Karte":"Überweisung",skip,skipwhy}})}}
 function loadPdfJs(){return new Promise((ok,no)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement("script");sc.src="lib/pdf.min.js";sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="lib/pdf.worker.min.js";ok(window.pdfjsLib)};sc.onerror=no;document.head.appendChild(sc)})}
 const MON={jan:1,feb:2,"mär":3,mar:3,maer:3,apr:4,mai:5,may:5,jun:6,jul:7,aug:8,sep:9,okt:10,oct:10,nov:11,dez:12,dec:12};
@@ -478,8 +478,12 @@ function analysePdf(pages){const all=pages.flat().map(l=>l.items.map(i=>i.s).joi
   const bank=/trade republic/i.test(all)?"Trade Republic":/n26/i.test(all)?"N26":/paypal/i.test(all)?"PayPal":"PDF";
   const ym=all.match(/\b(20\d{2})\b/);const year=ym?ym[1]:String(new Date().getFullYear());
   const list=[];
+  let mmf=false;
   for(const lines of pages){let cols=null;
     for(let li=0;li<lines.length;li++){const l=lines[li];const txt=l.items.map(i=>i.s).join(" ");
+      if(/geldmarktfonds|money market fund/i.test(txt)&&!AMT.test(l.items[l.items.length-1].s)){mmf=true;continue}
+      if(mmf&&/umsatzübersicht|kontoübersicht|barmittelübersicht|zahlungseingang|account transactions/i.test(txt))mmf=false;
+      if(mmf||/managed euro fund|geldmarktfonds/i.test(txt))continue;
       if(/zahlungseingang|eingang|gutschrift|haben/i.test(txt)&&/zahlungsausgang|ausgang|belastung|soll/i.test(txt)){cols={};for(const i of l.items){const t=i.s.toLowerCase();if(/eingang|gutschrift|haben/.test(t))cols.inc=i.x+i.w/2;if(/ausgang|belastung|soll/.test(t))cols.exp=i.x+i.w/2;if(/saldo/.test(t))cols.bal=i.x+i.w/2}continue}
       if(/saldo|kontostand|summe|übertrag|anfangs|endsaldo|gesamt/i.test(txt)&&!/kartenzahlung|überweisung/i.test(txt))continue;
       const amts=l.items.filter(i=>AMT.test(i.s));if(!amts.length)continue;
