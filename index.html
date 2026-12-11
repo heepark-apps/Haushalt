@@ -153,7 +153,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       <label class="l" for="note">Wo / wofür?</label>
       <input class="t" id="note" list="notes" placeholder="z. B. Rewe, Töpferstudio">
       <datalist id="notes"></datalist>
-      <div id="subwrap" hidden><label class="l" for="sub">Welche Designclass?</label><input class="t" id="sub" list="sublist" placeholder="z. B. Pullover-Klasse"><datalist id="sublist"></datalist></div>
+      <div id="subwrap" hidden><label class="l" for="sub" id="sublbl">Welche Designclass?</label><input class="t" id="sub" list="sublist" placeholder="z. B. Pullover-Klasse"><datalist id="sublist"></datalist></div>
       <label class="l" id="catl">Kategorie</label>
       <div class="chips" id="cats" role="group" aria-labelledby="catl"></div>
       <div class="two">
@@ -226,14 +226,14 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
 {
 const CATS=[
  {id:"food",n:"Supermarkt",c:"#f07d00"},{id:"eat",n:"Restaurant & Café",c:"#d99a00"},{id:"home",n:"Drogerie & Haushalt",c:"#a0522d"},
- {id:"hobby",n:"Freizeit & Hobby",c:"#b04fc4"},{id:"move",n:"Mobilität",c:"#37474f"},{id:"house",n:"Miete",c:"#7a5c48"},{id:"strom",n:"Strom",c:"#fdd835",k:"#3a2f00"},{id:"versich",n:"Versicherungen",c:"#b71c1c",tax:"Steuer: Kranken- und Pflegeversicherung, Haftpflicht, Unfall usw. gehören in die Anlage Vorsorgeaufwand."},
+ {id:"hobby",n:"Freizeit & Hobby",c:"#b04fc4"},{id:"move",n:"Mobilität",c:"#37474f"},{id:"house",n:"Wohnen",c:"#7a5c48"},{id:"strom",n:"Strom",c:"#fdd835",k:"#3a2f00"},{id:"versich",n:"Versicherungen",c:"#b71c1c",tax:"Steuer: Kranken- und Pflegeversicherung, Haftpflicht, Unfall usw. gehören in die Anlage Vorsorgeaufwand."},
  {id:"health",n:"Gesundheit & Apotheke",c:"#e0475b"},{id:"cloth",n:"Kleidung",c:"#f06292"},{id:"gift",n:"Geschenke",c:"#c2185b"},
  {id:"abo",n:"Handy & Internet",c:"#6f42c1"},{id:"subs",n:"Abos",c:"#e040fb"},{id:"ravfee",n:"Ravelry-Gebühr",c:"#e5989b",biz:1,tax:"Steuer: Betriebsausgabe in der Anlage EÜR (Gebühren)."},{id:"ppfee",n:"PayPal-Gebühr",c:"#b08968",biz:1,tax:"Steuer: Betriebsausgabe in der Anlage EÜR (Gebühren). Wird automatisch aus Brutto minus Gutschrift berechnet."},{id:"material",n:"Materialkosten",c:"#5c4b8a",biz:1,tax:"Steuer: als Selbständige Betriebsausgaben (Anlage EÜR), als Angestellte Werbungskosten (Anlage N, Arbeitsmittel). Belege aufheben."},{id:"travel",n:"Reisen",c:"#ff7043"},{id:"etc",n:"Sonstiges",c:"#9e9e9e"},
  {id:"roundup",n:"Round-Up",c:"#0a8f6a",t:"sav"},{id:"plan",n:"Sparplan / ETF",c:"#13798f",t:"sav"},{id:"savings",n:"Sparkonto / Tagesgeld",c:"#3f9d3a",t:"sav"},{id:"pension",n:"Altersvorsorge",c:"#6b7f1a",t:"sav"},{id:"invest",n:"Einmal investiert",c:"#1b6e3a",t:"sav"},
  {id:"designclass",n:"Designclass",c:"#2e5bff",t:"inc",tax:"Steuer: Einnahmen aus selbständiger Arbeit, Anlage S und Anlage EÜR (Betriebseinnahmen). Bitte die Klasse angeben."},{id:"ravelry",n:"Ravelry",c:"#7c9cff",t:"inc",tax:"Steuer: Einnahmen aus Musterverkauf, Anlage EÜR (Betriebseinnahmen). Ravelry-Gebühren separat als Ausgabe eintragen."},{id:"unterhalt",n:"Unterhalt",c:"#1f4fd0",t:"inc",tax:"Steuer: Anlage SO, Unterhaltsleistungen (Realsplitting). Versteuert wird nur der Betrag, den der Zahlende per Anlage U absetzt."},{id:"nachteil",n:"Nachteilsausgleich",c:"#5b8def",t:"inc",tax:"Ausgleich der Steuer-Nachteile aus dem Realsplitting. Gilt ebenfalls als Unterhaltsleistung; steuerlich zählt nur, was in Anlage U steht (Höchstbetrag)."},{id:"gehalt",n:"Gehalt",c:"#0d2f8a",t:"inc",tax:"Steuer: Anlage N (aus der Lohnsteuerbescheinigung)."},{id:"honorar",n:"Honorar / Selbständig",c:"#3949ab",t:"inc",tax:"Steuer: Anlage S bzw. G und EÜR, ggf. Umsatzsteuer."},{id:"kap",n:"Zinsen & Dividenden",c:"#29a3d9",t:"inc",tax:"Steuer: meist über die Bank abgegolten; Anlage KAP nur bei Bedarf."},{id:"erstatt",n:"Erstattungen",c:"#7986cb",t:"inc"},{id:"incetc",n:"Sonstige Einnahmen",c:"#90a4ae",t:"inc"}];
 CATS.forEach(c=>{c.t=c.t||"exp"});
 const PAY=["Karte","Bar","Überweisung","PayPal"];const PAYMAP={"카드":"Karte","현금":"Bar","계좌이체":"Überweisung"};
-const KEYS=[[/rewe|aldi|lidl|edeka|penny|netto|kaufland|asia|bio/i,"food"],[/\bdm\b|rossmann|müller|ikea/i,"home"],[/\bdb\b|bvg|mvg|hvv|ticket|bahn|tank/i,"move"],[/apotheke|arzt|약국|병원/i,"health"],[/café|cafe|카페|restaurant|bäcker|식당/i,"eat"],[/netflix|spotify|claude|icloud|apple|youtube|disney|prime|chatgpt|abo/i,"subs"],[/handy|telekom|vodafone|o2/i,"abo"],[/도자기|töpfer|kurs|studio|kino|museum/i,"hobby"],[/round.?up|aufrund/i,"roundup"],[/sparplan|etf/i,"plan"],[/tagesgeld|sparkonto/i,"savings"],[/vattenfall|strom|e\.on|eon|tibber|ostrom/i,"strom"],[/gas|miete|stadtwerke|rundfunk|gez/i,"house"],[/versicherung|krankenkasse|\btk\b|aok|barmer|dak|haftpflicht/i,"versich"],[/deutschlandticket/i,"move"],[/internet|vodafone|telekom|1&1|o2/i,"abo"],[/unterhalt/i,"unterhalt"],[/nachteil/i,"nachteil"],[/gehalt|lohn/i,"gehalt"]];
+const KEYS=[[/rewe|aldi|lidl|edeka|penny|netto|kaufland|asia|bio/i,"food"],[/\bdm\b|rossmann|müller|ikea/i,"home"],[/\bdb\b|bvg|mvg|hvv|ticket|bahn|tank/i,"move"],[/apotheke|arzt|약국|병원/i,"health"],[/café|cafe|카페|restaurant|bäcker|식당/i,"eat"],[/netflix|spotify|claude|icloud|apple|youtube|disney|prime|chatgpt|abo/i,"subs"],[/handy|telekom|vodafone|o2/i,"abo"],[/도자기|töpfer|kurs|studio|kino|museum/i,"hobby"],[/round.?up|aufrund/i,"roundup"],[/sparplan|etf/i,"plan"],[/tagesgeld|sparkonto/i,"savings"],[/vattenfall|strom|e\.on|eon|tibber|ostrom/i,"strom"],[/gas|miete|stadtwerke|rundfunk|gez|parkplatz|stellplatz|garage|tiefgarage|nebenkosten|nachzahlung|hausverwaltung|vermieter/i,"house"],[/versicherung|krankenkasse|\btk\b|aok|barmer|dak|haftpflicht/i,"versich"],[/deutschlandticket/i,"move"],[/internet|vodafone|telekom|1&1|o2/i,"abo"],[/unterhalt/i,"unterhalt"],[/nachteil/i,"nachteil"],[/gehalt|lohn/i,"gehalt"]];
 const cat=id=>CATS.find(c=>c.id===id)||CATS.find(c=>c.id==="etc");
 const typ=x=>x.type||cat(x.cat).t;
 const $=id=>document.getElementById(id);
@@ -254,10 +254,13 @@ const local={load(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(
 async function put(it){const body={date:it.date,amount:it.amount,cat:it.cat,note:it.note,pay:it.pay,fixed:!!it.fixed,type:cat(it.cat).t,created:it.created,updated:new Date().toISOString()};for(const k of ["sub","net","fee","parent","demo","ikey"])if(it[k]!==undefined&&it[k]!==""&&it[k]!==null)body[k]=it[k];
   if(store){await store.doc(it.id).set(body)}else{const a=local.load().filter(x=>x.id!==it.id);a.push({id:it.id,...body});local.save(a);items=a;render()}}
 async function remove(id){if(store){await store.doc(id).delete()}else{const a=local.load().filter(x=>x.id!==id);local.save(a);items=a;render()}}
+function guessSub(c,t){if(c!=="house")return "";t=(t||"").toLowerCase();if(/nachzahl/.test(t))return "Nebenkosten-Nachzahlung";if(/park|stellplatz|garage/.test(t))return "Parkplatz";if(/nebenkost/.test(t))return "Nebenkosten";if(/rundfunk|gez/.test(t))return "Rundfunkbeitrag";if(/\bgas\b/.test(t))return "Gas";if(/miete|vermiet|hausverwalt/.test(t))return "Miete";return ""}
 const newId=()=>"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 // ---- form
-function formUI(){$("subwrap").hidden=selCat!=="designclass";$("ppbox").hidden=selType!=="inc";$("ppwrap").hidden=selType!=="inc"||!$("pp").checked;feeCalc()}
+const SUBCATS={designclass:{l:"Welche Designclass?",p:"z. B. Pullover-Klasse",o:[]},house:{l:"Was genau?",p:"z. B. Parkplatz",o:["Miete","Parkplatz","Nebenkosten","Nebenkosten-Nachzahlung","Gas","Rundfunkbeitrag","Reparatur","Einrichtung"]}};
+function subOpts(){const sc=SUBCATS[selCat];if(!sc)return;$("sublbl").textContent=sc.l;$("sub").placeholder=sc.p;$("sublist").innerHTML=[...new Set([...sc.o,...items.filter(x=>x.cat===selCat).map(x=>x.sub)].filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join("")}
+function formUI(){$("subwrap").hidden=!SUBCATS[selCat];subOpts();$("ppbox").hidden=selType!=="inc";$("ppwrap").hidden=selType!=="inc"||!$("pp").checked;feeCalc()}
 function feeCalc(){const b=parseAmt($("amount").value),n=parseAmt($("net").value);$("feeout").textContent=b&&n?(n>b?"Gutschrift ist größer als der Bruttobetrag.":"PayPal-Gebühr: "+eur(b-n)+" (wird als Ausgabe gespeichert)"):"Oben den Bruttobetrag eintragen, hier was wirklich ankam."}
 $("pp").addEventListener("change",formUI);$("net").addEventListener("input",feeCalc);$("amount").addEventListener("input",()=>{if(!$("ppwrap").hidden)feeCalc()});
 function renderChips(){
@@ -265,7 +268,7 @@ function renderChips(){
   $("eh").textContent=({exp:"Ausgabe",inc:"Einnahme",sav:"Sparen & Investieren"}[selType]+(editing?" bearbeiten":" eintragen"));
   {const tc=cat(selCat);$("taxhint").hidden=!(tc.t===selType&&tc.tax);$("taxhint").textContent=tc.tax||"";}
   $("cats").innerHTML=CATS.filter(c=>c.t===selType).map(c=>`<button type="button" class="chip" style="--c:${c.c};--k:${c.k||"#fff"}" data-c="${c.id}" aria-pressed="${c.id===selCat}"><i>${c.n[0]}</i>${c.n}</button>`).join("");
-  formUI();$("sublist").innerHTML=[...new Set(items.map(x=>x.sub).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join("");
+  formUI();subOpts();
   $("pay").innerHTML=PAY.map(p=>`<option${p===selPay?" selected":""}>${p}</option>`).join("");
 }
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b||b.dataset.t===selType)return;selType=b.dataset.t;selCat={sav:"roundup",inc:"unterhalt",exp:"food"}[selType];if(selType!=="exp")selPay="Überweisung";renderChips()});
@@ -280,7 +283,7 @@ function resetForm(keep){const wasEdit=!!editing;editing=null;$("amount").value=
 $("f").addEventListener("submit",async e=>{e.preventDefault();
   const amount=parseAmt($("amount").value);if(!amount){$("msg").textContent="Bitte einen Betrag eingeben.";$("amount").focus();return}
   const it={id:editing?editing.id:newId(),date:$("fixed").checked?(($("month").value||today().slice(0,7))+"-01"):($("date").value||today()),amount,cat:selCat,note:$("note").value.trim().slice(0,120),pay:selPay,fixed:$("fixed").checked,created:editing?editing.created:new Date().toISOString()};
-  if(selCat==="designclass")it.sub=$("sub").value.trim().slice(0,80);
+  if(SUBCATS[selCat])it.sub=$("sub").value.trim().slice(0,80);else delete it.sub;
   let fee=0;if(selType==="inc"&&$("pp").checked){const n=parseAmt($("net").value);if(!n||n>amount){$("msg").textContent="Bitte den Betrag eintragen, der auf dem Konto ankam (nicht mehr als brutto).";$("net").focus();return}it.net=n;fee=Math.round((amount-n)*100)/100;it.fee=fee;it.pay="PayPal"}
   $("save").disabled=true;
   try{await put(it);const fid=it.id+"-fee";
@@ -464,7 +467,7 @@ $("imp").addEventListener("click",async e=>{if(e.target.id==="impcancel"){IMP=[]
   if(e.target.id!=="impgo")return;const list=IMP.filter(x=>x.on);if(!list.length)return;e.target.disabled=true;
   const ms=new Set(list.map(x=>x.date.slice(0,7)));const a=local.load().filter(y=>!(y.demo&&ms.has(y.date.slice(0,7))));const now=new Date().toISOString();
   for(const x of list){const id=newId()+x.i;const note=(x.text||"").split(" · ")[0].slice(0,120);
-    const it={id,date:x.date,amount:Math.round(x.amount*100)/100,cat:x.cat,note,pay:x.pay,fixed:false,type:cat(x.cat).t,created:now,updated:now,ikey:x.key};
+    const it={id,date:x.date,amount:Math.round(x.amount*100)/100,cat:x.cat,note,pay:x.pay,fixed:false,type:cat(x.cat).t,created:now,updated:now,ikey:x.key};{const sb=guessSub(x.cat,note);if(sb)it.sub=sb}
     if(x.net&&x.fee>0){it.net=Math.round(x.net*100)/100;it.fee=Math.round(x.fee*100)/100;a.push({id:id+"-fee",parent:id,date:x.date,amount:it.fee,cat:"ppfee",note:"PayPal-Gebühr: "+note,pay:"PayPal",fixed:false,type:"exp",created:now,updated:now})}
     a.push(it)}
   local.save(a);items=a;IMP=[];$("imp").innerHTML=`<p class="note">${list.length} Einträge übernommen. Rückgängig geht über einzelnes Löschen oder "Backup laden".</p>`;render();renderNudges()});
@@ -502,10 +505,10 @@ $("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f
 // ---- boot
 $("date").value=today();renderChips();render();dqSync();
 function demoData(){let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;const out=[];const rnd=(a,b)=>Math.round((a+r()*(b-a))*100)/100;
-  const fix=[["house","Miete",1200,"Überweisung"],["versich","Krankenversicherung",600,"Überweisung"],["abo","Internet",40,"Überweisung"],["move","Deutschlandticket",63,"Karte"],["strom","Strom",60,"Überweisung"],["subs","Streaming-Abo",12.99,"Karte"],["subs","Cloud-Speicher",2.99,"Karte"]];
+  const fix=[["house","Miete",1200,"Überweisung","Miete"],["versich","Krankenversicherung",600,"Überweisung"],["abo","Internet",40,"Überweisung"],["move","Deutschlandticket",63,"Karte"],["strom","Strom",60,"Überweisung"],["subs","Streaming-Abo",12.99,"Karte"],["subs","Cloud-Speicher",2.99,"Karte"]];
   const vr=[["food","Rewe",12,65],["food","Lidl",8,40],["food","Edeka",10,45],["eat","Café",4,14],["eat","Restaurant",18,55],["home","dm",6,30],["hobby","Töpferstudio",15,40],["health","Apotheke",5,25],["cloth","Kleidung",20,80],["gift","Geschenk",10,50]];
   for(let m=1;m<=11;m++){const mm=pad(m),y="2026-"+mm;
-    fix.forEach(([c,n,a,p],i)=>out.push({id:"demo-"+y+"-f"+i,date:y+"-01",amount:a,cat:c,note:n,pay:p,fixed:true,type:"exp",demo:true,created:y+"-01T08:00:0"+i+".000Z"}));
+    fix.forEach(([c,n,a,p,sb],i)=>out.push({id:"demo-"+y+"-f"+i,date:y+"-01",amount:a,cat:c,note:n,pay:p,...(sb?{sub:sb}:{}),fixed:true,type:"exp",demo:true,created:y+"-01T08:00:0"+i+".000Z"}));
     out.push({id:"demo-"+y+"-u",date:y+"-01",amount:2500,cat:"unterhalt",note:"Unterhalt",pay:"Überweisung",fixed:true,type:"inc",demo:true,created:y+"-01T09:00:00.000Z"});
     if(m%3===0)out.push({id:"demo-"+y+"-n",date:y+"-15",amount:rnd(900,1300),cat:"nachteil",note:"Nachteilsausgleich "+(m/3)+". Quartal",pay:"Überweisung",type:"inc",demo:true,created:y+"-15T10:00:00.000Z"});
     for(let i=0;i<7;i++){const v=vr[Math.floor(r()*vr.length)];const d=pad(2+Math.floor(r()*26));out.push({id:"demo-"+y+"-v"+i,date:y+"-"+d,amount:rnd(v[2],v[3]),cat:v[0],note:v[1],pay:r()<.7?"Karte":"Bar",type:"exp",demo:true,created:y+"-"+d+"T12:00:0"+i+".000Z"})}
@@ -513,7 +516,7 @@ function demoData(){let seed=7;const r=()=>(seed=seed*16807%2147483647)/21474836
     out.push({id:"demo-"+y+"-r",date:y+"-28",amount:rnd(3,9),cat:"roundup",note:"Trade Republic Round-Up",pay:"Karte",type:"sav",demo:true,created:y+"-28T20:00:00.000Z"})}
   return out}
 let started=false;try{started=localStorage.getItem("haushalt.started")==="1"}catch(e){}
-items=local.load();
+items=local.load();{let ch=false;items.forEach(x=>{if(x.cat==="house"&&!x.sub){const sb=guessSub("house",x.note);if(sb){x.sub=sb;ch=true}}});if(ch)local.save(items)}
 if(!started&&!items.length){items=demoData();local.save(items);try{localStorage.setItem("haushalt.started","1")}catch(e){}}
 render();renderNudges();$("kn2").innerHTML=KNAEULI;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
