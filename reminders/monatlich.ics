@@ -26,12 +26,12 @@ DTSTAMP:20261211T000000Z
 DTSTART;TZID=Europe/Berlin:20270103T190000
 DURATION:PT10M
 RRULE:FREQ=MONTHLY;BYMONTHDAY=3
-SUMMARY:Knäuli: Kontoauszug abgleichen
+SUMMARY:Mümo: Kontoauszug abgleichen
 DESCRIPTION:Kontoauszug mit der App vergleichen, Fixkosten übernehmen, Belege ablegen.\nhttps://heepark-apps.github.io/haushalt/
 URL:https://heepark-apps.github.io/haushalt/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Knäuli: Kontoauszug abgleichen
+DESCRIPTION:Mümo: Kontoauszug abgleichen
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
