@@ -31,7 +31,7 @@ var D={
 "Heute noch nichts eingetragen.":"오늘은 아직 기록이 없어요.","Eintrag antippen zum Ändern, Papierkorb zum Löschen. Einnahmen und Sparen zählen nicht zu den Ausgaben. Alles bleibt nur auf diesem Gerät. Fixposten haben kein Datum, nur einen Monat, und lassen sich jeden Monat mit einem Klick übernehmen.":"항목을 누르면 수정, 휴지통을 누르면 삭제돼요. 수입과 저축은 지출에 포함되지 않아요. 모든 기록은 이 기기에만 저장돼요. 고정 항목은 날짜 없이 월 단위이고, 매달 한 번에 가져올 수 있어요.",
 "Beispiel":"예시","ohne Angabe":"미지정",
 // Monat
-"Dieser Monat":"이번 달","Einnahmen":"수입","Ausgaben":"지출","Gespart & investiert":"저축·투자","Gespart":"저축","Übrig":"남은 돈","davon Fixkosten":"그중 고정비 (Fixkosten)","Variable Ausgaben":"변동 지출","Ausgaben zum Vormonat":"지난달 대비 지출",
+"Dieser Monat":"이번 달","Pro Tag":"일별","Einnahmen und Ausgaben pro Tag":"일별 수입과 지출","Ohne Fixposten. Tag antippen, um die Einträge zu sehen.":"고정 항목(Fixposten)은 빼고 보여줘요. 날짜를 누르면 그날 기록을 볼 수 있어요.","Monat antippen, um die Tage zu sehen.":"월을 누르면 일별로 볼 수 있어요.","Einnahmen":"수입","Ausgaben":"지출","Gespart & investiert":"저축·투자","Gespart":"저축","Übrig":"남은 돈","davon Fixkosten":"그중 고정비 (Fixkosten)","Variable Ausgaben":"변동 지출","Ausgaben zum Vormonat":"지난달 대비 지출",
 "In diesem Monat noch keine Einträge.":"이번 달 기록이 아직 없어요.","Fix diesen Monat":"이번 달 고정 항목","Eintrag antippen, um Details (Beschreibung, Kategorie, Betrag) zu ändern.":"항목을 누르면 내용, 카테고리, 금액을 고칠 수 있어요.",
 "Monatsbudget":"월 예산","Monatsbudget (ohne Fixkosten)":"월 예산 (고정비 제외)",
 "Moki: Alles im grünen Bereich! Weiter so.":"Moki: 아주 잘하고 있어요! 이대로만 가요.","Moki: Wir sind gut dabei. Ein bisschen achtsam, dann passt es.":"Moki: 잘 가고 있어요. 조금만 신경 쓰면 딱 맞아요.","Moki: Etwas drüber? Macht nichts! Wir finden zusammen einen Weg.":"Moki: 조금 넘었어요? 괜찮아요! 같이 방법을 찾아봐요.",
@@ -104,6 +104,8 @@ var D={
 "Datum;Art;Beschreibung;Kategorie;Betrag EUR;Zahlungsart":"Datum;Art;Beschreibung;Kategorie;Betrag EUR;Zahlungsart"
 };
 var P=[
+[new RegExp("^(\\d+)\\. "+MRE+": Einnahmen (.+), Ausgaben (.+)$"),function(m){return mk(m[2])+" "+m[1]+"일: 수입 "+m[3]+", 지출 "+m[4]}],
+[/^(Mo|Di|Mi|Do|Fr|Sa|So), (\d+)\. (\S+): keine Einträge\.$/,function(m){return MON[m[3]]+"월 "+m[2]+"일 ("+WD[m[1]]+"): 기록 없음"}],
 [/^(Mo|Di|Mi|Do|Fr|Sa|So), (\d+)\. (\S+)$/,function(m){return MON[m[3]]+"월 "+m[2]+"일 ("+WD[m[1]]+")"}],
 [new RegExp("^"+MRE+" (\\d{4})$"),function(m){return m[2]+"년 "+mk(m[1])}],
 [new RegExp("^"+MRE+"$"),function(m){return mk(m[1])}],

@@ -154,6 +154,8 @@ h2.sub{font-size:17px;margin:22px 0 8px;color:var(--sav)}
 .ycol{display:flex;gap:2px;align-items:flex-end;height:100%;cursor:pointer;border-radius:6px;padding:0 1px}
 .ycol.on{background:color-mix(in srgb,var(--band) 12%,transparent)}
 .ycol div{flex:1;border-radius:3px 3px 0 0;min-height:2px}
+.dchart{display:flex;gap:1px;align-items:end;height:150px;margin:8px 0 4px}.dcol{flex:1;display:flex;gap:1px;align-items:flex-end;height:100%;min-width:0;border-radius:4px;cursor:pointer}.dcol.on{background:color-mix(in srgb,var(--band) 14%,transparent)}.dcol div{flex:1;border-radius:2px 2px 0 0}.dcol div.z{min-height:0}.dlab{display:flex;gap:1px;font-size:11px;color:var(--mute);text-align:center}.dlab span{flex:1;min-width:0;overflow:visible;white-space:nowrap}
+.day.flash{outline:3px solid color-mix(in srgb,var(--band) 45%,transparent);border-radius:14px}
 .ylab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mute);text-align:center}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:8px 0 14px}.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
 .taxt{width:100%;border-collapse:collapse;font-size:15px}.taxt td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}.taxt td:last-child{text-align:right;white-space:nowrap;font-weight:800}.taxt small{display:block;color:var(--mute);font-size:13px}.taxt td[colspan]{white-space:normal;text-align:left;font-weight:400}html,body{overflow-x:hidden}
@@ -222,6 +224,11 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
     <section aria-labelledby="mh" data-pg="monat">
       <h2 id="mh">Dieser Monat</h2>
       <div class="stats" id="stats"></div>
+      <h2 class="sub" style="color:var(--ink)" id="dh">Pro Tag</h2>
+      <div class="legend"><span style="--c:var(--inc)">Einnahmen</span><span style="--c:var(--acc)">Ausgaben</span></div>
+      <div class="dchart" id="dchart" role="img" aria-label="Einnahmen und Ausgaben pro Tag"></div>
+      <div class="dlab" id="dlab" aria-hidden="true"></div>
+      <p class="note" id="dnote">Ohne Fixposten. Tag antippen, um die Einträge zu sehen.</p>
       <div id="budgetbox"></div>
       <div class="ribbon" id="ribbon" aria-hidden="true"></div>
       <div class="cats" id="mcats"></div>
@@ -237,6 +244,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <div class="legend"><span style="--c:var(--inc)">Einnahmen</span><span style="--c:var(--acc)">Ausgaben</span><span style="--c:var(--sav)">Gespart</span></div>
         <div class="ychart" id="ychart" role="img" aria-label="Einnahmen, Ausgaben und Sparen pro Monat"></div>
         <div class="ylab" id="ylab"></div>
+        <p class="note">Monat antippen, um die Tage zu sehen.</p>
         <h2 class="sub" style="color:var(--ink)">Jahresanalyse</h2>
         <div id="ana"></div>
         <h2 class="sub" style="color:var(--ink)">Für die Steuererklärung</h2>
@@ -495,7 +503,11 @@ function render(){
   $("fixblock").innerHTML=mfix.length?`<div class="day"><h3><span>Fix diesen Monat</span><span class="num">${eur(sum(mfix.filter(x=>typ(x)==="exp")))}</span></h3>${mfix.map(row).join("")}</div>`:"";
   const mvar=mall.filter(x=>!x.fixed);const days=[...new Set(mvar.map(x=>x.date))].sort().reverse();
   $("days").innerHTML=days.map(d=>{const di=mvar.filter(x=>x.date===d).sort((a,b)=>(b.created||"").localeCompare(a.created||""));
-    return `<div class="day"><h3><span>${dlabel(d)}</span><span class="num">${eur(sum(di.filter(x=>typ(x)==="exp")))}</span></h3>${di.map(row).join("")}</div>`}).join("");
+    return `<div class="day" id="day-${d}"><h3><span>${dlabel(d)}</span><span class="num">${eur(sum(di.filter(x=>typ(x)==="exp")))}</span></h3>${di.map(row).join("")}</div>`}).join("");
+  {const dv=[...Array(daysIn)].map((_,i)=>{const d=key+"-"+pad(i+1);const a=mvar.filter(x=>x.date===d);return {d,inc:sum(a.filter(x=>typ(x)==="inc")),exp:sum(a.filter(x=>typ(x)==="exp"))}});
+   const dmax=Math.max(1,...dv.map(x=>Math.max(x.inc,x.exp)));const h=v=>v>0?`height:${Math.max(2,v/dmax*100)}%`:"height:0";
+   $("dchart").innerHTML=dv.map((x,i)=>`<div class="dcol${x.d===t?" on":""}" data-d="${x.d}" title="${i+1}. ${MN[view.m-1]}: Einnahmen ${eur(x.inc)}, Ausgaben ${eur(x.exp)}"><div style="background:var(--inc);${h(x.inc)}"></div><div style="background:var(--acc);${h(x.exp)}"></div></div>`).join("");
+   $("dlab").innerHTML=dv.map((_,i)=>`<span>${[1,5,10,15,20,25,daysIn].includes(i+1)&&!(i+1===daysIn-1)?i+1:""}</span>`).join("")}
   $("notes").innerHTML=[...new Set(items.map(x=>x.note).filter(Boolean))].slice(-60).map(n=>`<option value="${esc(n)}">`).join("");
   const yi=items.filter(x=>x.date.slice(0,4)===String(view.y));
   $("yh").textContent="Jahr "+view.y;
@@ -553,7 +565,8 @@ $("copyfix").addEventListener("click",async()=>{const list=copyList.slice();if(!
   try{for(const x of list){const [,,d]=x.date.split("-").map(Number);const dd=Math.min(d,new Date(view.y,view.m,0).getDate());
     await put({id:newId(),date:view.y+"-"+pad(view.m)+"-01",amount:x.amount,cat:x.cat,note:x.note||"",pay:x.pay||"",fixed:true,created:new Date().toISOString()})}
     $("msg").textContent=list.length+" Fixposten übernommen. Beträge bei Bedarf anpassen."}catch(e){$("msg").textContent="Übernehmen fehlgeschlagen."}finally{$("copyfix").disabled=false}});
-$("ychart").addEventListener("click",e=>{const c=e.target.closest("[data-m]");if(!c)return;view={y:view.y,m:Number(c.dataset.m)};render();$("mh").scrollIntoView({block:"start"})});
+$("ychart").addEventListener("click",e=>{const c=e.target.closest("[data-m]");if(!c)return;view={y:view.y,m:Number(c.dataset.m)};render();go("monat",1);$("dh").scrollIntoView({block:"start"})});
+$("dchart").addEventListener("click",e=>{const c=e.target.closest("[data-d]");if(!c)return;const el=$("day-"+c.dataset.d);if(el){el.scrollIntoView({block:"start",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1200)}else $("dnote").textContent=dlabel(c.dataset.d)+": keine Einträge."});
 $("clrdemo").addEventListener("click",async()=>{const b=$("clrdemo");if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Wirklich alle Beispieleinträge löschen? Nochmal tippen";setTimeout(()=>{b.dataset.armed="";render()},5000);return}
   b.dataset.armed="";b.disabled=true;const list=items.filter(x=>x.demo).map(x=>x.id);let n=0;try{for(const id of list){await remove(id);n++;b.textContent="Lösche … "+n+"/"+list.length}}catch(e){$("msg").textContent="Löschen abgebrochen."}finally{b.disabled=false;render()}});
 $("prev").addEventListener("click",()=>{view=view.m===1?{y:view.y-1,m:12}:{y:view.y,m:view.m-1};render()});
