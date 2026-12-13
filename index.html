@@ -61,7 +61,7 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
 .mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
 .pet .pm .mk-n1,.pet .pm .mk-n2{animation-duration:2s}.filebtn{position:relative;overflow:hidden}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-[data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"],body[data-page="tagebuch"] [data-pg="tagebuch"]{display:block}
+[data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"],body[data-page="tagebuch"] [data-pg="tagebuch"],body[data-page="fix"] [data-pg="fix"]{display:block}
 main{grid-template-columns:minmax(0,1fr)!important;max-width:640px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}#entry{position:static!important}
 body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :is(.monthnav,.hsum){display:none}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -106,7 +106,7 @@ body[data-move="calm"] .pet .pm svg,body[data-move="calm"] .kn svg{animation-dur
 @media(prefers-reduced-motion:reduce){.kn svg,.pet .pm svg,.pet .pm.jump svg,.mk-wave,.mk-n1,.mk-n2,.mk-z,.mk-pg,.mk-steam,.mk-drop,.mk-fall,#mokic svg{animation:none!important}.burst{display:none}}
 .bubbles .nudge{position:relative}.bubbles .nudge:first-child::before{content:"";position:absolute;left:-9px;top:22px;border:8px solid transparent;border-right-color:color-mix(in srgb,var(--band) 40%,var(--bg));border-left:0}
 .nudge{border-radius:14px;padding:12px 14px;margin-bottom:12px;background:color-mix(in srgb,var(--band) 10%,var(--bg));border:1.5px solid color-mix(in srgb,var(--band) 40%,var(--bg))}.nudge b{display:block;margin-bottom:2px}.nudge .row{margin-top:8px}.nudge .btn{min-height:40px;font-size:14px;padding:0 12px;flex:none}
-.irow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.irow .num{font-weight:800}.irow select{grid-column:2/3;min-height:40px;padding:6px 10px}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.irow.dup{opacity:.55}.irow .tag{font-size:12px;font-weight:700;color:var(--acc)}.irow.trf{opacity:.6}.irow.trf .num{text-decoration:line-through}.irow .tag.tr{color:#6b5bd6}.saverow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.saverow .btn{margin:0}.tpls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.tpl{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;max-width:100%}.tpl button{border:0;background:none;font:inherit;padding:8px 4px 8px 12px;color:var(--ink);font-size:14px;text-align:left;min-width:0;overflow-wrap:anywhere}.tpl button b{font-weight:800}.tpl .tx{padding:8px 10px 8px 6px;color:var(--mute);font-size:16px;line-height:1}#updbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px;align-items:center;background:#1e2a4a;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:15px}#updbar span{flex:1}#updbar button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;background:#fff;color:#1e2a4a}#updbar #updno{background:transparent;color:#cfd8ff}.irow .tag.rl{color:var(--mute)}.fxb{min-height:40px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:700;color:var(--mute)}.fxb.on{background:var(--acc);border-color:var(--acc);color:#fff}.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
+.irow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.irow input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}.irow .num{font-weight:800}.irow select{grid-column:2/3;min-height:40px;padding:6px 10px}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.irow.dup{opacity:.55}.irow .tag{font-size:12px;font-weight:700;color:var(--acc)}.irow.trf{opacity:.6}.irow.trf .num{text-decoration:line-through}.irow .tag.tr{color:#6b5bd6}.saverow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.saverow .btn{margin:0}.tpls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.tpl{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;max-width:100%}.tpl button{border:0;background:none;font:inherit;padding:8px 4px 8px 12px;color:var(--ink);font-size:14px;text-align:left;min-width:0;overflow-wrap:anywhere}.tpl button b{font-weight:800}.tpl .tx{padding:8px 10px 8px 6px;color:var(--mute);font-size:16px;line-height:1}#updbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px;align-items:center;background:#1e2a4a;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:15px}#updbar span{flex:1}#updbar button{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;background:#fff;color:#1e2a4a}#updbar #updno{background:transparent;color:#cfd8ff}.irow .tag.rl{color:var(--mute)}.fxb{min-height:40px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:700;color:var(--mute)}.fxb.sug{border-color:var(--acc);color:var(--acc)}.fxs{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.fxs small{display:block;color:var(--mute);font-size:13px}.fxb.on{background:var(--acc);border-color:var(--acc);color:#fff}.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
 .ihead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 4px}.ihead b{font-size:16px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btn{min-height:50px;border-radius:14px;border:0;font:700 17px inherit;font-family:inherit;cursor:pointer;padding:0 18px}
@@ -209,7 +209,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       </div>
       <div id="ppbox" hidden><label class="fx"><input type="checkbox" id="pp"><span>Über PayPal, Gebühr abziehen</span></label>
         <div id="ppwrap" hidden><label class="l" for="net">Auf dem Konto angekommen</label><div class="amt sm"><input id="net" inputmode="decimal" placeholder="0,00" aria-label="Gutschrift in Euro"><span>€</span></div><p class="note" id="feeout">Oben den Bruttobetrag eintragen, hier was wirklich ankam.</p></div></div>
-      <label class="fx"><input type="checkbox" id="fixed"><span>Fix · kommt jeden Monat wieder</span></label>
+      <label class="fx"><input type="checkbox" id="fixed"><span>Fix · kommt jeden Monat wieder (alle unter Mehr › Fixposten)</span></label>
       <div class="saverow"><button class="btn primary" id="save" type="submit">Speichern</button><button class="btn ghost" id="remember" type="button" title="Als Vorlage merken">☆ Merken</button></div>
       <div class="row" id="editrow" hidden><button class="btn ghost" type="button" id="cancel">Abbrechen</button><button class="btn danger" type="button" id="del">Löschen</button></div>
       <p class="taxhint" id="taxhint" hidden></p>
@@ -261,6 +261,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       </section>
       <section class="pgsec menu" data-pg="mehr" aria-labelledby="mmh">
         <h2 id="mmh">Mehr</h2>
+        <a class="mi" href="#fix"><span><b>Fixposten</b><small>Miete, Versicherungen, Abos, Unterhalt: alles, was jeden Monat kommt</small></span><i>›</i></a>
         <a class="mi" href="#import"><span><b>Kontoauszug importieren</b><small>PDF oder CSV von N26, Trade Republic, PayPal, Stripe</small></span><i>›</i></a>
         <a class="mi" href="#budget"><span><b>Budget</b><small>Monatsbudget und Budgets pro Kategorie</small></span><i>›</i></a>
         <a class="mi" href="#moki"><span><b>Moki</b><small>Begrüßung, Bewegung, Ton &amp; Vibration</small></span><i>›</i></a>
@@ -269,6 +270,17 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <a class="mi" href="#erinnerung"><span><b>Erinnerungen</b><small>Täglich, wöchentlich, monatlich im Kalender</small></span><i>›</i></a>
         <a class="mi" href="#daten"><span><b>Daten &amp; Backup</b><small>Sichern, laden, exportieren</small></span><i>›</i></a>
         <a class="mi" href="#sprache"><span><b>Sprache · 언어</b><small>Koreanisch oder Deutsch</small></span><i>›</i></a>
+      </section>
+      <section class="pgsec" data-pg="fix" aria-labelledby="fxh">
+        <a class="back" href="#mehr">‹ Mehr</a>
+        <h2 id="fxh">Fixposten</h2>
+        <div class="monthnav"><button id="fxprev" type="button" aria-label="Vorheriger Monat">‹</button><strong id="fxlabel"></strong><button id="fxnext" type="button" aria-label="Nächster Monat">›</button></div>
+        <div class="stats" id="fxstats"></div>
+        <div id="fxlist"></div>
+        <button class="btn ghost" type="button" id="fxcopy" hidden></button>
+        <button class="btn primary" type="button" id="fxnew">+ Neuer Fixposten</button>
+        <div id="fxsug"></div>
+        <p class="note">Fixposten haben kein Datum und zählen nicht im Tagesdiagramm. Eintrag antippen zum Ändern.</p>
       </section>
       <section class="pgsec" data-pg="tagebuch" aria-labelledby="tbh">
         <a class="back" href="#mehr">‹ Mehr</a>
@@ -368,9 +380,9 @@ const today=()=>ymd(new Date());
 const dlabel=s=>{const [y,m,d]=s.split("-").map(Number);const w=new Date(y,m-1,d).getDay();return WD[w]+", "+d+". "+MN[m-1]};
 const OPENC=new Set();let RETY=null,RETPG=null,ANA="";
 document.querySelectorAll("[data-lang]").forEach(b=>{if(b.dataset.lang===(window.HH_LANG||"ko"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.lang",b.dataset.lang)}catch(e){}location.reload()})});
-const PAGES=["home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"];
+const PAGES=["fix","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"];
 function curPage(){return document.body.dataset.page||"home"}
-function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(pg==="budget")setTimeout(renderBudgetForm,0);if(pg==="tagebuch")setTimeout(()=>{try{renderDiary()}catch(e){}},0);const mc=document.getElementById("mokic");if(mc&&pg!=="home")mc.classList.remove("on");if(!noScroll)scrollTo(0,0)}
+function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["fix","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(pg==="budget")setTimeout(renderBudgetForm,0);if(pg==="fix")setTimeout(renderFix,0);if(pg==="tagebuch")setTimeout(()=>{try{renderDiary()}catch(e){}},0);const mc=document.getElementById("mokic");if(mc&&pg!=="home")mc.classList.remove("on");if(!noScroll)scrollTo(0,0)}
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
 go(location.hash.slice(1),true);
 let selType="exp",items=[],editing=null,selCat="food",selPay="Karte",view=(()=>{const d=new Date();return {y:d.getFullYear(),m:d.getMonth()+1}})();
@@ -471,6 +483,7 @@ function renderBudgetForm(){const B=bud();$("b-total").value=B.total?String(B.to
 function saveBudget(){const num=v=>{v=(v||"").trim().replace(/\./g,"").replace(",",".");const n=Number(v);return isFinite(n)&&n>0?Math.round(n*100)/100:0};const B={total:num($("b-total").value),fix:$("b-fix").checked,cats:{}};
   document.querySelectorAll("[data-bc]").forEach(i=>{const n=num(i.value);if(n)B.cats[i.dataset.bc]=n});try{localStorage.setItem(LSB,JSON.stringify(B))}catch(e){}$("bmsg").textContent="Gespeichert. Moki behält das im Blick.";render();if(typeof renderPet==="function")renderPet()}
 function render(){
+  if(document.body.dataset.page==="fix")setTimeout(renderFix,0);
   const t=today();
   $("tdate").textContent=dlabel(t);
   const td=items.filter(x=>x.date===t&&!x.fixed).sort((a,b)=>(a.created||"").localeCompare(b.created||""));
@@ -506,7 +519,7 @@ function render(){
   $("mcats").innerHTML=by.length?by.map(x=>catBlock(x,max,mi)).join(""):`<p class="empty">In diesem Monat noch keine Einträge.</p>`;
   const mfix=mall.filter(x=>x.fixed).sort((a,b)=>({inc:0,exp:1,sav:2}[typ(a)]-{inc:0,exp:1,sav:2}[typ(b)])||b.amount-a.amount);
   fixCand=mall.filter(x=>!x.fixed&&!x.parent&&!x.demo&&FIXCATS.has(x.cat)&&!/nachzahlung/i.test(x.sub||""));
-  $("fixblock").innerHTML=(fixCand.length?`<button class="btn ghost" type="button" id="markfix">${fixCand.length} Einträge als Fix markieren (${esc([...new Set(fixCand.map(x=>x.note||cat(x.cat).n))].slice(0,3).join(", "))}${fixCand.length>3?" …":""})</button>`:"")+(mfix.length?`<div class="day"><h3><span>Fix diesen Monat</span><span class="num">${eur(sum(mfix.filter(x=>typ(x)==="exp")))}</span></h3>${mfix.map(row).join("")}</div>`:"");
+  $("fixblock").innerHTML=(fixCand.length?`<button class="btn ghost" type="button" id="markfix">${fixCand.length} Einträge als Fix markieren (${esc([...new Set(fixCand.map(x=>x.note||cat(x.cat).n))].slice(0,3).join(", "))}${fixCand.length>3?" …":""})</button>`:"")+(mfix.length?`<div class="day"><h3><span>Fix diesen Monat <a class="linkbtn" href="#fix" style="font-size:14px">alle ›</a></span><span class="num">${eur(sum(mfix.filter(x=>typ(x)==="exp")))}</span></h3>${mfix.map(row).join("")}</div>`:"");
   const mvar=mall.filter(x=>!x.fixed);const days=[...new Set(mvar.map(x=>x.date))].sort().reverse();
   $("days").innerHTML=days.map(d=>{const di=mvar.filter(x=>x.date===d).sort((a,b)=>(b.created||"").localeCompare(a.created||""));
     return `<div class="day" id="day-${d}"><h3><span>${dlabel(d)}</span><span class="num">${eur(sum(di.filter(x=>typ(x)==="exp")))}</span></h3>${di.map(row).join("")}</div>`}).join("");
@@ -567,6 +580,22 @@ function render(){
   renderBudgetBox();
 }
 let copyList=[];
+let FXV=null;
+function renderFix(){const n=new Date();if(!FXV)FXV={y:view.y||n.getFullYear(),m:view.m||n.getMonth()+1};const key=FXV.y+"-"+pad(FXV.m);$("fxlabel").textContent=MN[FXV.m-1]+" "+FXV.y;
+  const S=a=>a.reduce((s,x)=>s+(cat(x.cat).neg?-x.amount:x.amount),0);const all=items.filter(x=>x.date.slice(0,7)===key);const fx=all.filter(x=>x.fixed);
+  const gi=fx.filter(x=>typ(x)==="inc"),ge=fx.filter(x=>typ(x)==="exp"),gs=fx.filter(x=>typ(x)==="sav");
+  $("fxstats").innerHTML=[["Fixe Einnahmen",eur(S(gi))],["Fixe Ausgaben",eur(S(ge))],...(gs.length?[["Fix gespart",eur(S(gs))]]:[]),["Bleibt nach Fixposten",eur(S(gi)-S(ge)-S(gs))]].map(([a,b])=>`<div class="stat"><span>${a}</span><b class="num">${b}</b></div>`).join("");
+  const blk=(h,a)=>a.length?`<div class="day"><h3><span>${h}</span><span class="num">${eur(S(a))}</span></h3>${a.sort((x,y)=>y.amount-x.amount).map(row).join("")}</div>`:"";
+  $("fxlist").innerHTML=fx.length?blk("Einnahmen",gi)+blk("Ausgaben",ge)+blk("Sparen",gs):`<p class="empty">In diesem Monat noch keine Fixposten.</p>`;
+  const pm=FXV.m===1?(FXV.y-1)+"-12":FXV.y+"-"+pad(FXV.m-1);const have=new Set(fx.map(x=>x.cat+"|"+(x.note||"").toLowerCase()));fxCopy=items.filter(x=>x.date.slice(0,7)===pm&&x.fixed&&!x.parent&&!have.has(x.cat+"|"+(x.note||"").toLowerCase()));
+  $("fxcopy").hidden=!fxCopy.length;$("fxcopy").textContent=fxCopy.length+" Fixposten vom Vormonat übernehmen ("+eur(S(fxCopy))+")";
+  const sg=all.filter(x=>!x.fixed&&!x.parent&&!x.demo).sort((a,b)=>(FIXCATS.has(b.cat)-FIXCATS.has(a.cat))||b.amount-a.amount);
+  $("fxsug").innerHTML=sg.length?`<h3 class="l" style="margin-top:22px">Andere Einträge in diesem Monat</h3><p class="note" style="margin-top:0">Tippe auf Fix, um einen Eintrag hierher zu holen.</p>`+sg.slice(0,40).map(x=>`<div class="fxs"><span><b>${esc(x.note||cat(x.cat).n)}</b><small>${dlabel(x.date)} · ${esc(cat(x.cat).n)}</small></span><span class="num">${eur(x.amount)}</span><button type="button" class="fxb${FIXCATS.has(x.cat)?" sug":""}" data-mk="${esc(x.id)}">Fix</button></div>`).join(""):""}
+let fxCopy=[];
+$("fxprev").addEventListener("click",()=>{FXV.m--;if(FXV.m<1){FXV.m=12;FXV.y--}renderFix()});$("fxnext").addEventListener("click",()=>{FXV.m++;if(FXV.m>12){FXV.m=1;FXV.y++}renderFix()});
+$("fxsug").addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(!b)return;const a=local.load();const x=a.find(y=>y.id===b.dataset.mk);if(!x)return;x.fixed=true;x.updated=new Date().toISOString();local.save(a);items=a;render();renderFix()});
+$("fxcopy").addEventListener("click",async()=>{const list=fxCopy.slice();if(!list.length)return;$("fxcopy").disabled=true;try{for(const x of list)await put({id:newId(),date:FXV.y+"-"+pad(FXV.m)+"-01",amount:x.amount,cat:x.cat,note:x.note||"",pay:x.pay||"",...(x.sub?{sub:x.sub}:{}),fixed:true,created:new Date().toISOString()})}finally{$("fxcopy").disabled=false}renderFix()});
+$("fxnew").addEventListener("click",()=>{RETPG="fix";go("home",true);$("fixed").checked=true;$("month").value=FXV.y+"-"+pad(FXV.m);fixUI();setTimeout(()=>{$("amount").scrollIntoView({block:"center"});$("amount").focus()},50)});
 var fixCand;$("fixblock").addEventListener("click",e=>{if(e.target.id!=="markfix")return;const ids=new Set(fixCand.map(x=>x.id));const a=local.load();a.forEach(x=>{if(ids.has(x.id)){x.fixed=true;x.updated=new Date().toISOString()}});local.save(a);items=a;render();undoData=null;toast(ids.size+" Einträge sind jetzt Fix.")});
 $("copyfix").addEventListener("click",async()=>{const list=copyList.slice();if(!list.length)return;$("copyfix").disabled=true;
   try{for(const x of list){const [,,d]=x.date.split("-").map(Number);const dd=Math.min(d,new Date(view.y,view.m,0).getDate());
