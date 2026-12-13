@@ -130,6 +130,8 @@ var P=[
 [/^Juhuu! Ich bin gewachsen, und das nur dank dir! (.+)$/,function(m){return "야호! 나 자랐어. 다 네 덕분이야! "+(tr(m[1])||m[1])}],
 [/^Kontoauszug (\S+) abgleichen$/,function(m){return mk(m[1])+" 은행 내역 맞춰 보기"}],
 [/^(\d+) Fixposten vom Vormonat übernehmen \((.+)\)$/,function(m){return "지난달 고정 항목 "+m[1]+"건 가져오기 ("+m[2]+")"}],
+[/^(\d+) Einträge als Fix markieren \((.*)\)$/,function(m){return m[1]+"건을 고정(Fix)으로 표시 ("+m[2]+")"}],
+[/^(\d+) Einträge sind jetzt Fix\.$/,function(m){return m[1]+"건이 이제 고정(Fix) 항목이에요."}],
 [/^(\d+) Fixposten übernommen\. .*$/,function(m){return "고정 항목 "+m[1]+"건을 가져왔어요. 필요하면 금액을 고치세요."}],
 [/^Beispieldaten löschen \((\d+)\)$/,function(m){return "예시 데이터 지우기 ("+m[1]+")"}],
 [/^Gemerkte Zuordnungen löschen \((\d+)\)$/,function(m){return "기억한 분류 지우기 ("+m[1]+")"}],
