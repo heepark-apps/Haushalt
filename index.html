@@ -176,7 +176,10 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
 .li.new{animation:pop .5s ease-out}
 @media(prefers-reduced-motion:reduce){.li.new{animation:none}}
 @media(max-width:420px){.amt input{font-size:34px}}
+.stampok{display:none}
 </style>
+<link rel="stylesheet" href="notebook.css" id="skincss" media="not all">
+<script>try{if((localStorage.getItem("haushalt.skin")||"notebook")==="notebook"){document.getElementById("skincss").media="all";document.documentElement.dataset.skin="notebook";document.querySelector('meta[name=theme-color]').content="#6b4a33"}}catch(e){}</script>
 </head>
 <body>
 <header>
@@ -222,7 +225,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       <div class="rhead"><h2 id="th">Heute</h2><small id="tdate"></small></div>
       <div id="today"></div>
       <p class="note">Eintrag antippen zum Ändern, Papierkorb zum Löschen. Einnahmen und Sparen zählen nicht zu den Ausgaben. Alles bleibt nur auf diesem Gerät. Fixposten haben kein Datum, nur einen Monat, und lassen sich jeden Monat mit einem Klick übernehmen.</p>
-      <div class="rtotal"><span>Ausgaben</span><b class="num" id="ttotal">0,00 €</b></div>
+      <div class="stampok" aria-hidden="true"><span><b>Toll</b>gemacht!</span></div><div class="rtotal"><span>Ausgaben</span><b class="num" id="ttotal">0,00 €</b></div>
       <div class="rsav rinc" id="tincrow" hidden><span>Einnahmen</span><b class="num" id="tinc"></b></div>
       <div class="rsav" id="tsavrow" hidden><span>Gespart &amp; investiert</span><b class="num" id="tsav"></b></div>
     </section>
@@ -269,7 +272,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <a class="mi" href="#konten"><span><b>Konten &amp; Zuordnungen</b><small>Eigene Konten, gemerkte Kategorien</small></span><i>›</i></a>
         <a class="mi" href="#erinnerung"><span><b>Erinnerungen</b><small>Täglich, wöchentlich, monatlich im Kalender</small></span><i>›</i></a>
         <a class="mi" href="#daten"><span><b>Daten &amp; Backup</b><small>Sichern, laden, exportieren</small></span><i>›</i></a>
-        <a class="mi" href="#sprache"><span><b>Sprache · 언어</b><small>Koreanisch oder Deutsch</small></span><i>›</i></a>
+        <a class="mi" href="#sprache"><span><b>Sprache · 언어</b><small>Koreanisch oder Deutsch · Design</small></span><i>›</i></a>
       </section>
       <section class="pgsec" data-pg="fix" aria-labelledby="fxh">
         <a class="back" href="#mehr">‹ Mehr</a>
@@ -293,6 +296,8 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <h2 id="lh">Sprache · 언어</h2>
         <p class="note" style="margin-top:0">Steuerbegriffe wie Anlage KAP, EÜR oder Finanzamt bleiben immer auf Deutsch, damit du sie in Elster wiederfindest.</p>
         <div class="tools"><button class="btn ghost" type="button" data-lang="ko">한국어</button><button class="btn ghost" type="button" data-lang="de">Deutsch</button></div>
+        <h2 class="sub" style="color:var(--ink)">Design</h2>
+        <div class="tools"><button class="btn ghost" type="button" data-skin="notebook">Notizbuch</button><button class="btn ghost" type="button" data-skin="classic">Klassisch</button></div>
       </section>
       <section class="pgsec" aria-labelledby="rh" data-pg="erinnerung">
         <a class="back" href="#mehr">‹ Mehr</a>
@@ -379,6 +384,7 @@ const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 const today=()=>ymd(new Date());
 const dlabel=s=>{const [y,m,d]=s.split("-").map(Number);const w=new Date(y,m-1,d).getDay();return WD[w]+", "+d+". "+MN[m-1]};
 const OPENC=new Set();let RETY=null,RETPG=null,ANA="";
+document.querySelectorAll("[data-skin]").forEach(b=>{if(b.dataset.skin===(document.documentElement.dataset.skin||"classic"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.skin",b.dataset.skin)}catch(e){}location.reload()})});
 document.querySelectorAll("[data-lang]").forEach(b=>{if(b.dataset.lang===(window.HH_LANG||"ko"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.lang",b.dataset.lang)}catch(e){}location.reload()})});
 const PAGES=["fix","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"];
 function curPage(){return document.body.dataset.page||"home"}
@@ -489,7 +495,7 @@ function render(){
   const td=items.filter(x=>x.date===t&&!x.fixed).sort((a,b)=>(a.created||"").localeCompare(b.created||""));
   $("today").innerHTML=td.length?td.map(row).join(""):`<p class="empty">Heute noch nichts eingetragen.</p>`;
   const sum=a=>a.reduce((s,x)=>s+(cat(x.cat).neg?-x.amount:x.amount),0);const inCat=(a,id)=>a.filter(x=>x.cat===id||cat(x.cat).of===id);
-  $("ttotal").textContent=eur(sum(td.filter(x=>typ(x)==="exp")));const tsv=sum(td.filter(x=>typ(x)==="sav"));$("tsavrow").hidden=!tsv;const tin=sum(td.filter(x=>typ(x)==="inc"));$("tincrow").hidden=!tin;$("tinc").textContent=eur(tin);$("tsav").textContent=eur(tsv);
+  $("ttotal").textContent=eur(sum(td.filter(x=>typ(x)==="exp")));$("ttotal").closest(".receipt").classList.toggle("done",td.length>0);const tsv=sum(td.filter(x=>typ(x)==="sav"));$("tsavrow").hidden=!tsv;const tin=sum(td.filter(x=>typ(x)==="inc"));$("tincrow").hidden=!tin;$("tinc").textContent=eur(tin);$("tsav").textContent=eur(tsv);
   const key=view.y+"-"+pad(view.m);
   $("mlabel").textContent=MN[view.m-1]+" "+view.y;
   const isNow=key===t.slice(0,7);

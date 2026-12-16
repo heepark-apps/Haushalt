@@ -1,0 +1,123 @@
+/* Notebook skin: analog paper notebook on a wooden desk.
+   Grid paper, handwriting (Gaegu / Nanum Pen Script), typewriter numbers (Special Elite),
+   washi tape, rubber stamps, sticky notes. Pure CSS, no images. */
+@import url("fonts/fonts.css");
+:root{color-scheme:light;
+  --bg:#fbf7ec;--ink:#3a2f2a;--mute:#86776c;--band:#b23a32;--paper:#fffdf6;--line:#d9cdb8;--field:transparent;
+  --acc:#c0392b;--sav:#2f7d5b;--inc:#2c5aa0;
+  --grid:rgba(120,150,170,.22);--tape1:#a9cbb7;--tape2:#e8b7b0;--tape3:#d9c98f;--stamp:#c0392b;
+  --hand:"Gaegu","Nanum Pen Script",cursive;--pen:"Nanum Pen Script","Gaegu",cursive;--type:"Special Elite","Courier New",monospace}
+html{background:#6b4a33}
+body{font-family:var(--hand);font-size:18px;color:var(--ink);
+  background:
+   repeating-linear-gradient(92deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px,rgba(255,255,255,.04) 9px 11px,transparent 11px 23px),
+   repeating-linear-gradient(88deg,rgba(60,30,10,.10) 0 1px,transparent 1px 47px),
+   radial-gradient(ellipse at 30% 10%,#a8774f,#7a5236 60%,#5d3d27);
+  background-attachment:fixed}
+.num{font-family:var(--type);letter-spacing:-.02em}
+
+/* header becomes a label taped on the notebook cover */
+header{background:none;color:var(--ink);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0}
+header .hrow{max-width:640px;position:relative;background:#f3e6c9;border-radius:4px;padding:14px 16px 16px;
+  box-shadow:0 3px 8px rgba(40,20,5,.35);transform:rotate(-.6deg);
+  background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(150,110,60,.18) 23px 24px)}
+header .hrow::before{content:"";position:absolute;left:18px;top:-10px;width:86px;height:22px;transform:rotate(-6deg);opacity:.85;
+  background:repeating-linear-gradient(45deg,var(--tape2) 0 6px,#f3d2cc 6px 12px)}
+h1{font-family:var(--pen);font-weight:400;font-size:40px;letter-spacing:0;color:#3a2f2a}
+.monthnav button{background:transparent;color:var(--ink);border:1.5px dashed #b6a383;width:38px;height:38px}
+.monthnav button:focus-visible{outline:3px solid var(--acc)}
+/* month label as a rubber date stamp */
+.monthnav strong{font-family:var(--type);font-weight:400;font-size:16px;color:var(--stamp);border:2px solid var(--stamp);border-radius:6px;
+  padding:2px 10px;min-width:auto;margin:0 6px;transform:rotate(-2deg);box-shadow:inset 0 0 0 2px #f3e6c9,inset 0 0 0 3.5px var(--stamp);opacity:.88;
+  -webkit-mask:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,rgba(0,0,0,.75) 2px 3px)}
+.hsum span{font-family:var(--hand);font-size:15px;opacity:1;color:var(--mute)}
+.hsum b{font-family:var(--type);font-weight:400;font-size:32px;color:var(--ink)}
+
+/* the open notebook page */
+main{position:relative;margin:18px auto 0;background-color:var(--bg);border-radius:6px 10px 10px 6px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:18px 18px;background-position:-1px -1px;
+  box-shadow:0 0 0 6px #7b2d2a,0 0 0 7px #5a1f1c,0 18px 30px rgba(30,12,2,.55),inset 18px 0 22px -14px rgba(90,60,30,.35);
+  width:calc(100% - 24px);padding-left:max(5vw,22px)}
+main::before{content:"";position:absolute;left:6px;top:24px;bottom:24px;width:10px;
+  background:radial-gradient(circle,#6b4a33 3px,rgba(0,0,0,.15) 4px,transparent 5px) 0 0/10px 30px repeat-y}
+h2{font-family:var(--pen);font-weight:400;font-size:30px;letter-spacing:0;line-height:1.1}
+h2.sub{font-family:var(--pen);font-weight:400;font-size:25px}
+
+/* entry card: a loose sheet taped onto the page */
+.card{position:relative;background:var(--paper);border:0;border-radius:2px;box-shadow:0 2px 6px rgba(60,40,20,.18);transform:rotate(-.4deg);
+  background-image:repeating-linear-gradient(0deg,transparent 0 29px,rgba(44,90,160,.14) 29px 30px)}
+.card::before,.receipt::before{content:"";position:absolute;top:-9px;width:78px;height:20px;opacity:.85;z-index:2;
+  background:repeating-linear-gradient(90deg,var(--tape1) 0 5px,#c4dccd 5px 10px);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.card::before{left:-12px;transform:rotate(-28deg)}
+.receipt::before{right:18px;transform:rotate(4deg);background:repeating-linear-gradient(45deg,var(--tape3) 0 6px,#ece0b2 6px 12px)}
+.seg{background:transparent;border:1.5px dashed var(--line);border-radius:10px}
+.seg button{font-family:var(--hand);font-size:18px}
+.seg button[aria-pressed=true]{background:#fff3a8;box-shadow:none;transform:rotate(-1deg);border-radius:3px 9px 4px 8px}
+.amt{border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;padding:4px 2px}
+.amt input,.amt span{font-family:var(--type);font-weight:400}
+label.l{font-family:var(--hand);font-size:17px;color:var(--mute)}
+input.t,select.t{font-family:var(--hand);font-size:19px;border:0;border-bottom:1.5px dashed #b9a98f;border-radius:0;background:transparent;padding:8px 2px}
+.chip{font-family:var(--hand);font-size:17px;background:transparent;border:1.5px solid #cdbfa8;border-radius:16px 10px 14px 9px}
+.chip i{font-family:var(--hand);font-size:14px}
+.chip[aria-pressed=true]{background:linear-gradient(transparent 40%,color-mix(in srgb,var(--c) 35%,transparent) 40% 88%,transparent 88%);border-color:var(--ink);border-width:2px}
+.dq button{font-family:var(--hand);font-size:16px;background:transparent;border-style:dashed}
+.btn{font-family:var(--hand);font-size:20px}
+/* save button = red rubber stamp */
+.primary{background:transparent;color:var(--stamp);border:3px solid var(--stamp);border-radius:10px;font-family:var(--pen);font-size:28px;letter-spacing:.1em;
+  box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--stamp);transform:rotate(-1.2deg)}
+.primary:active{background:color-mix(in srgb,var(--stamp) 12%,transparent)}
+.ghost{background:transparent;border-style:dashed}
+#status,.note{font-family:var(--hand);font-size:16px}
+
+/* Moki box as a pastel sticky note */
+.pet{background:#fde68a;border:0;border-radius:2px;box-shadow:0 6px 10px -4px rgba(60,40,0,.35);transform:rotate(1.2deg);
+  background-image:linear-gradient(180deg,rgba(0,0,0,.05),transparent 22px)}
+.pet h3{font-family:var(--pen);font-weight:400;font-size:24px}
+.pet .say{font-family:var(--hand);font-size:18px}
+.pet .xp{background:rgba(0,0,0,.08)}
+.acc button,.dia .qc button{font-family:var(--hand);background:rgba(255,255,255,.55);border-color:rgba(120,90,20,.35)}
+.nudge{background:#ffd9e2;border:0;border-radius:2px;box-shadow:0 4px 8px -4px rgba(80,20,40,.35);transform:rotate(-.8deg);font-family:var(--hand)}
+
+/* receipt keeps its torn edge, typed like a till slip */
+.receipt{background:var(--paper);transform:rotate(.6deg);filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))}
+.rhead h2{font-family:var(--pen)}
+.rhead small{font-family:var(--type);color:var(--stamp)}
+.li .d b{font-family:var(--hand);font-weight:700;font-size:19px}
+.li .d span{font-family:var(--hand);font-size:15px}
+.li .num{font-family:var(--type);font-weight:400}
+.li i{font-family:var(--hand)}
+.rtotal span{font-family:var(--pen);font-size:24px}
+.rtotal b{font-family:var(--type);font-weight:400;text-decoration:underline double var(--stamp);text-underline-offset:6px}
+/* "참 잘했어요" stamp once something is logged today (.done set by the app) */
+.receipt.done .stampok{display:grid}
+.receipt .stampok{position:absolute;left:30%;bottom:10px;width:80px;height:80px;border-radius:50%;place-items:center;text-align:center;
+  color:var(--stamp);border:3px solid var(--stamp);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 6px var(--stamp);transform:rotate(-14deg);
+  font:400 20px/1 var(--pen);opacity:.8;pointer-events:none;
+  -webkit-mask:repeating-radial-gradient(circle at 40% 30%,#000 0 2px,rgba(0,0,0,.7) 2px 3px)}
+.receipt .stampok b{display:block;font-size:30px;font-weight:400}
+.tools .btn.primary{transform:none;font-size:22px;margin-top:0;width:auto}
+
+/* month page */
+.stat{background:#fff6b8;border-radius:2px;box-shadow:0 5px 8px -5px rgba(60,40,0,.4);font-family:var(--hand)}
+.stat:nth-child(2n){background:#ffdbe4;transform:rotate(1.2deg)}.stat:nth-child(3n){background:#d8efe1;transform:rotate(-1deg)}.stat:nth-child(4n){background:#dbe7fb}
+.stat span{font-family:var(--hand);font-size:16px}
+.stat b{font-family:var(--type);font-weight:400;font-size:22px}
+.ribbon{border-radius:0;height:26px;transform:rotate(-.5deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.ribbon div{background:repeating-linear-gradient(45deg,var(--c) 0 6px,color-mix(in srgb,var(--c) 70%,#fff) 6px 12px);opacity:.85}
+.cat{font-family:var(--hand);font-size:18px}
+.cat .num{font-family:var(--type);font-weight:400}
+.bar{background:transparent;border-bottom:1px dashed var(--line);border-radius:0;height:14px}
+.bar div{border-radius:2px 8px 3px 6px;opacity:.55}
+.legend{font-family:var(--hand);font-size:17px}
+.dcol div,.ycol div{opacity:.75}
+.day h3{font-family:var(--type);font-weight:400;color:var(--stamp)}
+.taxt{font-family:var(--hand);font-size:17px}.taxt td:last-child{font-family:var(--type);font-weight:400}
+.bud{background:var(--paper);border-style:dashed}
+
+/* tab bar as index tabs on kraft paper */
+.tabbar{background:#d8c3a0;border-top:0;box-shadow:0 -4px 10px rgba(30,15,5,.35);
+  background-image:repeating-linear-gradient(90deg,rgba(90,60,20,.06) 0 2px,transparent 2px 6px)}
+.tabbar a{font-family:var(--hand);font-size:15px;color:#6e5a43}
+.tabbar a[aria-current="page"]{color:var(--stamp);background:var(--bg);border-radius:0 0 10px 10px;margin-top:-6px;box-shadow:0 3px 4px rgba(0,0,0,.15)}
+#toast{font-family:var(--hand)}
