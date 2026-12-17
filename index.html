@@ -179,7 +179,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
 .stampok{display:none}
 </style>
 <link rel="stylesheet" href="notebook.css" id="skincss" media="not all">
-<script>try{if((localStorage.getItem("haushalt.skin")||"notebook")==="notebook"){document.getElementById("skincss").media="all";document.documentElement.dataset.skin="notebook";document.querySelector('meta[name=theme-color]').content="#6b4a33"}}catch(e){}</script>
+<script>try{var sk=localStorage.getItem("haushalt.skin")||"notebook";if(sk==="notebook"||sk==="minimal"){var l=document.getElementById("skincss");if(sk==="minimal")l.href="minimal.css";l.media="all";document.documentElement.dataset.skin=sk;document.querySelector('meta[name=theme-color]').content=sk==="minimal"?"#ffffff":"#6b4a33"}}catch(e){}</script>
 </head>
 <body>
 <header>
@@ -297,7 +297,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <p class="note" style="margin-top:0">Steuerbegriffe wie Anlage KAP, EÜR oder Finanzamt bleiben immer auf Deutsch, damit du sie in Elster wiederfindest.</p>
         <div class="tools"><button class="btn ghost" type="button" data-lang="ko">한국어</button><button class="btn ghost" type="button" data-lang="de">Deutsch</button></div>
         <h2 class="sub" style="color:var(--ink)">Design</h2>
-        <div class="tools"><button class="btn ghost" type="button" data-skin="notebook">Notizbuch</button><button class="btn ghost" type="button" data-skin="classic">Klassisch</button></div>
+        <div class="tools"><button class="btn ghost" type="button" data-skin="notebook">Notizbuch</button><button class="btn ghost" type="button" data-skin="classic">Klassisch</button><button class="btn ghost" type="button" data-skin="minimal">Minimal</button></div>
       </section>
       <section class="pgsec" aria-labelledby="rh" data-pg="erinnerung">
         <a class="back" href="#mehr">‹ Mehr</a>
@@ -384,7 +384,7 @@ const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 const today=()=>ymd(new Date());
 const dlabel=s=>{const [y,m,d]=s.split("-").map(Number);const w=new Date(y,m-1,d).getDay();return WD[w]+", "+d+". "+MN[m-1]};
 const OPENC=new Set();let RETY=null,RETPG=null,ANA="";
-document.querySelectorAll("[data-skin]").forEach(b=>{if(b.dataset.skin===(document.documentElement.dataset.skin||"classic"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.skin",b.dataset.skin)}catch(e){}location.reload()})});
+document.querySelectorAll("button[data-skin]").forEach(b=>{if(b.dataset.skin===(document.documentElement.dataset.skin||"classic"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.skin",b.dataset.skin)}catch(e){}location.reload()})});
 document.querySelectorAll("[data-lang]").forEach(b=>{if(b.dataset.lang===(window.HH_LANG||"ko"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.lang",b.dataset.lang)}catch(e){}location.reload()})});
 const PAGES=["fix","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"];
 function curPage(){return document.body.dataset.page||"home"}
