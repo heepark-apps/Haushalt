@@ -10,7 +10,7 @@ var MRE="(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|Nove
 function mk(n){return MON[n]+"월"}
 var D={
 // Jahresziele
-"Jahresziele & Plan":"올해의 목표·계획","Ziele setzen und, wenn du magst, als Karte teilen":"목표를 세우고, 원하면 카드로 공유하기","Vorheriges Jahr":"이전 해","Nächstes Jahr":"다음 해",
+"Jahresziele & Plan":"올해의 목표·계획","Ziele setzen und, wenn du magst, als Karte teilen":"목표를 세우고, 원하면 카드로 공유하기","Wochen-Check":"주간 성과 체크","Wie lief deine Woche? Eintragen, Budget und Sparen im Blick":"이번 주 기록, 예산, 저축을 목표와 비교하기","Vorherige Woche":"이전 주","Nächste Woche":"다음 주","Vorheriges Jahr":"이전 해","Nächstes Jahr":"다음 해",
 // Kopf, Navigation
 "Haushaltsbuch":"가계부","Ausgaben diesen Monat":"이번 달 지출","Vorheriger Monat":"이전 달","Nächster Monat":"다음 달","Bereiche":"메뉴",
 "Eintragen":"입력","Monat":"월별","Jahr":"연간","Mehr":"더보기","‹ Mehr":"‹ 더보기",

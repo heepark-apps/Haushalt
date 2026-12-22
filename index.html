@@ -61,7 +61,7 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
 .mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
 .pet .pm .mk-n1,.pet .pm .mk-n2{animation-duration:2s}.filebtn{position:relative;overflow:hidden}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-[data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"],body[data-page="tagebuch"] [data-pg="tagebuch"],body[data-page="fix"] [data-pg="fix"],body[data-page="ziele"] [data-pg="ziele"]{display:block}
+[data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"],body[data-page="tagebuch"] [data-pg="tagebuch"],body[data-page="fix"] [data-pg="fix"],body[data-page="ziele"] [data-pg="ziele"],body[data-page="check"] [data-pg="check"]{display:block}
 main{grid-template-columns:minmax(0,1fr)!important;max-width:640px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}#entry{position:static!important}
 body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :is(.monthnav,.hsum){display:none}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -69,7 +69,9 @@ body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :i
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabbar circle{fill:currentColor}
 .tabbar a[aria-current="page"]{color:var(--band)}
 body[data-page="mehr"] .menu{display:grid}
-:is([data-pg="ziele"],[data-pg="fix"]) .monthnav{display:flex!important;margin-bottom:10px}:is([data-pg="ziele"],[data-pg="fix"]) .monthnav button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}[data-pg="ziele"] .monthnav button:disabled{opacity:.3}[data-pg="ziele"] :is(h3.l,label.l){font-size:16px;font-weight:700;color:var(--ink);margin:20px 0 8px}[data-pg="ziele"] .btn{width:100%}.zplan{display:grid;gap:8px}.zcard{display:block;width:100%;max-width:360px;margin:14px auto;border-radius:16px;border:1px solid var(--line)}
+:is([data-pg="ziele"],[data-pg="check"],[data-pg="fix"]) .monthnav{display:flex!important;margin-bottom:10px}:is([data-pg="ziele"],[data-pg="check"],[data-pg="fix"]) .monthnav button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}:is([data-pg="ziele"],[data-pg="check"]) .monthnav button:disabled{opacity:.3}:is([data-pg="ziele"],[data-pg="check"]) :is(h3.l,label.l){font-size:16px;font-weight:700;color:var(--ink);margin:20px 0 8px}[data-pg="ziele"] .btn,[data-pg="check"] .btn{width:100%}[data-pg="check"] .monthnav strong{min-width:9.5em}
+.ckd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.ckd div{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--mute)}.ckd i{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}.ckd .on i{background:#8a6fe0;border-color:#8a6fe0}.ckd .now{color:var(--ink);font-weight:700}
+.cksay{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;margin:12px 0}.cksay svg{width:64px;height:60px;display:block}.cksay p{margin:0}.zp small{color:var(--mute)}.zplan{display:grid;gap:8px}.zcard{display:block;width:100%;max-width:360px;margin:14px auto;border-radius:16px;border:1px solid var(--line)}
 .zp{display:grid;gap:4px;margin:10px 0;font-size:15px}.zp>div:first-child{display:flex;justify-content:space-between;gap:8px}
 .bcats{display:grid;gap:8px}.bcat{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:15px}.bcat i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}.bcat input{text-align:right}
 .bud{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0;display:grid;gap:10px;background:#fff}.bud .bh{display:flex;justify-content:space-between;gap:8px;font-size:15px}.bud .bh b{font-weight:800}.bud small{color:var(--mute)}
@@ -266,6 +268,7 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
       </section>
       <section class="pgsec menu" data-pg="mehr" aria-labelledby="mmh">
         <h2 id="mmh">Mehr</h2>
+        <a class="mi" href="#check"><span><b>Wochen-Check</b><small>Wie lief deine Woche? Eintragen, Budget und Sparen im Blick</small></span><i>›</i></a>
         <a class="mi" href="#ziele"><span><b>Jahresziele &amp; Plan</b><small>Ziele setzen und, wenn du magst, als Karte teilen</small></span><i>›</i></a>
         <a class="mi" href="#fix"><span><b>Fixposten</b><small>Miete, Versicherungen, Abos, Unterhalt: alles, was jeden Monat kommt</small></span><i>›</i></a>
         <a class="mi" href="#import"><span><b>Kontoauszug importieren</b><small>PDF oder CSV von N26, Trade Republic, PayPal, Stripe</small></span><i>›</i></a>
@@ -287,6 +290,13 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <button class="btn primary" type="button" id="fxnew">+ Neuer Fixposten</button>
         <div id="fxsug"></div>
         <p class="note">Fixposten haben kein Datum und zählen nicht im Tagesdiagramm. Eintrag antippen zum Ändern.</p>
+      </section>
+      <section class="pgsec" data-pg="check" aria-labelledby="ckh">
+        <a class="back" href="#mehr">‹ Mehr</a>
+        <h2 id="ckh">Wochen-Check</h2>
+        <div class="monthnav"><button id="ckprev" type="button" aria-label="Vorherige Woche">‹</button><strong id="cklabel"></strong><button id="cknext" type="button" aria-label="Nächste Woche">›</button></div>
+        <div id="ckbody"></div>
+        <div id="ckform"></div>
       </section>
       <section class="pgsec" data-pg="ziele" aria-labelledby="zh">
         <a class="back" href="#mehr">‹ Mehr</a>
@@ -397,9 +407,9 @@ const dlabel=s=>{const [y,m,d]=s.split("-").map(Number);const w=new Date(y,m-1,d
 const OPENC=new Set();let RETY=null,RETPG=null,ANA="";
 document.querySelectorAll("button[data-skin]").forEach(b=>{if(b.dataset.skin===(document.documentElement.dataset.skin||"classic"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.skin",b.dataset.skin)}catch(e){}location.reload()})});
 document.querySelectorAll("[data-lang]").forEach(b=>{if(b.dataset.lang===(window.HH_LANG||"ko"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.lang",b.dataset.lang)}catch(e){}location.reload()})});
-const PAGES=["fix","ziele","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"];
+const PAGES=["fix","ziele","check","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"];
 function curPage(){return document.body.dataset.page||"home"}
-function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["fix","ziele","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(pg==="budget")setTimeout(renderBudgetForm,0);if(pg==="fix")setTimeout(renderFix,0);if(pg==="ziele")setTimeout(()=>renderZiele(),0);if(pg==="tagebuch")setTimeout(()=>{try{renderDiary()}catch(e){}},0);const mc=document.getElementById("mokic");if(mc&&pg!=="home")mc.classList.remove("on");if(!noScroll)scrollTo(0,0)}
+function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["fix","ziele","check","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(pg==="budget")setTimeout(renderBudgetForm,0);if(pg==="fix")setTimeout(renderFix,0);if(pg==="ziele")setTimeout(()=>renderZiele(),0);if(pg==="check")setTimeout(()=>renderCheck(),0);if(pg==="tagebuch")setTimeout(()=>{try{renderDiary()}catch(e){}},0);const mc=document.getElementById("mokic");if(mc&&pg!=="home")mc.classList.remove("on");if(!noScroll)scrollTo(0,0)}
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
 go(location.hash.slice(1),true);
 let selType="exp",items=[],editing=null,selCat="food",selPay="Karte",view=(()=>{const d=new Date();return {y:d.getFullYear(),m:d.getMonth()+1}})();
@@ -446,7 +456,7 @@ $("note").addEventListener("input",e=>{const v=e.target.value.trim();if(!v)retur
   const prev=[...items].reverse().find(x=>(x.note||"").toLowerCase()===v.toLowerCase());
   let c=prev?prev.cat:null;if(!c){const t=tpls().find(t=>alnum(t.note)&&alnum(t.note)===alnum(v));if(t)c=t.cat}if(!c){for(const [re,id] of KEYS)if(re.test(v)){c=id;break}}
   if(c&&c!==selCat){selCat=c;selType=cat(c).t;renderChips()}});
-function parseAmt(s){s=String(s).trim().replace(/\s|€/g,"");if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");const v=Number(s);return isFinite(v)&&v>0?Math.round(v*100)/100:null}
+function parseAmt(s){s=String(s).trim().replace(/\s|€/g,"");if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");else s=s.replace(/,/g,"");const v=Number(s);return isFinite(v)&&v>0?Math.round(v*100)/100:null}
 function resetForm(keep){if(RETPG){go(RETPG,true);RETPG=null}if(RETY!==null){const y=RETY;RETY=null;setTimeout(()=>scrollTo({top:y,behavior:"auto"}),80)}const wasEdit=!!editing;editing=null;$("amount").value="";$("note").value="";$("sub").value="";$("pp").checked=false;$("net").value="";$("fixed").checked=false;if(!keep||wasEdit)$("date").value=today();fixUI();dqSync();$("save").textContent="Speichern";$("editrow").hidden=true;renderChips();render()}
 $("f").addEventListener("submit",async e=>{e.preventDefault();
   const amount=parseAmt($("amount").value);if(!amount){$("msg").textContent="Bitte einen Betrag eingeben.";$("amount").focus();return}
@@ -1009,8 +1019,8 @@ function renderNudges(){const n=[],now=new Date(),t=today();
 $("nudges").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const k=b.dataset.n;
   if(k==="nospend"){ND.nospend=today();PETNS=true;care()}if(k==="week")ND.week=weekKey(new Date());if(k==="month"){ND.months=(ND.months||[]).concat(b.dataset.m).slice(-24)}saveND();renderNudges()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();renderNudges()}});
-$("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:2,saved:new Date().toISOString(),items,diary:DY,ziele:ZI},null,1),"application/json");$("msg").textContent="Backup gespeichert. Am besten in iCloud Drive oder Dateien ablegen."});
-$("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};if(!a.length&&!dy.length&&!Object.keys(zb).length)throw 0;ZI={...ZI,...zb};saveZI();
+$("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:2,saved:new Date().toISOString(),items,diary:DY,ziele:ZI,check:CK},null,1),"application/json");$("msg").textContent="Backup gespeichert. Am besten in iCloud Drive oder Dateien ablegen."});
+$("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};if(!a.length&&!dy.length&&!Object.keys(zb).length)throw 0;if(j.check&&j.check.w&&typeof j.check.w==="object"){CK={share:{...CK.share,...j.check.share},w:{...CK.w,...j.check.w}};saveCK()}ZI={...ZI,...zb};saveZI();
   if(a.length){const m=new Map(items.map(x=>[x.id,x]));a.forEach(x=>m.set(String(x.id),x));items=[...m.values()];local.save(items)}if(dy.length){const m=new Map(DY.map(x=>[x.id,x]));dy.forEach(x=>m.set(String(x.id),x));DY=[...m.values()];saveDY()}render();$("msg").textContent=dy.length?T((a.length?a.length+" Einträge und ":"")+dy.length+" Tagebuch-Einträge aus dem Backup geladen.",(a.length?"기록 "+a.length+"개와 ":"")+"일기 "+dy.length+"개를 백업에서 불러왔어요."):a.length+" Einträge aus dem Backup geladen."}catch(err){$("msg").textContent="Diese Datei ist kein gültiges Backup."}e.target.value=""});
 /* Jahresziele & Plan (localStorage haushalt.ziele, ein Eintrag pro Jahr). Geteilt wird nur ein Bild, das die Nutzerin selbst verschickt. */
 const LSZ="haushalt.ziele";let ZI={};try{ZI=JSON.parse(localStorage.getItem(LSZ)||"{}");if(!ZI||typeof ZI!=="object"||Array.isArray(ZI))ZI={}}catch(e){ZI={}}
@@ -1018,7 +1028,7 @@ function saveZI(){try{localStorage.setItem(LSZ,JSON.stringify(ZI))}catch(e){}}
 let ZY=(()=>{const d=new Date();return d.getMonth()>=10?d.getFullYear()+1:d.getFullYear()})(),ZBLOB=null,ZURL="",ZSEQ=0,ZT=null;
 const ZDAYS=[10,15,20,25],ZRATES=[5,10,15,20,30];
 const ZSHARE=()=>[["nick",T("Spitzname","별명"),true],["motto",T("Motto","한마디"),true],["days",T("Eintragen","기록 목표"),true],["rate",T("Sparquote","저축률"),true],["cats",T("Achtsam bei","신경 쓸 지출"),true],["plan",T("Mein Plan","나의 계획"),false],["amount",T("Sparbetrag in €","저축 금액 (€)"),false]];
-function ziel(){return {nick:"",motto:"",days:0,rate:0,cats:[],plan:["","",""],amount:0,share:{},...(ZI[ZY]||{})}}
+function ziel(y=ZY){return {nick:"",motto:"",days:0,rate:0,cats:[],plan:["","",""],amount:0,share:{},...(ZI[y]||{})}}
 function setZiel(o){ZI[ZY]={...ziel(),...o};saveZI();renderZprog();queueZcard()}
 const zcatn=id=>(window.HH_T||(x=>x))(cat(id).n);
 const zeur=v=>v.toLocaleString("de-DE",{maximumFractionDigits:2})+" €";
@@ -1049,41 +1059,93 @@ function renderZprog(){const z=ziel(),now=new Date(),el=$("zprog");if(!z.days&&!
   if(z.amount)h+=bar(T("Gespart im Jahr","올해 저축 금액"),`${zeur(Math.round(S))} / ${zeur(z.amount)}`,S/z.amount);
   el.innerHTML=head+h}
 function queueZcard(){ZBLOB=null;clearTimeout(ZT);ZT=setTimeout(drawZcard,350)}
-async function drawZcard(){clearTimeout(ZT);const seq=++ZSEQ;ZBLOB=null;const z=ziel(),on=k=>z.share[k]??ZSHARE().find(x=>x[0]===k)[2];
-  const W=1080,M=96,F='Gaegu,"Apple SD Gothic Neo","Malgun Gothic",sans-serif',rows=[];
-  if(on("days")&&z.days)rows.push([T("Eintragen","기록"),T(`${z.days} Tage im Monat`,`한 달에 ${z.days}일`)]);
-  if(on("rate")&&z.rate)rows.push([T("Sparen","저축"),T(`${z.rate} % der Einnahmen`,`수입의 ${z.rate} %`)]);
-  if(on("amount")&&z.amount)rows.push([T("Sparziel","저축 금액"),T(zeur(z.amount)+" im Jahr","1년에 "+zeur(z.amount))]);
-  if(on("cats")&&z.cats.length)rows.push([T("Achtsam bei","신경 쓸 지출"),z.cats.map(x=>zcatn(x).replace(/ \([^)]*\)$/,"")).join(", ")]);
-  if(on("plan"))z.plan.map(x=>(x||"").trim()).filter(Boolean).forEach((x,i)=>rows.push([i?"":T("Mein Plan","나의 계획"),x]));
-  const motto=on("motto")?z.motto.trim():"",nick=on("nick")?z.nick.trim():"",title=T(`Meine Ziele ${ZY}`,`${ZY}년 나의 가계부 목표`),foot=T("Moki · gemeinsam wachsen","Moki · 모아서 키우기");
-  try{if(document.fonts&&document.fonts.load)await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(w+" 48px Gaegu",title+motto+nick+foot+rows.flat().join("")))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+/* Zeichnet eine Teilen-Karte als PNG: Titel, optional Spitzname, Motto, sieben Tagespunkte und Zeilen [Name, Wert]. */
+async function cardPng({title,nick="",motto="",rows=[],dots=[]}){const W=1080,M=96,F='Gaegu,"Apple SD Gothic Neo","Malgun Gothic",sans-serif',foot=T("Moki · gemeinsam wachsen","Moki · 모아서 키우기");
+  try{if(document.fonts&&document.fonts.load)await Promise.race([Promise.all([400,700].map(w=>document.fonts.load(w+" 48px Gaegu",title+motto+nick+foot+dots.map(d=>d[0]).join("")+rows.flat().join("")))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   const img=new Image();try{img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(mokiSVG({mood:"cheer",lv:3,acc:MK.acc}).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="440" '));await img.decode()}catch(e){}
-  if(seq!==ZSEQ)return;
   const cv=document.createElement("canvas"),g=cv.getContext("2d");
   const wrap=(t,w)=>{const out=[];let l="";for(const wd of t.split(/\s+/)){const n=l?l+" "+wd:wd;if(g.measureText(n).width<=w){l=n;continue}if(l)out.push(l);l="";for(const ch of wd){if(g.measureText(l+ch).width>w){out.push(l);l=ch}else l+=ch}}if(l)out.push(l);return out};
   const LX=M+36,VX=M+320,VW=W-M-36-VX;g.font="700 60px "+F;const ml=motto?wrap("“"+motto+"”",W-2*M):[];g.font="700 46px "+F;const rl=rows.map(r=>wrap(r[1],VW));
-  const boxH=rows.length?rl.reduce((a,l)=>a+l.length*58+26,0)+54:0,H=Math.max(1080,480+(nick?60:0)+(ml.length?ml.length*74+40:0)+boxH+150);
+  const boxH=rows.length?rl.reduce((a,l)=>a+l.length*58+26,0)+54:0,H=Math.max(1080,480+(nick?60:0)+(ml.length?ml.length*74+40:0)+(dots.length?170:0)+boxH+150);
   cv.width=W;cv.height=H;g.fillStyle="#f3edff";g.fillRect(0,0,W,H);
   g.textAlign="center";g.textBaseline="alphabetic";if(img.naturalWidth)g.drawImage(img,W/2-150,70,300,275);
   let y=430;g.fillStyle="#3b2f5c";g.font="700 72px "+F;g.fillText(title,W/2,y);
   if(nick){y+=62;g.font="400 46px "+F;g.fillStyle="#6b5a94";g.fillText(nick,W/2,y)}
   if(ml.length){y+=26;g.font="700 60px "+F;g.fillStyle="#3b2f5c";ml.forEach(l=>{y+=74;g.fillText(l,W/2,y)});y+=14}
+  if(dots.length){y+=34;const st=(W-2*M)/7;dots.forEach(([l,on],i)=>{const cx=M+st*(i+.5);g.beginPath();g.arc(cx,y+40,38,0,7);g.fillStyle=on?"#8a6fe0":"#fff";g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=7;g.lineCap=g.lineJoin="round";g.beginPath();g.moveTo(cx-15,y+41);g.lineTo(cx-4,y+53);g.lineTo(cx+17,y+28);g.stroke()}g.font="400 36px "+F;g.fillStyle="#6b5a94";g.fillText(l,cx,y+122)});y+=136}
   if(rows.length){y+=40;g.fillStyle="#fff";g.beginPath();if(g.roundRect)g.roundRect(M,y,W-2*M,boxH,36);else g.rect(M,y,W-2*M,boxH);g.fill();let ry=y+20;g.textAlign="left";
     rows.forEach((r,i)=>{ry+=13;g.font="400 42px "+F;g.fillStyle="#6b5a94";g.fillText(r[0],LX,ry+46);g.font="700 46px "+F;g.fillStyle="#2b2240";rl[i].forEach(l=>{g.fillText(l,VX,ry+46);ry+=58});ry+=13})}
   g.textAlign="center";g.font="400 40px "+F;g.fillStyle="#6b5a94";g.fillText(foot,W/2,H-56);
-  const b=await new Promise(r=>cv.toBlob(r,"image/png"));if(seq!==ZSEQ||!b)return;ZBLOB=b;const im=$("zimg");if(im){if(ZURL)URL.revokeObjectURL(ZURL);ZURL=URL.createObjectURL(b);im.src=ZURL}}
+  return new Promise(r=>cv.toBlob(r,"image/png"))}
+async function shareCard(blob,name,msg){msg.textContent="";const f=new File([blob],name,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(err){if(err.name!=="AbortError")msg.textContent=T("Teilen hat nicht geklappt. Halte das Bild gedrückt, um es zu sichern.","공유가 안 됐어요. 그림을 길게 눌러 저장해 주세요.")}}
+  else{dl(name,blob,"image/png");msg.textContent=T("Bild gespeichert.","그림으로 저장했어요.")}}
+async function drawZcard(){clearTimeout(ZT);const seq=++ZSEQ;ZBLOB=null;const z=ziel(),on=k=>z.share[k]??ZSHARE().find(x=>x[0]===k)[2];
+  const rows=[];
+  if(on("days")&&z.days)rows.push([T("Eintragen","기록"),T(`${z.days} Tage im Monat`,`한 달에 ${z.days}일`)]);
+  if(on("rate")&&z.rate)rows.push([T("Sparen","저축"),T(`${z.rate} % der Einnahmen`,`수입의 ${z.rate} %`)]);
+  if(on("amount")&&z.amount)rows.push([T("Sparziel","저축 금액"),T(zeur(z.amount)+" im Jahr","1년에 "+zeur(z.amount))]);
+  if(on("cats")&&z.cats.length)rows.push([T("Achtsam bei","신경 쓸 지출"),z.cats.map(x=>zcatn(x).replace(/ \([^)]*\)$/,"")).join(", ")]);
+  if(on("plan"))z.plan.map(x=>(x||"").trim()).filter(Boolean).forEach((x,i)=>rows.push([i?"":T("Mein Plan","나의 계획"),x]));
+  const b=await cardPng({title:T(`Meine Ziele ${ZY}`,`${ZY}년 나의 가계부 목표`),motto:on("motto")?z.motto.trim():"",nick:on("nick")?z.nick.trim():"",rows});
+  if(seq!==ZSEQ||!b)return;ZBLOB=b;const im=$("zimg");if(im){if(ZURL)URL.revokeObjectURL(ZURL);ZURL=URL.createObjectURL(b);im.src=ZURL}}
 $("zprev").addEventListener("click",()=>{ZY--;renderZiele()});$("znext").addEventListener("click",()=>{ZY++;renderZiele()});
 {const pg=document.querySelector('[data-pg="ziele"]');
-pg.addEventListener("input",e=>{const t=e.target;if(t.id==="z-motto")setZiel({motto:t.value});else if(t.id==="z-nick")setZiel({nick:t.value});else if(t.id==="z-amount"){const v=parseAmt(t.value.trim().replace(/^(\d{1,3}(?:\.\d{3})+)(?=$|,)/,m=>m.replace(/\./g,"")));setZiel({amount:v>0?v:0})}else if(t.dataset.zplan){const p=[...ziel().plan];p[+t.dataset.zplan]=t.value;setZiel({plan:p})}else if(t.dataset.zs)setZiel({share:{...ziel().share,[t.dataset.zs]:t.checked}})});
+pg.addEventListener("input",e=>{const t=e.target;if(t.id==="z-motto")setZiel({motto:t.value});else if(t.id==="z-nick")setZiel({nick:t.value});else if(t.id==="z-amount"){const v=parseAmt(t.value);setZiel({amount:v>0?v:0})}else if(t.dataset.zplan){const p=[...ziel().plan];p[+t.dataset.zplan]=t.value;setZiel({plan:p})}else if(t.dataset.zs)setZiel({share:{...ziel().share,[t.dataset.zs]:t.checked}})});
 pg.addEventListener("click",async e=>{const c=e.target.closest(".chip");if(c){const z=ziel();
     for(const k of ["days","rate"]){const v=c.dataset["z"+k];if(v){const n=z[k]===+v?0:+v;setZiel({[k]:n});pg.querySelectorAll(`[data-z${k}]`).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset["z"+k]===n)))}}
     const id=c.dataset.zcat;if(id){const has=z.cats.includes(id);if(!has&&z.cats.length>=3){undoData=null;toast(T("Drei reichen. Tippe erst eine andere ab.","3개까지 고를 수 있어요. 먼저 하나를 빼 주세요."));return}setZiel({cats:has?z.cats.filter(x=>x!==id):[...z.cats,id]});c.setAttribute("aria-pressed",String(!has))}return}
   if(e.target.id==="zgo"){if(!ZBLOB){$("zmsg").textContent=T("Die Karte wird noch gezeichnet. Bitte gleich nochmal tippen.","카드를 그리는 중이에요. 잠시 후 다시 눌러 주세요.");return}
-    const name=T(`ziele-${ZY}.png`,`가계부-목표-${ZY}.png`),f=new File([ZBLOB],name,{type:"image/png"});$("zmsg").textContent="";
-    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(err){if(err.name!=="AbortError")$("zmsg").textContent=T("Teilen hat nicht geklappt. Halte das Bild gedrückt, um es zu sichern.","공유가 안 됐어요. 그림을 길게 눌러 저장해 주세요.")}}
-    else{dl(name,ZBLOB,"image/png");$("zmsg").textContent=T("Bild gespeichert.","그림으로 저장했어요.")}}})}
+    shareCard(ZBLOB,T(`ziele-${ZY}.png`,`가계부-목표-${ZY}.png`),$("zmsg"))}})}
 if(curPage()==="ziele")setTimeout(renderZiele,0);
+/* Wochen-Check (localStorage haushalt.check: {share, w:{Montag:{good,next,done}}}). Zahlen kommen aus dem eigenen Haushaltsbuch, verglichen mit den Jahreszielen. */
+const LSCK="haushalt.check";let CK={};try{CK=JSON.parse(localStorage.getItem(LSCK)||"{}")||{}}catch(e){}if(typeof CK!=="object"||Array.isArray(CK))CK={};CK.share=CK.share||{};CK.w=CK.w||{};
+function saveCK(){try{localStorage.setItem(LSCK,JSON.stringify(CK))}catch(e){}}
+let CKW=wkStart(today()),CKBLOB=null,CKURL="",CKSEQ=0,CKT=null;
+const CKSHARE=()=>[["nick",T("Spitzname","별명")],["days",T("Eingetragene Tage","기록한 날")],["bud",T("Budget in %","예산 (%)")],["rate",T("Sparquote in %","저축률 (%)")],["good",T("Gut gelaufen","잘한 것")],["next",T("Nächste Woche","다음 주에 해 볼 것")]];
+const ckw=w=>({good:"",next:"",done:false,...(CK.w[w]||{})});
+function setCkw(o){CK.w[CKW]={...ckw(CKW),...o};saveCK();queueCkcard()}
+function ckData(){const t=today(),end=addD(CKW,6),ref=end<t?end:t,y=+ref.slice(0,4),z=ziel(y),mk=ref.slice(0,7),real=items.filter(x=>!x.demo);
+  const days=[...Array(7)].map((_,i)=>addD(CKW,i)),n=days.filter(d=>MK.days.includes(d)).length,goal=z.days?Math.max(1,Math.round(z.days*7/30.4)):0;
+  const amt=x=>cat(x.cat).neg?-x.amount:x.amount,sum=f=>real.filter(f).reduce((a,x)=>a+amt(x),0),B=bud();
+  const spent=(a,b,c)=>sum(x=>typ(x)==="exp"&&!x.fixed&&x.date>=a&&x.date<=b&&(!c||x.cat===c));
+  const used=sum(x=>typ(x)==="exp"&&x.date.slice(0,7)===mk&&(x.fixed?B.fix:x.date<=ref)),dim=new Date(y,+mk.slice(5),0).getDate();
+  const I=sum(x=>typ(x)==="inc"&&x.date.slice(0,4)===String(y)&&x.date<=ref),S=sum(x=>typ(x)==="sav"&&x.date.slice(0,4)===String(y)&&x.date<=ref);
+  return {t,ref,y,z,days,n,goal,mk,spent,cur:end>=t,budget:B.total>0?{total:B.total,used,pct:Math.round(used/B.total*100),time:Math.round(+ref.slice(8)/dim*100)}:null,rate:I>0?Math.round(S/I*100):null}}
+function renderCheck(){const d=ckData(),pw=addD(CKW,-7),prev=ckw(pw),w=ckw(CKW),sd=x=>+x.slice(5,7)+(KO?"월 ":".")+ +x.slice(8)+(KO?"일":".");
+  $("cklabel").textContent=KO?`${sd(CKW)} ~ ${sd(d.days[6])}`:`${+CKW.slice(8)}.${+CKW.slice(5,7)}. – ${+d.days[6].slice(8)}.${+d.days[6].slice(5,7)}.`;$("cknext").disabled=d.cur;
+  const bar=(l,v,r,sub)=>`<div class="zp"><div><span>${l}</span><b class="num">${v}</b></div><div class="bbar"><div style="width:${Math.min(100,Math.max(2,r*100))}%"></div></div>${sub?`<small>${sub}</small>`:""}</div>`;
+  const say=d.goal&&d.n>=d.goal?T("Wochenziel geschafft! Ich bin stolz auf dich.","일주일 목표를 채웠어! 정말 잘했어."):d.n?T(`${d.n}× dabei gewesen. Jeder Tag zählt!`,`${d.n}일이나 기록했네. 하루하루가 다 소중해!`):d.cur?T("Die Woche ist noch offen. Fangen wir zusammen an?","이번 주는 아직 시작이야. 같이 해 볼까?"):T("Eine Pause ist auch okay. Schön, dass du da bist.","쉬어 가는 주도 괜찮아. 다시 와 줘서 반가워.");
+  let h=`<div class="cksay">${mokiSVG({mood:d.n?"cheer":"happy",acc:MK.acc,lv:3})}<p>${say}</p></div>`;
+  if(prev.next)h+=`<label class="fx"><input type="checkbox" id="ck-done"${w.done?" checked":""}><span>${T("Vorsatz der letzten Woche","지난주에 정한 것")}: <b>${esc(prev.next)}</b></span></label>`;
+  h+=`<h3 class="l">${T("Eintragen","기록")}</h3><div class="ckd">${d.days.map((x,i)=>{const on=MK.days.includes(x);return `<div class="${on?"on":""}${x===d.t?" now":""}"><i aria-label="${on?T("eingetragen","기록함"):T("offen","기록 없음")}">${on?"✓":""}</i><span>${CKWD()[i]}</span></div>`}).join("")}</div><p class="note" style="margin-top:0">${T(`${d.n} von 7 Tagen`,`7일 중 ${d.n}일`)}${d.goal?T(` · Ziel: etwa ${d.goal} pro Woche (${d.z.days} im Monat)`,` · 목표: 일주일에 ${d.goal}일쯤 (한 달 ${d.z.days}일)`):""}</p>`;
+  h+=`<h3 class="l">${T("Budget und Sparen","예산과 저축")}</h3>`;
+  h+=d.budget?bar(T("Monatsbudget genutzt","이번 달 예산 사용").replace("이번 달",+d.mk.slice(5)+"월"),d.budget.pct+" %",d.budget.pct/100,T(`Vom Monat sind ${d.budget.time} % vorbei.`,`한 달의 ${d.budget.time} %가 지났어요.`)+(d.budget.pct>100?T(" Kein Stress, nächster Monat ist ein neuer Anfang."," 괜찮아요, 다음 달에 새로 시작하면 돼요."):"")):`<p class="note" style="margin-top:0">${T('Noch kein Budget. <a href="#budget">Budget festlegen</a>','아직 정한 예산이 없어요. <a href="#budget">예산 정하기</a>')}</p>`;
+  h+=d.rate===null?`<p class="note">${T("Sobald Einnahmen eingetragen sind, erscheint hier deine Sparquote.","수입을 입력하면 저축률이 여기에 나와요.")}</p>`:bar(T(`Sparquote ${d.y}`,`${d.y}년 저축률`),d.rate+" %"+(d.z.rate?` / ${d.z.rate} %`:""),d.rate/(d.z.rate||100),"");
+  if(d.z.cats.length)h+=`<h3 class="l">${T("Darauf wolltest du achten","신경 쓰기로 한 지출")}</h3>`+d.z.cats.map(c=>`<div class="zp"><div><span>${esc(zcatn(c))}</span><b class="num">${eur(d.spent(CKW,d.days[6],c))}</b></div><small>${T("Vorwoche","전주")}: ${eur(d.spent(pw,addD(pw,6),c))}</small></div>`).join("");
+  if(!ZI[d.y])h+=`<a class="btn ghost" href="#ziele" style="display:grid;place-items:center;text-decoration:none;margin-top:14px">${T("Ziele festlegen","목표 세우기")}</a>`;
+  $("ckbody").innerHTML=h;
+  const inp=(id,l,v,ph)=>`<label class="l" for="${id}">${l}</label><input class="t" id="${id}" autocomplete="off" maxlength="60" value="${esc(v)}" placeholder="${ph}">`;
+  $("ckform").innerHTML=`<h2 class="sub" style="color:var(--ink)">${T("Für das Treffen","모임에서 나눌 이야기")}</h2>`+inp("ck-good",T("Eine Sache, die gut lief","이번 주에 잘한 것 하나"),w.good,T("z. B. Dreimal selbst gekocht","예: 세 번 집에서 요리했어요"))+inp("ck-next",T("Eine Sache für nächste Woche","다음 주에 해 볼 것 하나"),w.next,T("z. B. Einkaufszettel schreiben","예: 장보기 목록 쓰기"))
+  +`<h3 class="l">${T("Auf der Karte zeigen","카드에 보여 줄 것")}</h3><p class="note" style="margin-top:0">${T("Beträge stehen nie auf dieser Karte. Die App verschickt nichts von selbst.","이 카드에는 금액이 나오지 않아요. 앱이 스스로 보내는 것은 없어요.")}</p>`+CKSHARE().map(([k,l])=>`<label class="fx" style="margin-top:4px"><input type="checkbox" data-cs="${k}"${CK.share[k]!==false?" checked":""}><span>${l}</span></label>`).join("")
+  +`<img class="zcard" id="ckimg" alt="${T("Vorschau der Karte","공유 카드 미리보기")}"><button type="button" class="btn primary" id="ckgo">${T("Karte teilen","카드 공유하기")}</button><p class="note" id="ckmsg" role="status"></p>`;
+  drawCkcard()}
+const CKWD=()=>KO?["월","화","수","목","금","토","일"]:["Mo","Di","Mi","Do","Fr","Sa","So"];
+function queueCkcard(){CKBLOB=null;clearTimeout(CKT);CKT=setTimeout(drawCkcard,350)}
+async function drawCkcard(){clearTimeout(CKT);const seq=++CKSEQ;CKBLOB=null;const d=ckData(),w=ckw(CKW),on=k=>CK.share[k]!==false,rows=[],prev=ckw(addD(CKW,-7));
+  if(on("days"))rows.push([T("Eintragen","기록"),T(`${d.n} von 7 Tagen`,`7일 중 ${d.n}일`)+(d.goal?T(` (Ziel ${d.goal})`,` (목표 ${d.goal}일)`):"")]);
+  if(on("bud")&&d.budget)rows.push([T("Budget","예산"),T(`${d.budget.pct} % genutzt`,`${d.budget.pct} % 사용`)+T(` (Monat: ${d.budget.time} %)`,` (한 달의 ${d.budget.time} % 지남)`)]);
+  if(on("rate")&&d.rate!==null)rows.push([T("Sparquote","저축률"),d.rate+" %"+(d.z.rate?T(` (Ziel ${d.z.rate} %)`,` (목표 ${d.z.rate} %)`):"")]);
+  if(on("next")&&prev.next&&w.done)rows.push([T("Geschafft","해냈어요"),prev.next]);
+  if(on("good")&&w.good.trim())rows.push([T("Gut gelaufen","잘한 것"),w.good.trim()]);
+  if(on("next")&&w.next.trim())rows.push([T("Als Nächstes","다음 주"),w.next.trim()]);
+  const b=await cardPng({title:T("Mein Wochen-Check","나의 주간 체크"),nick:[on("nick")?d.z.nick.trim():"",$("cklabel").textContent].filter(Boolean).join(" · "),dots:on("days")?d.days.map((x,i)=>[CKWD()[i],MK.days.includes(x)]):[],rows});
+  if(seq!==CKSEQ||!b)return;CKBLOB=b;const im=$("ckimg");if(im){if(CKURL)URL.revokeObjectURL(CKURL);CKURL=URL.createObjectURL(b);im.src=CKURL}}
+$("ckprev").addEventListener("click",()=>{CKW=addD(CKW,-7);renderCheck()});$("cknext").addEventListener("click",()=>{CKW=addD(CKW,7);renderCheck()});
+{const pg=document.querySelector('[data-pg="check"]');
+pg.addEventListener("input",e=>{const t=e.target;if(t.id==="ck-good")setCkw({good:t.value});else if(t.id==="ck-next")setCkw({next:t.value});else if(t.id==="ck-done")setCkw({done:t.checked});else if(t.dataset.cs){CK.share[t.dataset.cs]=t.checked;saveCK();queueCkcard()}});
+pg.addEventListener("click",e=>{if(e.target.id!=="ckgo")return;if(CKBLOB)shareCard(CKBLOB,T(`wochen-check-${CKW}.png`,`주간-체크-${CKW}.png`),$("ckmsg"));else $("ckmsg").textContent=T("Die Karte wird noch gezeichnet. Bitte gleich nochmal tippen.","카드를 그리는 중이에요. 잠시 후 다시 눌러 주세요.")})}
+if(curPage()==="check")setTimeout(renderCheck,0);
 // ---- boot
 $("date").value=today();renderChips();render();dqSync();
 function demoData(){let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;const out=[];const rnd=(a,b)=>Math.round((a+r()*(b-a))*100)/100;
