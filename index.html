@@ -177,9 +177,11 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
 @media(prefers-reduced-motion:reduce){.li.new{animation:none}}
 @media(max-width:420px){.amt input{font-size:34px}}
 .stampok{display:none}
+.minplay{display:none}
 </style>
 <link rel="stylesheet" href="notebook.css" id="skincss" media="not all">
-<script>try{var sk=localStorage.getItem("haushalt.skin")||"notebook";if(sk==="notebook"||sk==="minimal"){var l=document.getElementById("skincss");if(sk==="minimal")l.href="minimal.css";l.media="all";document.documentElement.dataset.skin=sk;document.querySelector('meta[name=theme-color]').content=sk==="minimal"?"#ffffff":"#6b4a33"}}catch(e){}</script>
+<script>try{var sk=localStorage.getItem("haushalt.skin")||"notebook";if(sk==="notebook"||sk==="minimal"){var l=document.getElementById("skincss");if(sk==="minimal")l.href="minimal.css";l.media="all";document.documentElement.dataset.skin=sk;document.querySelector('meta[name=theme-color]').content=sk==="minimal"?"#ffffff":"#6b4a33"}}catch(e){}
+window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#eaf0f7"],rose:["#f8ecec"],lavendel:["#efecf8"],nacht:["#141414",1]};window.MINACC={lavendel:"#7b68d9",koralle:"#e0644f",salbei:"#4f8a6b",blau:"#3d6fd1",gold:"#b7841b"};window.minApply=function(){try{if(document.documentElement.dataset.skin!=="minimal")return;var o=JSON.parse(localStorage.getItem("haushalt.minset")||"{}"),r=document.documentElement.style,b=MINBG[o.bg],a=MINACC[o.acc];if(b){r.setProperty("--bg",b[0]);r.colorScheme=b[1]?"dark":"light"}else{r.removeProperty("--bg");r.colorScheme=""}if(a){r.setProperty("--macc",a);r.setProperty("--maccink","#fff")}else{r.removeProperty("--macc");r.removeProperty("--maccink")}document.querySelector("meta[name=theme-color]").content=b?b[0]:"#ffffff"}catch(e){}};minApply();</script>
 </head>
 <body>
 <header>
@@ -298,6 +300,10 @@ textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;backgro
         <div class="tools"><button class="btn ghost" type="button" data-lang="ko">한국어</button><button class="btn ghost" type="button" data-lang="de">Deutsch</button></div>
         <h2 class="sub" style="color:var(--ink)">Design</h2>
         <div class="tools"><button class="btn ghost" type="button" data-skin="notebook">Notizbuch</button><button class="btn ghost" type="button" data-skin="classic">Klassisch</button><button class="btn ghost" type="button" data-skin="minimal">Minimal</button></div>
+        <div class="minplay" id="minplay"><h2 class="sub" style="color:var(--ink)">Minimal verschönern</h2>
+          <p class="swl">Hintergrund</p><div class="swr" id="swbg"></div>
+          <p class="swl">Akzentfarbe</p><div class="swr" id="swacc"></div>
+          <div class="tools"><button class="btn ghost" type="button" id="swrnd">🎲 Überrasch mich</button><button class="btn ghost" type="button" id="swreset">Zurücksetzen</button></div></div>
       </section>
       <section class="pgsec" aria-labelledby="rh" data-pg="erinnerung">
         <a class="back" href="#mehr">‹ Mehr</a>
@@ -385,6 +391,21 @@ const today=()=>ymd(new Date());
 const dlabel=s=>{const [y,m,d]=s.split("-").map(Number);const w=new Date(y,m-1,d).getDay();return WD[w]+", "+d+". "+MN[m-1]};
 const OPENC=new Set();let RETY=null,RETPG=null,ANA="";
 document.querySelectorAll("button[data-skin]").forEach(b=>{if(b.dataset.skin===(document.documentElement.dataset.skin||"classic"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.skin",b.dataset.skin)}catch(e){}location.reload()})});
+(function(){const NB={auto:"Automatisch (hell/dunkel)",weiss:"Weiß",sand:"Sand",salbei:"Salbei",himmel:"Himmel",rose:"Rosé",lavendel:"Lavendel",nacht:"Nacht"},NA={ink:"Schwarz/Weiß",lavendel:"Lavendel",koralle:"Koralle",salbei:"Salbei",blau:"Blau",gold:"Gold"};
+const get=()=>{try{return JSON.parse(localStorage.getItem("haushalt.minset")||"{}")}catch(e){return{}}};
+const set=o=>{try{localStorage.setItem("haushalt.minset",JSON.stringify(o))}catch(e){}window.minApply();draw()};
+const bgc=k=>k==="auto"?"linear-gradient(135deg,#fff 50%,#141414 50%)":MINBG[k][0],acc=k=>k==="ink"?"var(--ink)":MINACC[k];
+function draw(){const o=get(),b=document.getElementById("swbg"),a=document.getElementById("swacc");if(!b)return;
+ b.innerHTML=Object.keys(NB).map(k=>`<button type="button" class="sw" data-bg="${k}" style="--s:${bgc(k)}" aria-pressed="${(o.bg||"auto")===k}" aria-label="${NB[k]}" title="${NB[k]}"></button>`).join("");
+ a.innerHTML=Object.keys(NA).map(k=>`<button type="button" class="sw" data-acc="${k}" style="--s:${acc(k)}" aria-pressed="${(o.acc||"ink")===k}" aria-label="${NA[k]}" title="${NA[k]}"></button>`).join("")}
+const pp=document.getElementById("minplay");if(!pp)return;
+pp.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const o=get();
+ if(t.dataset.bg){o.bg=t.dataset.bg==="auto"?undefined:t.dataset.bg;set(o)}
+ else if(t.dataset.acc){o.acc=t.dataset.acc==="ink"?undefined:t.dataset.acc;set(o)}
+ else if(t.id==="swrnd"){const bk=Object.keys(MINBG),ak=Object.keys(MINACC);set({bg:bk[Math.floor(Math.random()*bk.length)],acc:ak[Math.floor(Math.random()*ak.length)]})}
+ else if(t.id==="swreset"){set({})}else return;
+ const q=t.dataset.bg?`[data-bg="${t.dataset.bg}"]`:t.dataset.acc?`[data-acc="${t.dataset.acc}"]`:".sw[aria-pressed=true]";pp.querySelectorAll(q).forEach(x=>{if(x.getAttribute("aria-pressed")==="true")x.classList.add("pop")})});
+draw()})();
 document.querySelectorAll("[data-lang]").forEach(b=>{if(b.dataset.lang===(window.HH_LANG||"ko"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.lang",b.dataset.lang)}catch(e){}location.reload()})});
 const PAGES=["fix","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch"];
 function curPage(){return document.body.dataset.page||"home"}
