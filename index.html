@@ -1036,7 +1036,7 @@ function renderZiele(){const z=ziel(),now=new Date().getFullYear();$("zyear").te
   const chips=(k,vals,cur,f)=>`<div class="chips pay">${vals.map(v=>`<button type="button" class="chip" style="--c:var(--acc)" data-z${k}="${v}" aria-pressed="${cur===v}">${f(v)}</button>`).join("")}</div>`;
   const inp=(id,lab,val,ph,max,extra="")=>`<label class="l" for="${id}">${lab}</label><input class="t" id="${id}" autocomplete="off" maxlength="${max}" value="${esc(val)}" placeholder="${esc(ph)}" ${extra}>`;
   $("zform").innerHTML=`<p class="note" style="margin-top:0">${T("Alles ist freiwillig. Wird automatisch gespeichert und bleibt auf diesem Gerät.","원하는 것만 채워도 괜찮아요. 자동으로 저장되고 이 기기에만 남아요.")}</p>`
-  +inp("z-motto",T(`Mein Motto für ${ZY}`,`${ZY}년 나의 한마디`),z.motto,T("z. B. Bewusst ausgeben, ruhig schlafen","예: 알고 쓰고, 마음 편하게 살기"),40)
+  +inp("z-motto",T(`Mein Motto für ${ZY}`,`${ZY}년 나의 한마디`),z.motto,T("z. B. Liefergeld sparen, Sommerreise wachsen lassen","예: 배달비를 모아서 여름 여행 키우기"),40)
   +`<h3 class="l">${T("An wie vielen Tagen im Monat will ich eintragen?","한 달에 며칠 기록할까요?")}</h3>`+chips("days",ZDAYS,z.days,v=>T(v+" Tage",v+"일"))
   +`<h3 class="l">${T("Wie viel Prozent der Einnahmen will ich sparen?","수입의 몇 %를 저축할까요?")}</h3>`+chips("rate",ZRATES,z.rate,v=>v+" %")
   +inp("z-amount",T("Sparbetrag im Jahr (€, optional)","1년 저축 금액 (€, 선택)"),z.amount?String(z.amount).replace(".",","):"",T("z. B. 1200","예: 1200"),12,'inputmode="decimal"')
