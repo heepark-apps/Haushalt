@@ -11,6 +11,17 @@ function mk(n){return MON[n]+"월"}
 var D={
 // Jahresziele
 "Jahresziele & Plan":"올해의 목표·계획","Ziele setzen und, wenn du magst, als Karte teilen":"목표를 세우고, 원하면 카드로 공유하기","Wochen-Check":"주간 성과 체크","Wie lief deine Woche? Eintragen, Budget und Sparen im Blick":"이번 주 기록, 예산, 저축을 목표와 비교하기","Vorherige Woche":"이전 주","Nächste Woche":"다음 주","Vorheriges Jahr":"이전 해","Nächstes Jahr":"다음 해",
+// Kategorien
+"Meine Kategorien":"내 카테고리","Auswählen, was du brauchst, und eigene anlegen":"필요한 항목을 고르고, 직접 만들기",
+"Kita & Schule":"어린이집·학교 (Kita)","Haustier":"반려동물","Studium & Sprachkurs":"학업·어학원","Auto":"자동차","Spenden":"기부 (Spenden)","Geld an die Familie":"가족에게 송금","Arbeitsmittel & Fachliteratur":"업무 용품·전문 서적 (Arbeitsmittel)","Kindergeld":"아동 수당 (Kindergeld)","Elterngeld":"부모 수당 (Elterngeld)","BAföG & Stipendium":"BAföG·장학금","Rente":"연금 (Rente)","Mieteinnahmen":"임대 수입 (Mieteinnahmen)",
+"Steuer: Kinderbetreuung kann in der Anlage Kind zählen. Rechnung und Überweisung aufheben.":"세금: 보육비는 Anlage Kind에서 공제될 수 있어요. 청구서와 이체 기록을 보관하세요.",
+"Steuer: Ausbildung oder Weiterbildung kann als Sonderausgabe oder Werbungskosten zählen. Belege aufheben.":"세금: 학업·직업 교육비는 Sonderausgaben 또는 Werbungskosten이 될 수 있어요. 영수증을 보관하세요.",
+"Steuer: Anlage Sonderausgaben. Spendenbescheinigung aufheben.":"세금: Anlage Sonderausgaben. 기부금 영수증(Spendenbescheinigung)을 보관하세요.",
+"Kindergeld ist steuerfrei, wird aber in der Anlage Kind angegeben.":"Kindergeld는 비과세지만 Anlage Kind에 적어요.",
+"Elterngeld ist steuerfrei, kann aber den Steuersatz erhöhen (Progressionsvorbehalt). Bescheinigung aufheben.":"Elterngeld는 비과세지만 세율을 높일 수 있어요 (Progressionsvorbehalt). 증명서를 보관하세요.",
+"Steuer: Anlage R. Rentenbescheid aufheben.":"세금: Anlage R. 연금 통지서(Rentenbescheid)를 보관하세요.",
+"Steuer: Anlage V (Vermietung und Verpachtung).":"세금: Anlage V (임대 소득).",
+"Eigene Kategorie, für die Steuererklärung vorgemerkt. Belege aufheben.":"직접 만든 카테고리예요. 세금 신고용으로 표시해 두었어요. 영수증을 보관하세요.",
 // Kopf, Navigation
 "Haushaltsbuch":"가계부","Ausgaben diesen Monat":"이번 달 지출","Vorheriger Monat":"이전 달","Nächster Monat":"다음 달","Bereiche":"메뉴",
 "Eintragen":"입력","Monat":"월별","Jahr":"연간","Mehr":"더보기","‹ Mehr":"‹ 더보기",
@@ -21,9 +32,9 @@ var D={
 "Gemerkt · antippen zum Eintragen":"저장해 둔 항목 · 누르면 바로 입력","Wo / wofür?":"어디서 / 무엇에?","Kategorie":"카테고리",
 "Datum":"날짜","Heute":"오늘","Gestern":"어제","Zahlung":"결제 수단","Zahlungsart":"결제 수단","Karte":"카드","Bar":"현금","Überweisung":"계좌이체",
 "Über PayPal, Gebühr abziehen":"PayPal로 받음, 수수료 빼기","Auf dem Konto angekommen":"실제로 들어온 금액","Oben den Bruttobetrag eintragen, hier was wirklich ankam.":"위에는 총액(Brutto)을, 여기에는 실제로 들어온 금액을 적으세요.",
-"Fix · kommt jeden Monat wieder":"고정 · 매달 반복","Fix · kommt jeden Monat wieder (alle unter Mehr › Fixposten)":"Fix (고정) · 매달 반복 (모아 보기: 더보기 › 고정 항목)","Fixposten":"고정 항목 (Fix)","Miete, Versicherungen, Abos, Unterhalt: alles, was jeden Monat kommt":"월세, 보험, 구독, Unterhalt 등 매달 나가고 들어오는 것","Fixe Einnahmen":"고정 수입","Fixe Ausgaben":"고정 지출","Fix gespart":"고정 저축","Bleibt nach Fixposten":"고정 항목 뒤 남는 돈","In diesem Monat noch keine Fixposten.":"이번 달 고정 항목이 아직 없어요.","+ Neuer Fixposten":"+ 고정 항목 추가","Andere Einträge in diesem Monat":"이번 달 다른 항목","Tippe auf Fix, um einen Eintrag hierher zu holen.":"Fix를 누르면 고정 항목으로 옮겨져요.","Fixposten haben kein Datum und zählen nicht im Tagesdiagramm. Eintrag antippen zum Ändern.":"고정 항목은 날짜가 없고 일별 그래프에 들어가지 않아요. 항목을 누르면 고칠 수 있어요.","alle ›":"모두 보기 ›","Speichern":"저장","☆ Merken":"☆ 기억하기","Als Vorlage merken":"자주 쓰는 항목으로 저장","Abbrechen":"취소","Löschen":"삭제","Änderung speichern":"수정 저장",
+"Fix · kommt jeden Monat wieder":"고정 · 매달 반복","Fix · kommt jeden Monat wieder (alle unter Mehr › Fixposten)":"Fix (고정) · 매달 반복 (모아 보기: 더보기 › 고정 항목)","Fixposten":"고정 항목 (Fix)","Miete, Versicherungen, Abos: alles, was jeden Monat kommt":"월세, 보험, 구독 등 매달 나가고 들어오는 것","Fixe Einnahmen":"고정 수입","Fixe Ausgaben":"고정 지출","Fix gespart":"고정 저축","Bleibt nach Fixposten":"고정 항목 뒤 남는 돈","In diesem Monat noch keine Fixposten.":"이번 달 고정 항목이 아직 없어요.","+ Neuer Fixposten":"+ 고정 항목 추가","Andere Einträge in diesem Monat":"이번 달 다른 항목","Tippe auf Fix, um einen Eintrag hierher zu holen.":"Fix를 누르면 고정 항목으로 옮겨져요.","Fixposten haben kein Datum und zählen nicht im Tagesdiagramm. Eintrag antippen zum Ändern.":"고정 항목은 날짜가 없고 일별 그래프에 들어가지 않아요. 항목을 누르면 고칠 수 있어요.","alle ›":"모두 보기 ›","Speichern":"저장","☆ Merken":"☆ 기억하기","Als Vorlage merken":"자주 쓰는 항목으로 저장","Abbrechen":"취소","Löschen":"삭제","Änderung speichern":"수정 저장",
 "Gespeichert auf diesem Gerät.":"이 기기에 저장됨.","Betrag in Euro":"금액 (유로)","Gutschrift in Euro":"입금액 (유로)",
-"z. B. Rewe, Töpferstudio":"예: Rewe, 도자기 공방","z. B. Pullover-Klasse":"예: 스웨터 클래스","z. B. Parkplatz":"예: 주차장","z. B. Scheidung":"예: 이혼 (Scheidung)","z. B. Einkommensteuer-Nachzahlung":"예: 소득세 추가 납부","z. B. Einkommensteuer":"예: 소득세","z. B. Nachteilsausgleich":"예: Nachteilsausgleich","z. B. Dividende":"예: 배당",
+"z. B. Rewe, Café":"예: Rewe, 카페","z. B. Pullover-Klasse":"예: 스웨터 클래스","z. B. Parkplatz":"예: 주차장","z. B. Mietrecht":"예: 임대차 (Mietrecht)","Mietrecht":"임대차 (Mietrecht)","Arbeitsrecht":"노동법 (Arbeitsrecht)","Visum & Aufenthalt":"비자·체류","z. B. Einkommensteuer-Nachzahlung":"예: 소득세 추가 납부","z. B. Einkommensteuer":"예: 소득세","z. B. Nachteilsausgleich":"예: Nachteilsausgleich","z. B. Dividende":"예: 배당",
 "Welche Designclass?":"어떤 디자인 클래스?","Was genau?":"세부 항목","Welche Steuer?":"어떤 세금? (Steuerart)","Wofür?":"무엇에 대한 비용?","Was wurde zurückgezahlt?":"무엇을 돌려줬나요?",
 "Vorlage eingesetzt. Datum prüfen und Speichern tippen.":"저장해 둔 항목을 넣었어요. 날짜를 확인하고 저장을 누르세요.","Erst Betrag oder Beschreibung eingeben.":"먼저 금액이나 내용을 입력하세요.",
 "Bitte einen Betrag eingeben.":"금액을 입력해 주세요.","Bitte den Betrag eintragen, der auf dem Konto ankam (nicht mehr als brutto).":"실제로 계좌에 들어온 금액을 적어 주세요 (총액보다 클 수 없어요).","Gutschrift ist größer als der Bruttobetrag.":"입금액이 총액보다 커요.",
@@ -43,7 +54,7 @@ var D={
 "Achtung: In diesem Jahr sind noch Beispieldaten dabei. Die Analyse stimmt erst mit deinen echten Einträgen.":"참고: 올해 기록에 아직 예시 데이터가 섞여 있어요. 실제 기록으로 바뀌어야 분석이 정확해져요.",
 "Für die Steuererklärung":"세금 신고용 (Steuererklärung)","Noch keine steuerrelevanten Einträge.":"아직 세금 관련 기록이 없어요.",
 "Selbständig: Designclass & Ravelry":"자영업: Designclass & Ravelry (Selbständig)","Betriebseinnahmen (brutto)":"사업 수입 (Betriebseinnahmen, brutto)","Betriebsausgaben":"사업 경비 (Betriebsausgaben)","Gewinn vor Steuern":"세전 이익 (Gewinn)",
-"Für Anlage S und Anlage EÜR. Weitere Ausgaben (z. B. Software, Fachliteratur) hier noch nicht enthalten.":"Anlage S와 Anlage EÜR용이에요. 소프트웨어, 전문 서적 같은 다른 경비는 아직 포함되지 않았어요.","Noch keine Einnahmen aus Designclass oder Ravelry in diesem Jahr.":"올해 Designclass나 Ravelry 수입이 아직 없어요.",
+"Für Anlage S und Anlage EÜR. Gezählt werden nur Kategorien, die zur Selbständigkeit gehören.":"Anlage S와 Anlage EÜR용이에요. 자영업에 속하는 카테고리만 계산해요.","In diesem Jahr noch keine Einträge zur Selbständigkeit.":"올해 자영업 기록이 아직 없어요.","Selbständig (EÜR)":"자영업 (Selbständig, EÜR)","Selbständig: Gewinn":"자영업 순이익 (Gewinn)",
 "Unterhalt & Nachteilsausgleich (Jahresabrechnung)":"Unterhalt & Nachteilsausgleich 연간 정산 (Jahresabrechnung)","Nachteilsausgleich erhalten":"받은 Nachteilsausgleich","− Rückzahlung Nachteilsausgleich":"− 돌려준 Nachteilsausgleich","= Nachteilsausgleich endgültig":"= 최종 Nachteilsausgleich","Unterhalt erhalten":"받은 Unterhalt","− Rückzahlung Unterhalt":"− 돌려준 Unterhalt","= Unterhalt endgültig":"= 최종 Unterhalt","Gesamt endgültig":"최종 합계",
 "Mit der Anlage U des Unterhaltszahlers abgleichen: steuerlich zählt der Betrag, der dort angegeben ist.":"상대방의 Anlage U와 맞춰 보세요. 세금은 그곳에 적힌 금액으로 계산돼요.",
 "Einnahmen, Ausgaben und Sparen pro Monat":"월별 수입, 지출, 저축",
