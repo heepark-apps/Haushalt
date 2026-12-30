@@ -68,7 +68,7 @@ var D={
 "Steuer: Einnahmen aus Musterverkauf, Anlage EÜR (Betriebseinnahmen). Ravelry-Gebühren separat als Ausgabe eintragen.":"세금: 도안 판매 수입, Anlage EÜR (Betriebseinnahmen). Ravelry 수수료는 따로 지출로 적으세요.",
 "Steuer: Einnahmen aus selbständiger Arbeit (Designclass und Musterverkauf), Anlage S und Anlage EÜR. Gutschriften über PayPal landen hier.":"세금: 자영업 수입 (Designclass와 도안 판매), Anlage S와 Anlage EÜR. PayPal 입금이 여기로 들어와요.",
 "Steuer: Einnahmen aus selbständiger Arbeit, Anlage S und Anlage EÜR (Betriebseinnahmen). Bitte die Klasse angeben.":"세금: 자영업 수입, Anlage S와 Anlage EÜR (Betriebseinnahmen). 클래스 이름을 적어 주세요.",
-"Steuer: Unterhalt an Kinder in Ausbildung kann ggf. über Kindergeld/Kinderfreibetrag oder Anlage Unterhalt relevant sein. Überweisungen aufheben.":"세금: 학업 중인 자녀에게 준 돈은 Kindergeld/Kinderfreibetrag 또는 Anlage Unterhalt와 관련될 수 있어요. 송금 기록을 보관하세요.",
+"Steuer: Geld an Kinder in Ausbildung kann ggf. über Kindergeld/Kinderfreibetrag relevant sein. Überweisungen aufheben.":"세금: 학업 중인 자녀에게 준 돈은 Kindergeld/Kinderfreibetrag와 관련될 수 있어요. 송금 기록을 보관하세요.",
 "Zinsen und Dividenden (z. B. Trade Republic). Steuer: meist über die Bank abgegolten (Sparerpauschbetrag 1.000 €); Anlage KAP nur bei Bedarf. Jahressteuerbescheinigung der Bank aufheben.":"이자와 배당 (예: Trade Republic). 세금: 대부분 은행에서 원천징수로 끝나요 (Sparerpauschbetrag 1.000 €). Anlage KAP은 필요할 때만. 은행의 Jahressteuerbescheinigung을 보관하세요.",
 "Zurückgezahlter Nachteilsausgleich bzw. Unterhalt. Wird in der Jahresübersicht vom erhaltenen Betrag abgezogen.":"돌려준 Nachteilsausgleich 또는 Unterhalt예요. 연간 정산에서 받은 금액에서 빠져요.",
 "Ob und wie das steuerlich zählt, bitte mit der Steuerberatung klären. Rechnung und Überweisung aufheben.":"세금 처리 여부는 세무 상담 (Steuerberatung)으로 확인하세요. 청구서와 송금 기록을 보관하세요.",
