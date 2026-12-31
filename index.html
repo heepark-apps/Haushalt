@@ -394,6 +394,7 @@ window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#ea
         <h2 id="dh">Daten &amp; Backup</h2>
         <p class="note" style="margin-top:0">Alle Einträge liegen nur auf diesem Handy. Speichere ab und zu ein Backup, z. B. in iCloud Drive.</p>
       <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost filebtn" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json"></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
+      <p class="note" id="dmsg" role="status"></p>
       <textarea id="csvbox" hidden readonly aria-label="CSV"></textarea>
       </section>
   </div>
@@ -1080,9 +1081,38 @@ function renderNudges(){const n=[],now=new Date(),t=today();
 $("nudges").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const k=b.dataset.n;
   if(k==="nospend"){ND.nospend=today();PETNS=true;care()}if(k==="week")ND.week=weekKey(new Date());if(k==="month"){ND.months=(ND.months||[]).concat(b.dataset.m).slice(-24)}saveND();renderNudges()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();renderNudges()}});
-$("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:3,saved:new Date().toISOString(),items,diary:DY,ziele:ZI,check:CK,cats:CF},null,1),"application/json");$("msg").textContent="Backup gespeichert. Am besten in iCloud Drive oder Dateien ablegen."});
-$("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};const cb=j.cats&&typeof j.cats==="object"?cfNorm(j.cats):null;if(!a.length&&!dy.length&&!Object.keys(zb).length&&!cb)throw 0;if(cb){const own=new Map([...CF.own,...cb.own].map(c=>[c.id,c]));CF={leg:CF.leg||cb.leg,on:[...new Set([...CF.on,...cb.on])],off:cb.off,own:[...own.values()]};saveCF();applyOwn()}else if(a.length)adoptCats(a);if(!visId(selCat))selCat=firstCat(selType);renderChips();try{localStorage.setItem("haushalt.started","1")}catch(e){}if(j.check&&j.check.w&&typeof j.check.w==="object"){CK={share:{...CK.share,...j.check.share},w:{...CK.w,...j.check.w}};saveCK()}ZI={...ZI,...zb};saveZI();
-  if(a.length){const m=new Map(items.map(x=>[x.id,x]));a.forEach(x=>m.set(String(x.id),x));items=[...m.values()];local.save(items)}if(dy.length){const m=new Map(DY.map(x=>[x.id,x]));dy.forEach(x=>m.set(String(x.id),x));DY=[...m.values()];saveDY()}render();$("msg").textContent=dy.length?T((a.length?a.length+" Einträge und ":"")+dy.length+" Tagebuch-Einträge aus dem Backup geladen.",(a.length?"기록 "+a.length+"개와 ":"")+"일기 "+dy.length+"개를 백업에서 불러왔어요."):a.length+" Einträge aus dem Backup geladen."}catch(err){$("msg").textContent="Diese Datei ist kein gültiges Backup."}e.target.value=""});
+/* Einstellungen im Backup (Feld "einst"): Budget, Vorlagen, Moki, Erinnerungen, Import-Regeln, Design. Listen werden zusammengeführt, bei einzelnen Werten gilt das Backup.
+   Ein neuer localStorage-Schlüssel, der einen Handywechsel überleben soll, gehört hier hinein. */
+const EK=["budget","vorlagen","moki","mokiset","nudge","reminders","ownacc","transfers","rules","rulesfix","skin","minset","lang"],ERAW=["ownacc","skin","lang"];
+const isO=v=>!!v&&typeof v==="object"&&!Array.isArray(v),isD=d=>typeof d==="string"&&/^\d{4}-\d\d-\d\d$/.test(d);
+function lsGet(k){try{const v=localStorage.getItem("haushalt."+k);return v===null?null:ERAW.includes(k)?v:JSON.parse(v)}catch(e){return null}}
+function einstOut(){const o={};EK.forEach(k=>{const v=lsGet(k);if(v!==null)o[k]=v});return o}
+const uniqBy=(a,f)=>{const m=new Map();a.forEach(x=>{if(!m.has(f(x)))m.set(f(x),x)});return [...m.values()]};
+const flat=(v,ok)=>isO(v)?Object.fromEntries(Object.entries(v).filter(([k,x])=>ok(x))):null;
+const isStr=x=>typeof x==="string",isSB=x=>typeof x==="string"||typeof x==="boolean",later=(a,b)=>(a||"")>(b||"")?a:b;
+const EIN={
+  budget:v=>isO(v)?{total:v.total>0?Number(v.total):0,fix:!!v.fix,cats:Object.fromEntries(Object.entries(isO(v.cats)?v.cats:{}).filter(([k,n])=>typeof n==="number"&&n>0))}:null,
+  vorlagen:(v,c)=>Array.isArray(v)?uniqBy([...v.filter(t=>isO(t)&&isStr(t.id)&&isStr(t.cat)).map(t=>({...t,amount:Number(t.amount)||0,note:String(t.note||"")})),...(Array.isArray(c)?c:[])],t=>t.id).slice(0,30):null,
+  moki:(v,c)=>{if(!isO(v))return null;c=isO(c)?c:{};const o={...v,...c,days:[...new Set([...(Array.isArray(c.days)?c.days:[]),...(Array.isArray(v.days)?v.days:[])])].filter(isD).sort().slice(-800),acc:isStr(v.acc)&&v.acc||c.acc||""};["lastGreet","lastOpen"].forEach(k=>{const d=later(isD(v[k])?v[k]:"",c[k]);if(d)o[k]=d;else delete o[k]});return o},
+  mokiset:v=>flat(v,isSB),
+  nudge:(v,c)=>{if(!isO(v))return null;c=isO(c)?c:{};const o={...c};["nospend","week"].forEach(k=>{const d=later(isStr(v[k])?v[k]:"",c[k]);if(d)o[k]=d});o.months=[...new Set([...(Array.isArray(v.months)?v.months.filter(isStr):[]),...(c.months||[])])].sort().slice(-24);return o},
+  reminders:v=>flat(v,isSB),
+  ownacc:v=>isStr(v)?v:null,
+  transfers:(v,c)=>Array.isArray(v)?uniqBy([...(Array.isArray(c)?c:[]),...v.filter(t=>isO(t)&&isD(t.date)&&typeof t.amount==="number")],t=>t.key||t.date+t.amount+t.type).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).slice(-500):null,
+  rules:(v,c)=>{const n=flat(v,isStr);return n&&{...(isO(c)?c:{}),...n}},
+  rulesfix:(v,c)=>{const n=flat(v,x=>typeof x==="boolean");return n&&{...(isO(c)?c:{}),...n}},
+  skin:v=>["notebook","classic","minimal"].includes(v)?v:null,
+  minset:v=>flat(v,isStr),
+  lang:v=>["ko","de"].includes(v)?v:null};
+function einstIn(e){let n=0;if(!isO(e))return 0;EK.forEach(k=>{if(!Object.hasOwn(e,k))return;const v=EIN[k](e[k],lsGet(k));if(v===null)return;localStorage.setItem("haushalt."+k,ERAW.includes(k)?v:JSON.stringify(v));n++});return n}
+const dmsg=t=>{$("msg").textContent=t;$("dmsg").textContent=t};
+try{const t=sessionStorage.getItem("haushalt.restored");if(t){sessionStorage.removeItem("haushalt.restored");$("dmsg").textContent=t}}catch(e){}
+$("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:4,saved:new Date().toISOString(),items,diary:DY,ziele:ZI,check:CK,cats:CF,einst:einstOut()},null,1),"application/json");dmsg(T("Backup gespeichert, mit allen Einträgen und Einstellungen. Am besten in iCloud Drive oder Dateien ablegen.","백업을 저장했어요. 기록과 설정이 모두 들어 있어요. iCloud Drive나 파일 앱에 보관해 두세요."))});
+$("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};const cb=j.cats&&typeof j.cats==="object"?cfNorm(j.cats):null;if(!a.length&&!dy.length&&!Object.keys(zb).length&&!cb&&!(isO(j.einst)&&Object.keys(j.einst).length))throw 0;if(cb){const own=new Map([...CF.own,...cb.own].map(c=>[c.id,c]));CF={leg:CF.leg||cb.leg,on:[...new Set([...CF.on,...cb.on])],off:cb.off,own:[...own.values()]};saveCF();applyOwn()}else if(a.length)adoptCats(a);if(!visId(selCat))selCat=firstCat(selType);renderChips();try{localStorage.setItem("haushalt.started","1")}catch(e){}if(j.check&&j.check.w&&typeof j.check.w==="object"){CK={share:{...CK.share,...j.check.share},w:{...CK.w,...j.check.w}};saveCK()}ZI={...ZI,...zb};saveZI();
+  if(a.length){const m=new Map(items.map(x=>[x.id,x]));a.forEach(x=>m.set(String(x.id),x));items=[...m.values()];local.save(items)}if(dy.length){const m=new Map(DY.map(x=>[x.id,x]));dy.forEach(x=>m.set(String(x.id),x));DY=[...m.values()];saveDY()}render();const done=dy.length?T((a.length?a.length+" Einträge und ":"")+dy.length+" Tagebuch-Einträge aus dem Backup geladen.",(a.length?"기록 "+a.length+"개와 ":"")+"일기 "+dy.length+"개를 백업에서 불러왔어요."):T(a.length+" Einträge aus dem Backup geladen.","백업에서 "+a.length+"건을 불러왔어요.");let en=0,bad=false;try{en=einstIn(j.einst)}catch(err){bad=true}
+  if(bad)dmsg(done+" "+T("Die Einstellungen konnten nicht vollständig gespeichert werden.","설정은 일부 저장하지 못했어요."));
+  else if(en){try{sessionStorage.setItem("haushalt.restored",done+" "+T("Einstellungen und Moki sind auch wieder da.","설정과 모키도 그대로 돌아왔어요."))}catch(err){}saveImpDraft();location.reload()}
+  else dmsg(done)}catch(err){dmsg(T("Diese Datei ist kein gültiges Backup.","올바른 백업 파일이 아니에요."))}e.target.value=""});
 /* Jahresziele & Plan (localStorage haushalt.ziele, ein Eintrag pro Jahr). Geteilt wird nur ein Bild, das die Nutzerin selbst verschickt. */
 const LSZ="haushalt.ziele";let ZI={};try{ZI=JSON.parse(localStorage.getItem(LSZ)||"{}");if(!ZI||typeof ZI!=="object"||Array.isArray(ZI))ZI={}}catch(e){ZI={}}
 function saveZI(){try{localStorage.setItem(LSZ,JSON.stringify(ZI))}catch(e){}}
