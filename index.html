@@ -68,7 +68,7 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
 .mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
 .pet .pm .mk-n1,.pet .pm .mk-n2{animation-duration:2s}.filebtn{position:relative;overflow:hidden}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-[data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"],body[data-page="tagebuch"] [data-pg="tagebuch"],body[data-page="fix"] [data-pg="fix"],body[data-page="ziele"] [data-pg="ziele"],body[data-page="check"] [data-pg="check"],body[data-page="kategorien"] [data-pg="kategorien"]{display:block}
+[data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"],body[data-page="tagebuch"] [data-pg="tagebuch"],body[data-page="fix"] [data-pg="fix"],body[data-page="ziele"] [data-pg="ziele"],body[data-page="check"] [data-pg="check"],body[data-page="kategorien"] [data-pg="kategorien"],body[data-page="belege"] [data-pg="belege"]{display:block}
 main{grid-template-columns:minmax(0,1fr)!important;max-width:640px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}#entry{position:static!important}
 body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :is(.monthnav,.hsum){display:none}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -76,9 +76,15 @@ body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :i
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabbar circle{fill:currentColor}
 .tabbar a[aria-current="page"]{color:var(--band)}
 body[data-page="mehr"] .menu{display:grid}
-:is([data-pg="ziele"],[data-pg="check"],[data-pg="fix"]) .monthnav{display:flex!important;margin-bottom:10px}:is([data-pg="ziele"],[data-pg="check"],[data-pg="fix"]) .monthnav button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}:is([data-pg="ziele"],[data-pg="check"]) .monthnav button:disabled{opacity:.3}:is([data-pg="ziele"],[data-pg="check"]) :is(h3.l,label.l){font-size:16px;font-weight:700;color:var(--ink);margin:20px 0 8px}[data-pg="ziele"] .btn,[data-pg="check"] .btn{width:100%}[data-pg="check"] .monthnav strong{min-width:9.5em}
+:is([data-pg="ziele"],[data-pg="check"],[data-pg="fix"],[data-pg="belege"]) .monthnav{display:flex!important;margin-bottom:10px}:is([data-pg="ziele"],[data-pg="check"],[data-pg="fix"],[data-pg="belege"]) .monthnav button{background:transparent;color:var(--ink);border:1.5px solid var(--line)}:is([data-pg="ziele"],[data-pg="check"],[data-pg="belege"]) .monthnav button:disabled{opacity:.3}:is([data-pg="ziele"],[data-pg="check"]) :is(h3.l,label.l){font-size:16px;font-weight:700;color:var(--ink);margin:20px 0 8px}[data-pg="ziele"] .btn,[data-pg="check"] .btn{width:100%}[data-pg="check"] .monthnav strong{min-width:9.5em}
 .ckd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.ckd div{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--mute)}.ckd i{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}.ckd .on i{background:#8a6fe0;border-color:#8a6fe0}.ckd .now{color:var(--ink);font-weight:700}
 .cksay{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;margin:12px 0}.cksay svg{width:64px;height:60px;display:block}.cksay p{margin:0}.zp small{color:var(--mute)}.zplan{display:grid;gap:8px}.zcard{display:block;width:100%;max-width:360px;margin:14px auto;border-radius:16px;border:1px solid var(--line)}
+.bform{margin:4px 0 12px}[data-pg="belege"] #bnew,[data-pg="belege"] #ball{width:100%}
+.bpages{display:flex;flex-wrap:wrap;gap:10px}.bpg{position:relative;width:88px;height:104px;border:1.5px solid var(--line);border-radius:12px;display:grid;place-items:center;background:var(--field)}.bpg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:10.5px}.bpg i{font-style:normal;font-weight:800;color:var(--mute)}.bpg button{position:absolute;top:-8px;right:-8px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.badd{border-style:dashed;align-content:center;font-size:30px;line-height:1.1;cursor:pointer}.badd small{font-size:13px;color:var(--mute)}.badd:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.bgrp{margin:18px 0}.bgrp h3{display:flex;justify-content:space-between;gap:10px;font-size:16px;margin:0 0 4px;padding-left:10px;border-left:5px solid var(--c)}.bgrp h3 small{white-space:nowrap;font-weight:500;color:var(--mute)}
+.brow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.brow img,.brow>i{flex:none;width:44px;height:52px;border-radius:8px;object-fit:cover;object-position:top;border:1px solid var(--line);background:var(--field);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:var(--mute)}.brow>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.brow small{display:block;color:var(--mute)}.brow:focus-visible{outline:3px solid var(--acc)}
+#bview{position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}.bbarx{display:flex;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--line)}.bbarx .btn{flex:1;margin:0;padding:8px}.bdocs{flex:1;overflow:auto;padding:12px max(12px,calc(50vw - 380px)) calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}.bdocs :is(img,canvas){display:block;width:100%;height:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
 .zp{display:grid;gap:4px;margin:10px 0;font-size:15px}.zp>div:first-child{display:flex;justify-content:space-between;gap:8px}
 .bcats{display:grid;gap:8px}.bcat{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:15px}.bcat i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}.bcat input{text-align:right}
 .bud{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0;display:grid;gap:10px;background:#fff}.bud .bh{display:flex;justify-content:space-between;gap:8px;font-size:15px}.bud .bh b{font-weight:800}.bud small{color:var(--mute)}
@@ -229,6 +235,7 @@ window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#ea
       <label class="fx"><input type="checkbox" id="fixed"><span>Fix · kommt jeden Monat wieder (alle unter Mehr › Fixposten)</span></label>
       <div class="saverow"><button class="btn primary" id="save" type="submit">Speichern</button><button class="btn ghost" id="remember" type="button" title="Als Vorlage merken">☆ Merken</button></div>
       <div class="row" id="editrow" hidden><button class="btn ghost" type="button" id="cancel">Abbrechen</button><button class="btn danger" type="button" id="del">Löschen</button></div>
+      <div class="row" id="belrow" hidden><button class="btn ghost" type="button" id="belbtn"></button></div>
       <p class="taxhint" id="taxhint" hidden></p>
       <p class="note" id="msg" role="status"></p>
     </form>
@@ -281,6 +288,7 @@ window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#ea
         <a class="mi" href="#check"><span><b>Wochen-Check</b><small>Woche ansehen, Gedanken notieren, Ziel für die nächste setzen</small></span><i>›</i></a>
         <a class="mi" href="#ziele"><span><b>Jahresziele &amp; Plan</b><small>Ziele setzen und, wenn du magst, als Karte teilen</small></span><i>›</i></a>
         <a class="mi" href="#kategorien"><span><b>Meine Kategorien</b><small>Auswählen, was du brauchst, und eigene anlegen</small></span><i>›</i></a>
+        <a class="mi" href="#belege"><span><b>Belege für die Steuer</b><small>Rechnungen als Foto oder PDF sammeln, nach Jahr sortiert</small></span><i>›</i></a>
         <a class="mi" href="#fix"><span><b>Fixposten</b><small>Miete, Versicherungen, Abos: alles, was jeden Monat kommt</small></span><i>›</i></a>
         <a class="mi" href="#import"><span><b>Kontoauszug importieren</b><small>PDF oder CSV von N26, Trade Republic, PayPal, Stripe</small></span><i>›</i></a>
         <a class="mi" href="#budget"><span><b>Budget</b><small>Monatsbudget und Budgets pro Kategorie</small></span><i>›</i></a>
@@ -298,6 +306,12 @@ window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#ea
         <div id="katbody"></div>
         <div id="katform"></div>
         <div id="katbase"></div>
+      </section>
+      <section class="pgsec" data-pg="belege" aria-labelledby="blh">
+        <a class="back" href="#mehr">‹ Mehr</a>
+        <h2 id="blh">Belege für die Steuer</h2>
+        <div class="monthnav"><button id="byprev" type="button" aria-label="Vorheriges Jahr">‹</button><strong id="bylabel"></strong><button id="bynext" type="button" aria-label="Nächstes Jahr">›</button></div>
+        <div id="belbody"></div>
       </section>
       <section class="pgsec" data-pg="fix" aria-labelledby="fxh">
         <a class="back" href="#mehr">‹ Mehr</a>
@@ -396,8 +410,9 @@ window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#ea
         <a class="back" href="#mehr">‹ Mehr</a>
         <h2 id="dh">Daten &amp; Backup</h2>
         <p class="note" style="margin-top:0">Alle Einträge liegen nur auf diesem Handy. Speichere ab und zu ein Backup, z. B. in iCloud Drive.</p>
-      <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost filebtn" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json"></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
+      <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost filebtn" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json,.zip,application/zip"></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
       <p class="note" id="ioshint" hidden>iPhone und iPad: Tippe auf „Backup speichern“ und wähle im Menü „In Dateien sichern“, nicht eine andere App. Mit „Backup laden“ holst du die Datei zurück.</p>
+      <p class="note" id="belnote" hidden>Belege (Fotos und PDFs) sind nicht im Backup. Sichere sie extra als ZIP unter <a href="#belege">Belege für die Steuer</a>.</p>
       <p class="note" id="dmsg" role="status"></p>
       <textarea id="csvbox" hidden readonly aria-label="CSV"></textarea>
       </section>
@@ -468,11 +483,13 @@ pp.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
  const q=t.dataset.bg?`[data-bg="${t.dataset.bg}"]`:t.dataset.acc?`[data-acc="${t.dataset.acc}"]`:".sw[aria-pressed=true]";pp.querySelectorAll(q).forEach(x=>{if(x.getAttribute("aria-pressed")==="true")x.classList.add("pop")})});
 draw()})();
 document.querySelectorAll("[data-lang]").forEach(b=>{if(b.dataset.lang===(window.HH_LANG||"ko"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.lang",b.dataset.lang)}catch(e){}location.reload()})});
-const PAGES=["fix","ziele","check","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch","kategorien"];
+const PAGES=["belege","fix","ziele","check","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch","kategorien"];
 function curPage(){return document.body.dataset.page||"home"}
-function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["fix","ziele","check","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch","kategorien"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(pg==="budget")setTimeout(renderBudgetForm,0);if(pg==="fix")setTimeout(renderFix,0);if(pg==="kategorien")setTimeout(()=>renderKat(),0);if(pg==="ziele")setTimeout(()=>renderZiele(),0);if(pg==="check")setTimeout(()=>renderCheck(),0);if(pg==="tagebuch")setTimeout(()=>{try{renderDiary()}catch(e){}},0);const mc=document.getElementById("mokic");if(mc&&pg!=="home")mc.classList.remove("on");if(!noScroll)scrollTo(0,0)}
+function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["belege","fix","ziele","check","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch","kategorien"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(pg==="budget")setTimeout(renderBudgetForm,0);if(pg==="fix")setTimeout(renderFix,0);if(pg==="belege")setTimeout(()=>renderBel(),0);if(pg==="kategorien")setTimeout(()=>renderKat(),0);if(pg==="ziele")setTimeout(()=>renderZiele(),0);if(pg==="check")setTimeout(()=>renderCheck(),0);if(pg==="tagebuch")setTimeout(()=>{try{renderDiary()}catch(e){}},0);const mc=document.getElementById("mokic");if(mc&&pg!=="home")mc.classList.remove("on");if(!noScroll)scrollTo(0,0)}
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
 go(location.hash.slice(1),true);
+let BEL=[],BELOK=true,BDBP=null,RY=new Date().getFullYear(),RF=null,RALL=false,RZIP=null,RURLS=[],RBUSY=false;
+const belOf=id=>BEL.filter(b=>b.item===id);
 let selType="exp",items=[],editing=null,selCat="food",selPay="Karte",view=(()=>{const d=new Date();return {y:d.getFullYear(),m:d.getMonth()+1}})();
 let store=null,lastNew=null,undoData=null,toastT=null;
 
@@ -553,7 +570,7 @@ function toast(t){$("tmsg").textContent=t;$("undo").hidden=!undoData;$("toast").
 $("undo").addEventListener("click",async()=>{if(!undoData)return;const list=[].concat(undoData);undoData=null;$("toast").style.display="none";try{for(const it of list)await put(it)}catch(e){}});
 
 // ---- render
-function row(it){const c=cat(it.cat);return `<div class="lw ${typ(it)}"><button type="button" class="li${editing&&editing.id===it.id?" sel":""}${it.id===lastNew?" new":""}" data-id="${esc(it.id)}" style="--c:${c.c};--k:${c.k||"#fff"}"><i>${ic(c)}</i><span class="d"><b>${esc(it.note||c.n)}</b><span>${it.demo?"<em class=\"demo\">Beispiel</em> ":""}${esc(c.n)}${it.sub?" · "+esc(it.sub):""}${it.net?" · netto "+eur(it.net):""}${it.pay?" · "+esc(PAYMAP[it.pay]||it.pay):""}</span></span><span class="num">${c.neg?"−":""}${eur(it.amount)}</span></button><button type="button" class="xdel" data-del="${esc(it.id)}" aria-label="Löschen: ${esc(it.note||c.n)} ${eur(it.amount)}" title="Löschen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`}
+function row(it){const c=cat(it.cat);return `<div class="lw ${typ(it)}"><button type="button" class="li${editing&&editing.id===it.id?" sel":""}${it.id===lastNew?" new":""}" data-id="${esc(it.id)}" style="--c:${c.c};--k:${c.k||"#fff"}"><i>${ic(c)}</i><span class="d"><b>${esc(it.note||c.n)}</b><span>${it.demo?"<em class=\"demo\">Beispiel</em> ":""}${esc(c.n)}${it.sub?" · "+esc(it.sub):""}${it.net?" · netto "+eur(it.net):""}${it.pay?" · "+esc(PAYMAP[it.pay]||it.pay):""}${belOf(it.id).length?" · 📎":""}</span></span><span class="num">${c.neg?"−":""}${eur(it.amount)}</span></button><button type="button" class="xdel" data-del="${esc(it.id)}" aria-label="Löschen: ${esc(it.note||c.n)} ${eur(it.amount)}" title="Löschen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`}
 const LSB="haushalt.budget";function bud(){try{return JSON.parse(localStorage.getItem(LSB)||"{}")}catch(e){return {}}}
 function budgetState(y,m){const B=bud();const key=y+"-"+pad(m);const ex=items.filter(x=>x.date.slice(0,7)===key&&typ(x)==="exp");const now=new Date();const dim=new Date(y,m,0).getDate();
   const isCur=now.getFullYear()===y&&now.getMonth()+1===m;const prog=isCur?now.getDate()/dim:(new Date(y,m-1,1)<now?1:0);
@@ -570,7 +587,7 @@ function renderBudgetForm(){const B=bud();$("b-total").value=B.total?String(B.to
   $("bcats").innerHTML=CATS.filter(c=>c.t==="exp"&&(vis(c)||B.cats&&B.cats[c.id])).map(c=>`<label class="bcat" style="--c:${c.c}"><span><i></i>${esc(c.n)}</span><input class="t" inputmode="decimal" data-bc="${c.id}" placeholder="–" value="${B.cats&&B.cats[c.id]?String(B.cats[c.id]).replace(".",","):""}" aria-label="Budget ${esc(c.n)}"></label>`).join("")}
 function saveBudget(){const num=v=>{v=(v||"").trim().replace(/\./g,"").replace(",",".");const n=Number(v);return isFinite(n)&&n>0?Math.round(n*100)/100:0};const B={total:num($("b-total").value),fix:$("b-fix").checked,cats:{}};
   document.querySelectorAll("[data-bc]").forEach(i=>{const n=num(i.value);if(n)B.cats[i.dataset.bc]=n});try{localStorage.setItem(LSB,JSON.stringify(B))}catch(e){}$("bmsg").textContent="Gespeichert. Moki behält das im Blick.";render();if(typeof renderPet==="function")renderPet()}
-function render(){
+function render(){belHook();
   if(document.body.dataset.page==="fix")setTimeout(renderFix,0);
   const t=today();
   $("tdate").textContent=dlabel(t);
@@ -1120,7 +1137,7 @@ function einstIn(e){let n=0;if(!isO(e))return 0;EK.forEach(k=>{if(!Object.hasOwn
 const dmsg=t=>{$("msg").textContent=t;$("dmsg").textContent=t};
 try{const t=sessionStorage.getItem("haushalt.restored");if(t){sessionStorage.removeItem("haushalt.restored");$("dmsg").textContent=t}}catch(e){}
 $("backup").addEventListener("click",async()=>{savedMsg(await saveFile("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:4,saved:new Date().toISOString(),items,diary:DY,ziele:ZI,check:CK,cats:CF,einst:einstOut()},null,1),"application/json"),T("Backup gespeichert, mit allen Einträgen und Einstellungen. Am besten in iCloud Drive oder Dateien ablegen.","백업을 저장했어요. 기록과 설정이 모두 들어 있어요. iCloud Drive나 파일 앱에 보관해 두세요."))});
-$("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};const cb=j.cats&&typeof j.cats==="object"?cfNorm(j.cats):null;if(!a.length&&!dy.length&&!Object.keys(zb).length&&!cb&&!(j.check&&isO(j.check.w)&&Object.keys(j.check.w).length)&&!(isO(j.einst)&&Object.keys(j.einst).length))throw 0;if(cb){const own=new Map([...CF.own,...cb.own].map(c=>[c.id,c]));CF={leg:CF.leg||cb.leg,on:[...new Set([...CF.on,...cb.on])],off:cb.off,own:[...own.values()]};saveCF();applyOwn()}else if(a.length)adoptCats(a);if(!visId(selCat))selCat=firstCat(selType);renderChips();try{localStorage.setItem("haushalt.started","1")}catch(e){}if(j.check&&j.check.w&&typeof j.check.w==="object"){CK={share:{...CK.share,...j.check.share},w:{...CK.w,...j.check.w}};saveCK()}ZI={...ZI,...zb};saveZI();
+$("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;if(/\.zip$/i.test(f.name)||f.type==="application/zip"){e.target.value="";bload(f);return}try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};const cb=j.cats&&typeof j.cats==="object"?cfNorm(j.cats):null;if(!a.length&&!dy.length&&!Object.keys(zb).length&&!cb&&!(j.check&&isO(j.check.w)&&Object.keys(j.check.w).length)&&!(isO(j.einst)&&Object.keys(j.einst).length))throw 0;if(cb){const own=new Map([...CF.own,...cb.own].map(c=>[c.id,c]));CF={leg:CF.leg||cb.leg,on:[...new Set([...CF.on,...cb.on])],off:cb.off,own:[...own.values()]};saveCF();applyOwn()}else if(a.length)adoptCats(a);if(!visId(selCat))selCat=firstCat(selType);renderChips();try{localStorage.setItem("haushalt.started","1")}catch(e){}if(j.check&&j.check.w&&typeof j.check.w==="object"){CK={share:{...CK.share,...j.check.share},w:{...CK.w,...j.check.w}};saveCK()}ZI={...ZI,...zb};saveZI();
   if(a.length){const m=new Map(items.map(x=>[x.id,x]));a.forEach(x=>m.set(String(x.id),x));items=[...m.values()];local.save(items)}if(dy.length){const m=new Map(DY.map(x=>[x.id,x]));dy.forEach(x=>m.set(String(x.id),x));DY=[...m.values()];saveDY()}render();const done=dy.length?T((a.length?a.length+" Einträge und ":"")+dy.length+" Tagebuch-Einträge aus dem Backup geladen.",(a.length?"기록 "+a.length+"개와 ":"")+"일기 "+dy.length+"개를 백업에서 불러왔어요."):T(a.length+" Einträge aus dem Backup geladen.","백업에서 "+a.length+"건을 불러왔어요.");let en=0,bad=false;try{en=einstIn(j.einst)}catch(err){bad=true}
   if(bad)dmsg(done+" "+T("Die Einstellungen konnten nicht vollständig gespeichert werden.","설정은 일부 저장하지 못했어요."));
   else if(en){try{sessionStorage.setItem("haushalt.restored",done+" "+T("Einstellungen und Moki sind auch wieder da.","설정과 모키도 그대로 돌아왔어요."))}catch(err){}saveImpDraft();location.reload()}
@@ -1313,6 +1330,152 @@ function demoData(){let seed=7;const r=()=>(seed=seed*16807%2147483647)/21474836
     for(let i=0;i<9;i++){const v=vr[Math.floor(r()*vr.length)];const d=pad(2+Math.floor(r()*26));out.push({id:"demo-"+y+"-v"+i,date:y+"-"+d,amount:rnd(v[2],v[3]),cat:v[0],note:v[1],pay:r()<.7?"Karte":"Bar",type:"exp",demo:true,created:y+"-"+d+"T12:00:0"+i+".000Z"})}
     out.push({id:"demo-"+y+"-r",date:y+"-03",amount:100,cat:"plan",note:"ETF-Sparplan",pay:"Überweisung",fixed:true,type:"sav",demo:true,created:y+"-03T20:00:00.000Z"})}
   return out}
+/* Belege für die Steuer: Fotos und PDFs liegen in IndexedDB (localStorage wäre zu klein), nur auf diesem Gerät.
+   Store "m" = Angaben je Beleg {id,y,d,n,amt,cat,item,thumb,files:[{k,type,name,size}],created,updated}, Store "f" = Dateien (ArrayBuffer) unter dem Schlüssel k.
+   Nicht im JSON-Backup, sondern in einer eigenen ZIP: Ordner je Kategorie, Liste.csv und moki-belege.json zum Zurückladen. */
+const BTYPES={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/heic":"heic","image/heif":"heif","application/pdf":"pdf"},BMAX=25*1024*1024;
+const bid=()=>"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function bdb(){return BDBP=BDBP||new Promise((ok,no)=>{const r=indexedDB.open("haushalt-belege",1);r.onupgradeneeded=()=>{r.result.createObjectStore("m",{keyPath:"id"});r.result.createObjectStore("f")};
+  r.onsuccess=()=>{const d=r.result;d.onclose=()=>{BDBP=null};d.onversionchange=()=>{d.close();BDBP=null};ok(d)};r.onerror=()=>{BDBP=null;no(r.error)}})}
+/* iOS trennt die Verbindung manchmal im Hintergrund: dann einmal neu öffnen. */
+async function btx(mode,fn,again){let t;try{t=(await bdb()).transaction(["m","f"],mode)}catch(e){BDBP=null;if(again)throw e;return btx(mode,fn,true)}
+  return new Promise((ok,no)=>{let r;t.oncomplete=()=>ok(r&&"result" in r?r.result:undefined);t.onerror=t.onabort=()=>no(t.error||new Error("abort"));r=fn(t.objectStore("m"),t.objectStore("f"))})}
+async function belLoad(){try{BEL=await btx("readonly",m=>m.getAll())||[];BELOK=true}catch(e){BEL=[];BELOK=false}}
+const belFile=k=>btx("readonly",(m,f)=>f.get(k));
+const mb=n=>n<1e6?Math.max(1,Math.round(n/1e3))+" KB":(n/1e6).toLocaleString("de-DE",{maximumFractionDigits:1})+" MB";
+const bsize=b=>b.files.reduce((a,f)=>a+f.size,0);
+const bdate=d=>{const [y,m,t]=d.split("-");return t+"."+m+"."+y};
+const bmsg=t=>{const e=$("bmsg");if(e)e.textContent=t};
+const bquota=e=>e&&e.name==="QuotaExceededError"?T("Der Speicher auf diesem Gerät ist voll. Der Beleg wurde nicht gespeichert.","기기 저장 공간이 가득 차서 저장하지 못했어요."):T("Speichern hat nicht geklappt. Bitte noch einmal versuchen.","저장하지 못했어요. 다시 한번 해 주세요.");
+
+// Bilder verkleinern (entfernt auch Standortdaten), Vorschaubild erzeugen
+function bimg(blob){return new Promise((ok,no)=>{const u=URL.createObjectURL(blob),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error("image"))};i.src=u})}
+function bfit(src,w,h,max){const s=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c}
+async function bpdf(buf){const lib=await loadPdfJs();return lib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise}
+async function bpage(doc,n,max){const p=await doc.getPage(n),v0=p.getViewport({scale:1}),v=p.getViewport({scale:max/Math.max(v0.width,v0.height)}),c=document.createElement("canvas");c.width=Math.round(v.width);c.height=Math.round(v.height);await p.render({canvasContext:c.getContext("2d"),viewport:v}).promise;return c}
+async function bprep(file){const nm=String(file.name||"Beleg").slice(0,120);let type=file.type||(/\.pdf$/i.test(nm)?"application/pdf":/\.hei[cf]$/i.test(nm)?"image/heic":"");
+  if(type==="application/pdf"){if(file.size>BMAX)throw new Error("big");const buf=await file.arrayBuffer();let thumb="";try{thumb=(await bpage(await bpdf(buf),1,240)).toDataURL("image/jpeg",.7)}catch(e){if(e&&e.name==="InvalidPDFException")throw new Error("type")}return {buf,type,name:nm,size:buf.byteLength,thumb}}
+  if(!/^image\//.test(type))throw new Error("type");
+  let im=null;try{im=await bimg(file)}catch(e){if(!BTYPES[type])throw new Error("type");if(file.size>BMAX)throw new Error("big");const buf=await file.arrayBuffer();return {buf,type,name:nm,size:buf.byteLength,thumb:""}}
+  const w=im.naturalWidth,h=im.naturalHeight,c=bfit(im,w,h,2200),bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));if(!bl)throw new Error("type");const buf=await bl.arrayBuffer();
+  return {buf,type:"image/jpeg",name:nm.replace(/\.\w+$/,"")+".jpg",size:buf.byteLength,thumb:bfit(c,c.width,c.height,240).toDataURL("image/jpeg",.7)}}
+
+// Formular
+function belNew(item){const it=item&&items.find(x=>x.id===item);RF={id:null,d:it?it.date:today(),y:null,n:it?it.note||cat(it.cat).n:"",amt:it?it.amount:null,cat:it?it.cat:"",item:it?it.id:"",pages:[]};RZIP=null}
+function belEdit(id){const b=BEL.find(x=>x.id===id);if(!b)return;RF={...b,pages:b.files.map(f=>({...f}))};renderBel();scrollTo(0,0)}
+function bcats(cur){const o=c=>`<option value="${c.id}"${c.id===cur?" selected":""}>${esc(zcatn(c.id))}</option>`,v=CATS.filter(c=>vis(c)||c.id===cur),tax=v.filter(c=>c.tax),rest=v.filter(c=>!c.tax&&c.t!=="sav"||c.id===cur&&!c.tax);
+  return `<option value="">${T("Bitte wählen","골라 주세요")}</option><optgroup label="${T("Für die Steuer","세금 관련")}">${tax.map(o).join("")}</optgroup><optgroup label="${T("Andere","그 밖의 항목")}">${rest.map(o).join("")}</optgroup>`}
+function bitems(){const mk=RF.d.slice(0,7),a=items.filter(x=>!x.demo&&!x.parent&&typ(x)!=="sav"&&(x.date.slice(0,7)===mk||x.id===RF.item)).sort((p,q)=>(cat(q.cat).tax?1:0)-(cat(p.cat).tax?1:0)||q.date.localeCompare(p.date));
+  return `<option value="">${T("Nicht verknüpfen","연결 안 함")}</option>`+a.map(x=>`<option value="${esc(x.id)}"${x.id===RF.item?" selected":""}>${x.fixed?"Fix":bdate(x.date).slice(0,6)} ${esc(x.note||zcatn(x.cat))} · ${eur(x.amount)}</option>`).join("")}
+function bform(){const n=new Date().getFullYear(),y=RF.y||Number(RF.d.slice(0,4)),ys=[...new Set([n,n-1,n-2,n-3,n-4,Number(RF.d.slice(0,4)),y])].sort((a,b)=>b-a);
+  return `<div class="card bform"><h2>${RF.id?T("Beleg ändern","영수증 수정"):T("Neuer Beleg","새 영수증")}</h2>
+  <div class="bpages">${RF.pages.map((p,i)=>`<span class="bpg">${p.thumb||i===0&&RF.thumb?`<img alt="" src="${esc(p.thumb||RF.thumb)}">`:`<i>${p.type==="application/pdf"?"PDF":i+1}</i>`}<button type="button" data-bpx="${i}" aria-label="${T("Seite entfernen","이 장 빼기")}">×</button></span>`).join("")}
+  <label class="bpg badd filebtn">+<small>${RF.pages.length?T("Seite","한 장 더"):T("Foto / PDF","사진 / PDF")}</small><input type="file" id="bfile" multiple accept="image/*,application/pdf" aria-label="${T("Foto oder PDF wählen","사진이나 PDF 고르기")}"></label></div>
+  <div class="two"><div><label class="l" for="bd">${T("Datum","날짜")}</label><input class="t" type="date" id="bd" value="${esc(RF.d)}"></div><div><label class="l" for="by">${T("Steuerjahr","세금 신고 연도")}</label><select class="t" id="by">${ys.map(v=>`<option${v===y?" selected":""}>${v}</option>`).join("")}</select></div></div>
+  <label class="l" for="bi">${T("Passender Eintrag (freiwillig)","가계부 기록과 연결 (선택)")}</label><select class="t" id="bi">${bitems()}</select>
+  <label class="l" for="bn">${T("Wo / wofür?","어디서 / 무엇에?")}</label><input class="t" id="bn" maxlength="120" autocomplete="off" value="${esc(RF.n)}">
+  <div class="two"><div><label class="l" for="bc">${T("Kategorie","카테고리")}</label><select class="t" id="bc">${bcats(RF.cat)}</select></div><div><label class="l" for="ba">${T("Betrag (freiwillig)","금액 (선택)")}</label><input class="t" id="ba" inputmode="decimal" placeholder="0,00" value="${RF.amt?String(RF.amt).replace(".",","):""}"></div></div>
+  <p class="taxhint" id="bhint"${cat(RF.cat).tax&&RF.cat?"":" hidden"}>${esc((window.HH_T||(x=>x))(RF.cat&&cat(RF.cat).tax||""))}</p>
+  <div class="saverow"><button class="btn primary" type="button" id="bsave">${T("Speichern","저장")}</button><button class="btn ghost" type="button" id="bcancel">${T("Abbrechen","취소")}</button></div>
+  ${RF.id?`<div class="row"><button class="btn danger" type="button" id="bdel">${T("Beleg löschen","영수증 삭제")}</button></div>`:""}</div>`}
+
+// Steuerrelevante Ausgaben ohne Beleg. Fixposten zählen je Name nur einmal, Gebühren rechnet die App selbst aus.
+function bmiss(){const y=String(RY),done=new Set(BEL.map(b=>b.item).filter(Boolean)),g=new Map();
+  items.filter(x=>!x.demo&&!x.parent&&x.date.slice(0,4)===y&&typ(x)==="exp"&&cat(x.cat).tax&&!["ppfee","stripefee","ravfee"].includes(x.cat)).forEach(x=>{const k=x.fixed?x.cat+"|"+(x.note||"")+"|"+(x.sub||""):x.id;const o=g.get(k)||{x,ok:false,n:0};o.n++;if(done.has(x.id))o.ok=true;if(x.date>o.x.date)o.x=x;g.set(k,o)});
+  return [...g.values()].filter(o=>!o.ok).sort((a,b)=>b.x.date.localeCompare(a.x.date))}
+function brow(b){return `<button type="button" class="brow" data-bv="${esc(b.id)}">${b.thumb?`<img alt="" src="${esc(b.thumb)}">`:`<i>${b.files[0]&&b.files[0].type==="application/pdf"?"PDF":"📎"}</i>`}<span><b>${esc(b.n||zcatn(b.cat))}</b><small>${bdate(b.d)}${b.files.length>1?" · "+T(b.files.length+" Seiten",b.files.length+"장"):""}${b.item&&items.some(x=>x.id===b.item)?" · "+T("verknüpft","기록과 연결됨"):""}</small></span><span class="num">${b.amt?eur(b.amt):""}</span></button>`}
+function renderBel(){RZIP=null;const el=$("belbody");if(!el)return;const now=new Date().getFullYear();$("bylabel").textContent=T(String(RY),RY+"년");$("bynext").disabled=RY>=now;
+  if(!BELOK){el.innerHTML=`<p class="note">${T("Dieser Browser lässt keine Dateiablage zu (z. B. im privaten Modus). Bitte die App normal öffnen.","이 브라우저에서는 파일을 보관할 수 없어요 (예: 비공개 모드). 앱을 일반 모드로 열어 주세요.")}</p>`;return}
+  const list=BEL.filter(b=>b.y===RY).sort((a,b)=>b.d.localeCompare(a.d)),by=new Map();list.forEach(b=>{const c=cat(b.cat).id;by.set(c,[...(by.get(c)||[]),b])});
+  const gs=[...by].sort((a,b)=>(cat(b[0]).tax?1:0)-(cat(a[0]).tax?1:0)||b[1].length-a[1].length),ms=bmiss(),sh=RALL?ms:ms.slice(0,4);
+  el.innerHTML=(RF?bform():`<button class="btn primary" type="button" id="bnew">+ ${T("Beleg hinzufügen","영수증 추가")}</button>`)+`<p class="note" id="bmsg" role="status"></p>`
+  +(list.length?gs.map(([c,a])=>`<div class="bgrp" style="--c:${cat(c).c}"><h3><span>${esc(zcatn(c))} <small>${T(a.length+(a.length===1?" Beleg":" Belege"),a.length+"장")}</small></span><b class="num">${a.some(x=>x.amt)?eur(a.reduce((s,x)=>s+(x.amt||0),0)):""}</b></h3>${a.map(brow).join("")}</div>`).join(""):RF?"":`<p class="note">${T(`Für ${RY} ist noch kein Beleg da. Fotografiere eine Rechnung oder wähle ein PDF.`,`${RY}년 영수증이 아직 없어요. 영수증을 사진으로 찍거나 PDF를 골라 넣어 보세요.`)}</p>`)
+  +(ms.length&&!RF?`<h2 class="sub" style="color:var(--ink)">${T("Noch ohne Beleg","아직 영수증이 없는 기록")} <small class="cnt">${ms.length}</small></h2><p class="note" style="margin-top:0">${T("Ausgaben aus Steuer-Kategorien. Antippen, um den Beleg anzuhängen.","세금 관련 카테고리의 지출이에요. 누르면 영수증을 붙일 수 있어요.")}</p>${sh.map(({x,n})=>`<button type="button" class="brow" data-bm="${esc(x.id)}"><i>+</i><span><b>${esc(x.note||zcatn(x.cat))}</b><small>${esc(zcatn(x.cat))} · ${x.fixed?T(`Fix, ${n}×`,`고정, ${n}회`):bdate(x.date)}</small></span><span class="num">${eur(x.amount)}</span></button>`).join("")}${ms.length>4?`<button type="button" class="btn ghost" id="ball">${RALL?T("Weniger zeigen","접기"):T(`Alle ${ms.length} zeigen`,`${ms.length}건 모두 보기`)}</button>`:""}`:"")
+  +(RF?"":`<h2 class="sub" style="color:var(--ink)">${T("Sichern & weitergeben","저장·내보내기")}</h2><p class="note" style="margin-top:0">${T("Eine ZIP-Datei mit Ordnern pro Kategorie und einer Liste, zum Beispiel für die Steuerberatung. Mit derselben Datei holst du die Belege auf ein anderes Gerät.","카테고리별 폴더와 목록이 든 ZIP 파일이에요. 세무사에게 전달하거나, 다른 기기로 영수증을 옮길 때 쓰세요.")}</p><div class="tools">${list.length?`<button class="btn ghost" type="button" data-bz="${RY}">${T(`Belege ${RY} als ZIP`,`${RY}년 영수증 ZIP`)}</button>`:""}${BEL.length>list.length?`<button class="btn ghost" type="button" data-bz="all">${T("Alle Jahre als ZIP","모든 연도 ZIP")}</button>`:""}<label class="btn ghost filebtn" style="display:inline-grid;place-items:center">${T("Belege laden","영수증 불러오기")}<input type="file" id="bload" accept=".zip,application/zip"></label></div><p class="note" id="bzmsg" role="status"></p>
+  <p class="note">${T(`Belege bleiben nur auf diesem Gerät${BEL.length?" ("+BEL.length+" Stück, "+mb(BEL.reduce((a,b)=>a+bsize(b),0))+")":""} und sind nicht im normalen Backup. Papier bitte trotzdem aufheben: privat mindestens ein Jahr nach dem Steuerbescheid, bei Selbständigen 8 Jahre.`,`영수증은 이 기기에만 저장되고${BEL.length?" ("+BEL.length+"장, "+mb(BEL.reduce((a,b)=>a+bsize(b),0))+")":""} 일반 백업에는 들어가지 않아요. 종이 원본도 버리지 마세요. 개인은 세금 결정 통지서(Steuerbescheid)를 받고 최소 1년, 자영업 영수증은 8년 보관이에요.`)}</p>`)}
+function belHook(){const e=$("belrow");if(e){e.hidden=!editing||!!editing.demo||!!editing.parent;if(editing){const n=belOf(editing.id).length;$("belbtn").textContent=n?T(`📎 Beleg ansehen (${n})`,`📎 영수증 보기 (${n})`):T("📎 Beleg hinzufügen","📎 영수증 붙이기")}}
+  const d=$("belnote");if(d)d.hidden=!BEL.length}
+
+// Ansehen
+function bclose(){const v=$("bview");if(v)v.remove();RURLS.forEach(u=>URL.revokeObjectURL(u));RURLS=[];document.body.style.overflow=""}
+async function bopen(id){const b=BEL.find(x=>x.id===id);if(!b)return;bclose();const v=document.createElement("div");v.id="bview";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label",T("Beleg","영수증"));
+  v.innerHTML=`<div class="bbarx"><button type="button" class="btn ghost" data-bx="close">‹ ${T("Zurück","닫기")}</button><button type="button" class="btn ghost" data-bx="share" disabled>${T("Sichern","내보내기")}</button><button type="button" class="btn ghost" data-bx="edit">${T("Ändern","수정")}</button></div><div class="bdocs"><p><b>${esc(b.n||zcatn(b.cat))}</b><br>${esc(zcatn(b.cat))} · ${bdate(b.d)}${b.amt?" · "+eur(b.amt):""}</p><p role="status" class="bld">${T("Lade …","여는 중…")}</p></div>`;
+  document.body.appendChild(v);document.body.style.overflow="hidden";v.querySelector("[data-bx]").focus();const box=v.querySelector(".bdocs"),st=v.querySelector(".bld"),fs=[];let bad=0;
+  for(const f of b.files){try{const r=await belFile(f.k);if(!v.isConnected)return;if(!r)throw 0;fs.push(new File([r],f.name,{type:f.type}));
+      if(f.type==="application/pdf"){const doc=await bpdf(r);for(let i=1;i<=Math.min(doc.numPages,20);i++){const c=await bpage(doc,i,1500);if(!v.isConnected)return;box.insertBefore(c,st)}}
+      else{const u=URL.createObjectURL(new Blob([r],{type:f.type}));RURLS.push(u);const im=new Image();im.alt=T("Beleg","영수증");im.src=u;box.insertBefore(im,st)}}catch(e){bad++}}
+  st.textContent=bad?T("Ein Teil lässt sich hier nicht anzeigen. Über „Sichern“ kannst du die Datei öffnen.","여기서 보여 줄 수 없는 파일이 있어요. '내보내기'로 파일을 열어 보세요."):"";
+  const s=v.querySelector('[data-bx="share"]');s.disabled=!fs.length;
+  v.addEventListener("click",async e=>{const x=e.target.closest("[data-bx]");if(!x)return;if(x.dataset.bx==="close")bclose();else if(x.dataset.bx==="edit"){bclose();if(curPage()!=="belege")go("belege");belEdit(b.id)}
+    else{if(isIOS()&&navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs})}catch(err){}}else fs.forEach((f,i)=>setTimeout(()=>dl(f.name,f,f.type),i*300))}});
+  v.addEventListener("keydown",e=>{if(e.key==="Escape")bclose()})}
+
+// ZIP (ohne Kompression, Fotos und PDFs sind schon gepackt)
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipper(){const parts=[],cen=[],enc=new TextEncoder(),n=new Date();let off=0,cnt=0;const dt=((n.getFullYear()-1980)<<9)|((n.getMonth()+1)<<5)|n.getDate(),tm=(n.getHours()<<11)|(n.getMinutes()<<5);
+  return {add(name,u){const nb=enc.encode(name),crc=crc32(u),h=(sig,x)=>{const b=new DataView(new ArrayBuffer(x?46:30));let p=0;const w2=v=>{b.setUint16(p,v,true);p+=2},w4=v=>{b.setUint32(p,v,true);p+=4};w4(sig);if(x)w2(20);w2(20);w2(0x800);w2(0);w2(tm);w2(dt);w4(crc);w4(u.length);w4(u.length);w2(nb.length);w2(0);if(x){w2(0);w2(0);w2(0);w4(0);w4(off)}return b.buffer};
+      cen.push(h(0x02014b50,1),nb);parts.push(new Blob([h(0x04034b50),nb,u]));off+=30+nb.length+u.length;cnt++},
+    done(){const c=new Blob(cen),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,cnt,true);e.setUint16(10,cnt,true);e.setUint32(12,c.size,true);e.setUint32(16,off,true);return new Blob([...parts,c,e.buffer],{type:"application/zip"})}}}
+async function unzip(file){const tail=new DataView(await file.slice(Math.max(0,file.size-65557)).arrayBuffer());let p=tail.byteLength-22;while(p>=0&&tail.getUint32(p,true)!==0x06054b50)p--;if(p<0)throw new Error("zip");
+  const n=tail.getUint16(p+10,true),cs=tail.getUint32(p+12,true),co=tail.getUint32(p+16,true),d=new DataView(await file.slice(co,co+cs).arrayBuffer()),dec=new TextDecoder(),m=new Map();let q=0;
+  for(let i=0;i<n;i++){if(d.getUint32(q,true)!==0x02014b50)throw new Error("zip");const nl=d.getUint16(q+28,true);m.set(dec.decode(new Uint8Array(d.buffer,q+46,nl)).normalize("NFC"),{me:d.getUint16(q+10,true),cr:d.getUint32(q+16,true),cz:d.getUint32(q+20,true),sz:d.getUint32(q+24,true),of:d.getUint32(q+42,true)});q+=46+nl+d.getUint16(q+30,true)+d.getUint16(q+32,true)}
+  return {names:[...m.keys()],async get(name){const e=m.get(name.normalize("NFC"));if(!e||e.sz>BMAX*2)return null;const h=new DataView(await file.slice(e.of,e.of+30).arrayBuffer()),s=e.of+30+h.getUint16(26,true)+h.getUint16(28,true);let b=file.slice(s,s+e.cz);if(e.me===8)b=await new Response(b.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();else if(e.me)return null;const u=new Uint8Array(await b.arrayBuffer());return u.length===e.sz&&crc32(u)===e.cr?u:null}}}
+const bsafe=s=>String(s||"").normalize("NFC").replace(/[\\/:*?"<>|\u0000-\u001f]/g," ").replace(/\s+/g," ").replace(/^[. ]+|[. ]+$/g,"").slice(0,60)||"Beleg";
+async function bzip(which){const list=BEL.filter(b=>which==="all"||b.y===Number(which)).sort((a,b)=>a.y-b.y||a.d.localeCompare(b.d)),z=zipper(),root="Belege-"+(which==="all"?"alle":which),used=new Set(),out=[],rows=[["Steuerjahr","Datum","Beschreibung","Kategorie","Betrag EUR","Datei"]],te=new TextEncoder();let miss=0;
+  for(const b of list){const files=[],base=`${root}/${which==="all"?b.y+"/":""}${bsafe(cat(b.cat).n)}/${b.d}_${bsafe(b.n)}${b.amt?"_"+b.amt.toFixed(2).replace(".",",")+"€":""}`;
+    for(const [i,f] of b.files.entries()){const r=await belFile(f.k);if(!r){miss++;continue}let nm=base+(b.files.length>1?"_"+(i+1):""),k=2;const ext="."+(BTYPES[f.type]||"bin");let full=nm+ext;while(used.has(full))full=nm+"_"+(k++)+ext;used.add(full);z.add(full,new Uint8Array(r));files.push({path:full.slice(root.length+1),type:f.type,name:f.name})}
+    if(!files.length)continue;const {files:_f,...m}=b;out.push({...m,files});rows.push([b.y,bdate(b.d),b.n,cat(b.cat).n,b.amt?b.amt.toFixed(2).replace(".",","):"",files.map(f=>f.path).join(", ")])}
+  const q=s=>'"'+String(s??"").replace(/^[=+@\-]/,"'$&").replace(/"/g,'""')+'"';z.add(root+"/Liste.csv",te.encode("\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n")));z.add(root+"/moki-belege.json",te.encode(JSON.stringify({app:"haushalt-belege",version:1,saved:new Date().toISOString(),items:out})));
+  return {blob:z.done(),name:root+"-"+today()+".zip",n:out.length,miss}}
+async function bunzip(file){const z=await unzip(file),mn=z.names.find(n=>/(^|\/)moki-belege\.json$/.test(n)&&!/^__MACOSX/.test(n));const mu=mn&&await z.get(mn);if(!mu)throw new Error("zip");const j=JSON.parse(new TextDecoder().decode(mu));if(j.app!=="haushalt-belege"||!Array.isArray(j.items))throw new Error("zip");
+  const root=mn.slice(0,-"moki-belege.json".length);let n=0,same=0,bad=0;
+  for(const b of j.items){if(!isO(b)||!/^b[a-z0-9]{6,30}$/.test(b.id)||!isD(b.d)||!Number.isInteger(b.y)||!Array.isArray(b.files)){bad++;continue}
+    const cur=BEL.find(x=>x.id===b.id),up=isStr(b.updated)?b.updated:"";if(cur&&(cur.updated||"")>=up){same++;continue}
+    const fs=[];let ok=true;for(const f of b.files){const u=isO(f)&&isStr(f.path)&&BTYPES[f.type]?await z.get(root+f.path):null;if(!u){ok=false;break}fs.push({k:b.id+"/"+bid(),type:f.type,name:String(f.name||"Beleg").slice(0,120),size:u.length,buf:u.buffer})}if(!ok||!fs.length){bad++;continue}
+    await bstore({id:b.id,y:b.y,d:b.d,n:String(b.n||"").slice(0,120),amt:typeof b.amt==="number"&&b.amt>0?b.amt:null,cat:isStr(b.cat)?b.cat:"etc",item:isStr(b.item)?b.item:"",thumb:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.thumb||"")?b.thumb:"",created:isStr(b.created)?b.created:"",updated:up},fs);n++}
+  return {n,same,bad}}
+/* Angaben und Dateien in einem Schritt schreiben: entweder alles oder nichts. */
+async function bstore(meta,pages){const files=pages.map(({k,type,name,size})=>({k,type,name,size})),keep=new Set(files.map(f=>f.k)),old=(BEL.find(x=>x.id===meta.id)||{files:[]}).files,rec={...meta,files};
+  await btx("readwrite",(m,f)=>{old.forEach(o=>{if(!keep.has(o.k))f.delete(o.k)});pages.forEach(p=>{if(p.buf)f.put(p.buf,p.k)});m.put(rec)});BEL=[...BEL.filter(x=>x.id!==rec.id),rec]}
+async function bload(file){const say=t=>{const e=$("bzmsg");if(e)e.textContent=t;$("dmsg").textContent=t};say(T("Belege werden geladen …","영수증을 불러오는 중…"));let t;
+  try{const r=await bunzip(file);t=T(`${r.n} Belege geladen.`,`영수증 ${r.n}장을 불러왔어요.`)+(r.same?" "+T(`${r.same} waren schon da.`,`${r.same}장은 이미 있었어요.`):"")+(r.bad?" "+T(`${r.bad} konnten nicht gelesen werden.`,`${r.bad}장은 읽지 못했어요.`):"")}
+  catch(e){t=e&&e.name==="QuotaExceededError"?bquota(e):T("Diese Datei ist keine Belege-ZIP aus der App.","앱에서 만든 영수증 ZIP 파일이 아니에요.")}
+  await belLoad();render();renderBel();say(t)}
+
+$("byprev").addEventListener("click",()=>{RY--;RALL=false;RZIP=null;renderBel()});$("bynext").addEventListener("click",()=>{RY++;RALL=false;RZIP=null;renderBel()});
+$("belbtn").addEventListener("click",()=>{if(!editing)return;const a=belOf(editing.id);if(a.length)bopen(a[0].id);else{belNew(editing.id);RY=Number(RF.d.slice(0,4));go("belege")}});
+{const pg=$("belbody");
+pg.addEventListener("input",e=>{if(!RF)return;const i=e.target.id,v=e.target.value;if(i==="bn")RF.n=v;else if(i==="ba")RF.amt=parseAmt(v)});
+pg.addEventListener("change",async e=>{const i=e.target.id,v=e.target.value;
+  if(i==="bload"){const f=e.target.files[0];e.target.value="";if(f)bload(f);return}
+  if(!RF)return;
+  if(i==="bd"&&isD(v)){RF.d=v;RF.y=null;if(!items.some(x=>x.id===RF.item&&x.date.slice(0,7)===v.slice(0,7)))RF.item="";renderBel()}
+  else if(i==="by")RF.y=Number(v);else if(i==="bc"){RF.cat=v;renderBel()}
+  else if(i==="bi"){RF.item=v;const it=items.find(x=>x.id===v);if(it){RF.cat=it.cat;RF.amt=it.amount;RF.n=it.note||RF.n||cat(it.cat).n;if(!it.fixed&&it.date!==RF.d){RF.d=it.date}}renderBel()}
+  else if(i==="bfile"){const fl=[...e.target.files],me=RF;let err="";RBUSY=true;bmsg(T("Wird vorbereitet …","준비하는 중…"));for(const f of fl){try{const p=await bprep(f);if(RF!==me)break;p.k=null;RF.pages.push(p)}catch(x){err=x&&x.message==="big"?T("Die Datei ist zu groß (höchstens 25 MB).","파일이 너무 커요 (최대 25MB)."):T("Nur Fotos und PDF-Dateien gehen hier.","사진이나 PDF 파일만 넣을 수 있어요.")}}RBUSY=false;if(RF===me){renderBel();bmsg(err)}}});
+pg.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id==="bnew"){belNew();if(RY!==Number(RF.d.slice(0,4)))RF.y=RY;renderBel()}
+  else if(b.id==="bcancel"){RF=null;renderBel()}
+  else if(d.bpx!==undefined){const x=RF.pages.splice(Number(d.bpx),1)[0];if(!RF.pages.some(p=>p.thumb)&&x)RF.thumb="";renderBel()}
+  else if(d.bv)bopen(d.bv);
+  else if(d.bm){belNew(d.bm);renderBel();$("belbody").scrollIntoView({block:"start"})}
+  else if(b.id==="ball"){RALL=!RALL;renderBel()}
+  else if(b.id==="bsave"){if(RBUSY)return;if(!RF.pages.length){bmsg(T("Bitte zuerst ein Foto oder PDF wählen.","먼저 사진이나 PDF를 골라 주세요."));return}if(!RF.cat){bmsg(T("Bitte eine Kategorie wählen.","카테고리를 골라 주세요."));$("bc").focus();return}
+    b.disabled=true;const now=new Date().toISOString(),id=RF.id||bid(),r=RF;r.pages.forEach(p=>{if(!p.k)p.k=id+"/"+bid()});
+    try{await bstore({id,y:r.y||Number(r.d.slice(0,4)),d:r.d,n:r.n.trim(),amt:r.amt||null,cat:r.cat,item:r.item||"",thumb:r.pages[0].thumb||r.thumb||"",created:r.created||now,updated:now},r.pages);RY=r.y||Number(r.d.slice(0,4));RF=null;render();renderBel();bmsg(T("Beleg gespeichert.","영수증을 저장했어요."))}
+    catch(err){b.disabled=false;bmsg(bquota(err))}}
+  else if(b.id==="bdel"){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent=T("Wirklich löschen? Nochmal tippen","정말 지울까요? 한 번 더 누르세요");setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.textContent=T("Beleg löschen","영수증 삭제")}},4000);return}
+    const r=BEL.find(x=>x.id===RF.id);try{await btx("readwrite",(m,f)=>{r.files.forEach(o=>f.delete(o.k));m.delete(r.id)});BEL=BEL.filter(x=>x.id!==r.id);RF=null;render();renderBel();bmsg(T("Beleg gelöscht.","영수증을 지웠어요."))}catch(err){bmsg(T("Löschen fehlgeschlagen.","지우지 못했어요."))}}
+  else if(d.bz){const say=t=>{const m=$("bzmsg");if(m)m.textContent=t};
+    if(RZIP&&RZIP.w===d.bz){const r=await saveFile(RZIP.name,RZIP.blob,"application/zip");say(r==="cancel"?T("Nicht gespeichert. Tippe noch einmal und wähle „In Dateien sichern“.","아직 저장되지 않았어요. 다시 누르고 '파일에 저장'을 골라 주세요."):T("ZIP gesichert.","ZIP 파일을 내보냈어요."));return}
+    b.disabled=true;say(T("ZIP wird erstellt …","ZIP 파일을 만드는 중…"));
+    try{const z=await bzip(d.bz);const warn=z.miss?" "+T(`${z.miss} Dateien fehlten.`,`파일 ${z.miss}개는 찾지 못했어요.`):"";b.disabled=false;
+      /* iOS erlaubt das Teilen-Menü nur direkt nach einem Tippen, darum dort zwei Schritte. */
+      if(isIOS()&&navigator.canShare){RZIP={...z,w:d.bz};b.classList.replace("ghost","primary");b.textContent=T(`Jetzt sichern (${mb(z.blob.size)})`,`지금 저장하기 (${mb(z.blob.size)})`);say(T("Fertig. Noch einmal tippen und „In Dateien sichern“ wählen.","준비됐어요. 한 번 더 누르고 '파일에 저장'을 고르세요.")+warn)}
+      else{dl(z.name,z.blob,"application/zip");say(T(`ZIP mit ${z.n} Belegen gesichert.`,`영수증 ${z.n}장을 ZIP으로 저장했어요.`)+warn)}}
+    catch(err){b.disabled=false;say(T("Die ZIP konnte nicht erstellt werden.","ZIP 파일을 만들지 못했어요."))}}})}
+belLoad().then(()=>{render();if(curPage()==="belege")renderBel()});
 let started=false;try{started=localStorage.getItem("haushalt.started")==="1"}catch(e){}
 items=local.load();{let ch=false;items.forEach(x=>{if(x.cat==="nachteilback"){x.cat="unterback";x.type="exp";x.sub=x.sub||"Nachteilsausgleich";ch=true}});if(ch)local.save(items);try{for(const k of ["haushalt.rules","haushalt.vorlagen","haushalt.impdraft"]){const v=localStorage.getItem(k);if(v&&v.includes("nachteilback"))localStorage.setItem(k,v.replace(/"nachteilback"/g,'"unterback"'))}}catch(e){}}setTimeout(renderTpls,0);{const LSF="haushalt.formdraft";const F=["amount","note","sub"];const save=()=>{try{const o={};F.forEach(k=>o[k]=$(k).value);if(F.some(k=>o[k])&&!editing)localStorage.setItem(LSF,JSON.stringify(o));else localStorage.removeItem(LSF)}catch(e){}};F.forEach(k=>$(k).addEventListener("input",save));$("save").addEventListener("click",()=>setTimeout(save,500));try{const o=JSON.parse(localStorage.getItem(LSF)||"null");if(o)F.forEach(k=>{if(o[k])$(k).value=o[k]})}catch(e){}}setTimeout(()=>{try{const d=JSON.parse(localStorage.getItem(LSD)||"null");if(d&&d.imp&&d.imp.length&&!IMP.length){IMP=d.imp;renderImp(d.bank);const n=document.createElement("p");n.className="note";n.textContent="Dein angefangener Import ist noch da.";$("imp").prepend(n)}}catch(e){}},0);{let ch=false;items.forEach(x=>{if(x.cat==="house"&&!x.sub){const sb=guessSub("house",x.note);if(sb){x.sub=sb;ch=true}}});if(ch)local.save(items)}
 const FRESH=!started&&!items.length;if(FRESH)saveCF();
