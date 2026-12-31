@@ -68,7 +68,7 @@ input.t,select.t{width:100%;font:16px inherit;font-family:inherit;color:var(--in
 .rem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}.rem .fx{margin:0}.rr{display:flex;gap:8px}.rr>*{flex:1}.tm{max-width:9em}
 .mascot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:6px}.kn svg{width:72px;height:72px;display:block;animation:bob 2.4s ease-in-out infinite}
 .pet .pm .mk-n1,.pet .pm .mk-n2{animation-duration:2s}.filebtn{position:relative;overflow:hidden}.filebtn input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-[data-pg]{display:none}body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"],body[data-page="tagebuch"] [data-pg="tagebuch"],body[data-page="fix"] [data-pg="fix"],body[data-page="ziele"] [data-pg="ziele"],body[data-page="check"] [data-pg="check"],body[data-page="kategorien"] [data-pg="kategorien"],body[data-page="belege"] [data-pg="belege"]{display:block}
+[data-pg]{display:none}body[data-page="datenschutz"] [data-pg="datenschutz"],body[data-page="home"] [data-pg="home"],body[data-page="monat"] [data-pg="monat"],body[data-page="jahr"] [data-pg="jahr"],body[data-page="mehr"] [data-pg="mehr"],body[data-page="import"] [data-pg="import"],body[data-page="konten"] [data-pg="konten"],body[data-page="erinnerung"] [data-pg="erinnerung"],body[data-page="daten"] [data-pg="daten"],body[data-page="budget"] [data-pg="budget"],body[data-page="moki"] [data-pg="moki"],body[data-page="sprache"] [data-pg="sprache"],body[data-page="tagebuch"] [data-pg="tagebuch"],body[data-page="fix"] [data-pg="fix"],body[data-page="ziele"] [data-pg="ziele"],body[data-page="check"] [data-pg="check"],body[data-page="kategorien"] [data-pg="kategorien"],body[data-page="belege"] [data-pg="belege"]{display:block}
 main{grid-template-columns:minmax(0,1fr)!important;max-width:640px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}#entry{position:static!important}
 body:not([data-page="home"]):not([data-page="monat"]):not([data-page="jahr"]) :is(.monthnav,.hsum){display:none}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -196,6 +196,8 @@ textarea.t{font-family:inherit;font-size:16px;line-height:1.5;min-height:88px;ma
 @media(max-width:420px){.amt input{font-size:34px}}
 .stampok{display:none}
 .minplay{display:none}
+#zbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;max-width:520px;margin:0 auto;padding:14px 16px;border-radius:18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+#zbar p{margin:0 0 10px;font-size:.95rem;line-height:1.5}#zbar a{color:inherit;text-decoration:underline}#zbar div{display:flex;gap:10px}#zbar button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600}
 </style>
 <link rel="stylesheet" href="notebook.css" id="skincss" media="not all">
 <script>try{var sk=localStorage.getItem("haushalt.skin")||"notebook";if(sk==="notebook"||sk==="minimal"){var l=document.getElementById("skincss");if(sk==="minimal")l.href="minimal.css";l.media="all";document.documentElement.dataset.skin=sk;document.querySelector('meta[name=theme-color]').content=sk==="minimal"?"#ffffff":"#6b4a33"}}catch(e){}
@@ -298,7 +300,13 @@ window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#ea
         <a class="mi" href="#erinnerung"><span><b>Erinnerungen</b><small>Täglich, wöchentlich, monatlich im Kalender</small></span><i>›</i></a>
         <a class="mi" href="#daten"><span><b>Daten &amp; Backup</b><small>Sichern, laden, exportieren</small></span><i>›</i></a>
         <a class="mi" href="#sprache"><span><b>Sprache & Design · 언어</b><small>Koreanisch oder Deutsch · Design</small></span><i>›</i></a>
+        <a class="mi" href="#datenschutz"><span><b>Datenschutz</b><small>Was auf dem Gerät bleibt, was gezählt wird</small></span><i>›</i></a>
         <p class="note" style="text-align:center;margin-top:22px"><span>© 2026 Moki 가계부</span><br><span>Kopieren und Weitergeben nur mit Erlaubnis.</span></p>
+      </section>
+      <section class="pgsec" data-pg="datenschutz" aria-labelledby="dsh">
+        <a class="back" href="#mehr">‹ Mehr</a>
+        <h2 id="dsh">Datenschutz</h2>
+        <div id="dsbox"></div>
       </section>
       <section class="pgsec" data-pg="kategorien" aria-labelledby="kth">
         <a class="back" href="#mehr">‹ Mehr</a>
@@ -483,9 +491,9 @@ pp.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
  const q=t.dataset.bg?`[data-bg="${t.dataset.bg}"]`:t.dataset.acc?`[data-acc="${t.dataset.acc}"]`:".sw[aria-pressed=true]";pp.querySelectorAll(q).forEach(x=>{if(x.getAttribute("aria-pressed")==="true")x.classList.add("pop")})});
 draw()})();
 document.querySelectorAll("[data-lang]").forEach(b=>{if(b.dataset.lang===(window.HH_LANG||"ko"))b.classList.add("primary");b.addEventListener("click",()=>{try{localStorage.setItem("haushalt.lang",b.dataset.lang)}catch(e){}location.reload()})});
-const PAGES=["belege","fix","ziele","check","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch","kategorien"];
+const PAGES=["belege","fix","ziele","check","home","monat","jahr","mehr","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch","kategorien","datenschutz"];
 function curPage(){return document.body.dataset.page||"home"}
-function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["belege","fix","ziele","check","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch","kategorien"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(pg==="budget")setTimeout(renderBudgetForm,0);if(pg==="fix")setTimeout(renderFix,0);if(pg==="belege")setTimeout(()=>renderBel(),0);if(pg==="kategorien")setTimeout(()=>renderKat(),0);if(pg==="ziele")setTimeout(()=>renderZiele(),0);if(pg==="check")setTimeout(()=>renderCheck(),0);if(pg==="tagebuch")setTimeout(()=>{try{renderDiary()}catch(e){}},0);const mc=document.getElementById("mokic");if(mc&&pg!=="home")mc.classList.remove("on");if(!noScroll)scrollTo(0,0)}
+function go(pg,noScroll){if(!PAGES.includes(pg))pg="home";document.body.dataset.page=pg;const top=["belege","fix","ziele","check","import","konten","erinnerung","daten","budget","moki","sprache","tagebuch","kategorien","datenschutz"].includes(pg)?"mehr":pg;document.querySelectorAll(".tabbar a").forEach(a=>{if(a.dataset.tab===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(location.hash.slice(1)!==pg)history.replaceState(null,"","#"+pg);if(pg==="budget")setTimeout(renderBudgetForm,0);if(pg==="fix")setTimeout(renderFix,0);if(pg==="belege")setTimeout(()=>renderBel(),0);if(pg==="kategorien")setTimeout(()=>renderKat(),0);if(pg==="ziele")setTimeout(()=>renderZiele(),0);if(pg==="check")setTimeout(()=>renderCheck(),0);if(pg==="tagebuch")setTimeout(()=>{try{renderDiary()}catch(e){}},0);const mc=document.getElementById("mokic");if(mc&&pg!=="home")mc.classList.remove("on");if(!noScroll)scrollTo(0,0)}
 addEventListener("hashchange",()=>go(location.hash.slice(1)));
 go(location.hash.slice(1),true);
 let BEL=[],BELOK=true,BDBP=null,RY=new Date().getFullYear(),RF=null,RALL=false,RZIP=null,RURLS=[],RBUSY=false;
@@ -1486,6 +1494,27 @@ if(CFNEW&&!FRESH){const refs=k=>{try{return localStorage.getItem(k)||""}catch(e)
 if(!visId(selCat))selCat=firstCat(selType);renderChips();
 petBackfill();render();renderNudges();$("kn2").innerHTML=mokiNow();setTimeout(()=>{try{FRESH?welcome():mokiStart()}catch(e){}},400);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+/* Besuchszähler (GoatCounter, ohne Cookies). Zählt nur nach einem Ja auf diesem Gerät und nur in der echten App.
+   Gesendet wird immer dieselbe Adresse "/app": keine Einträge, Beträge, Seiten oder Kennungen. Leerer VCCODE = Zähler ganz aus.
+   localStorage haushalt.zaehl: "ja" | "nein", absichtlich nicht im Backup (gilt je Gerät). */
+const VCCODE="",VCWHO="",VCMAIL="";
+const LSVC="haushalt.zaehl",VCON=!!(VCCODE&&VCWHO&&VCMAIL)&&location.hostname==="heepark-apps.github.io";
+let VCLAST=0;const vcAns=()=>{try{return localStorage.getItem(LSVC)}catch(e){return "nein"}};
+function vcCount(){if(!VCON||vcAns()!=="ja"||Date.now()-VCLAST<288e5)return;const t=VCLAST;VCLAST=Date.now();
+  fetch("https://"+VCCODE+".goatcounter.com/count?p=/app",{mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"}).catch(()=>{VCLAST=t})}
+function vcSet(v){try{localStorage.setItem(LSVC,v)}catch(e){}const b=$("zbar");if(b)b.remove();renderDs();vcCount()}
+function vcAsk(){if(!VCON||vcAns()||$("zbar"))return;if($("mokio")||$("updbar")||curPage()==="datenschutz"){setTimeout(vcAsk,3000);return}
+  const d=document.createElement("div");d.id="zbar";d.setAttribute("role","region");d.setAttribute("aria-label",T("Besuche zählen","방문 수 세기"));
+  d.innerHTML=`<p>${T("Darf die App zählen, dass sie geöffnet wurde? Deine Einträge werden nie gesendet.","앱을 열었다는 것만 세어도 될까요? 기록한 내용은 절대 보내지 않아요.")} <a href="#datenschutz">${T("Mehr dazu","자세히")}</a></p><div><button type="button" data-z="nein">${T("Nein","아니요")}</button><button type="button" data-z="ja">${T("Ja, gern","네, 괜찮아요")}</button></div>`;
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(b)vcSet(b.dataset.z);else if(e.target.closest("a")){d.remove();setTimeout(vcAsk,3000)}});document.body.appendChild(d)}
+function renderDs(){const a=vcAns();
+  $("dsbox").innerHTML=`<p>${T("Deine Einträge, Beträge, Notizen und Belege bleiben nur auf diesem Gerät. Die App schickt sie an niemanden.","기록, 금액, 메모, 영수증은 이 기기에만 저장돼요. 앱은 이 내용을 어디에도 보내지 않아요.")}</p>`
+  +(VCON?`<h2 class="sub">${T("Besuche zählen","방문 수 세기")}</h2><p>${T("Nur wenn du zustimmst, meldet die App beim Öffnen „App geöffnet“ an den Zähldienst GoatCounter (Martin Tournoij, Irland; Server in Deutschland und Finnland). So sehen wir, ob die App genutzt wird, aber nicht von wem.","동의한 경우에만, 앱을 열 때 \"앱이 열림\"이라는 신호를 방문 수 서비스 GoatCounter(운영자 Martin Tournoij, 아일랜드 / 서버는 독일과 핀란드)로 보내요. 앱이 쓰이고 있는지만 알 수 있고, 누가 썼는지는 알 수 없어요.")}</p><p>${T("Technisch werden dabei IP-Adresse, Browser-Kennung und Sprache übertragen. GoatCounter speichert die IP-Adresse nach eigenen Angaben nicht, hält sie höchstens 8 Stunden im Arbeitsspeicher, um doppelte Besuche zu erkennen, und speichert nur Summen (z. B. Browser, Land). Cookies gibt es nicht.","이때 기술적으로 IP 주소, 브라우저 정보, 언어가 전달돼요. GoatCounter 안내에 따르면 IP 주소는 저장하지 않고, 중복 방문을 구분하려고 최대 8시간만 메모리에 두며, 합계(예: 브라우저, 국가)만 저장해요. 쿠키는 쓰지 않아요.")}</p><label class="note" style="display:flex;gap:10px;align-items:center;font-size:1rem"><input type="checkbox" id="zchk" ${a==="ja"?"checked":""}> ${T("Besuche auf diesem Gerät zählen","이 기기의 방문을 세어도 돼요")}</label><p class="note">${T("Freiwillig und jederzeit hier änderbar. Rechtsgrundlage: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).","선택 사항이고 언제든 여기서 바꿀 수 있어요. 법적 근거: 동의 (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).")}</p>`:"")
+  +`<h2 class="sub">${T("Laden der App","앱 불러오기")}</h2><p>${T("Die App liegt bei GitHub Pages (GitHub Inc., USA). Beim Laden erhält GitHub deine IP-Adresse und speichert sie aus Sicherheitsgründen. Grundlage: berechtigtes Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).","앱은 GitHub Pages(GitHub Inc., 미국)에 있어요. 앱을 불러올 때 GitHub가 IP 주소를 받아 보안 목적으로 저장해요. 근거: 안전한 운영을 위한 정당한 이익 (Art. 6 Abs. 1 lit. f DSGVO).")}</p>`
+  +(VCWHO&&VCMAIL?`<h2 class="sub">${T("Verantwortlich","책임자")}</h2><p>${esc(VCWHO)}<br>${esc(VCMAIL)}</p>`:"")
+  +`<h2 class="sub">${T("Deine Rechte","내 권리")}</h2><p>${T("Du kannst Auskunft, Löschung oder Einschränkung verlangen, widersprechen und dich bei einer Datenschutzbehörde beschweren, z. B. in Berlin.","열람, 삭제, 처리 제한을 요청하거나 이의를 제기할 수 있고, 베를린 등 개인정보 감독기관에 민원을 낼 수 있어요.")}</p>`;
+  const c=$("zchk");if(c)c.onchange=()=>vcSet(c.checked?"ja":"nein")}
+renderDs();vcCount();setTimeout(vcAsk,2500);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")vcCount()});
 function showUpd(){if($("updbar"))return;const d=document.createElement("div");d.id="updbar";d.setAttribute("role","status");d.innerHTML=`<span>Neue Version da.</span><button type="button" id="updgo">Aktualisieren</button><button type="button" id="updno" aria-label="Später">Später</button>`;document.body.appendChild(d);
   $("updgo").onclick=()=>{saveImpDraft();location.reload()};$("updno").onclick=()=>d.remove()}
 if("serviceWorker" in navigator&&location.protocol==="https:"){const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtl&&!reloaded){reloaded=true;showUpd();}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{});});}).catch(()=>{});}
