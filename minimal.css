@@ -151,7 +151,7 @@ input.t:focus,select.t:focus{border-color:var(--ink);outline:none}
 .tabbar svg{stroke-width:1.5}
 .tabbar a[aria-current="page"]{color:var(--pt);font-weight:600}
 #toast{border-radius:12px}
-textarea{border-radius:0;border:1px solid var(--line)}
+textarea,textarea.t{border-radius:0;border:1px solid var(--line)}
 
 /* play corner: background & accent picker (only shown in minimal) */
 :root[data-skin=minimal] .minplay{display:block}

@@ -11,7 +11,7 @@ var MRE="(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|Nove
 function mk(n){return MON[n]+"월"}
 var D={
 // Jahresziele
-"Jahresziele & Plan":"올해의 목표·계획","Ziele setzen und, wenn du magst, als Karte teilen":"목표를 세우고, 원하면 카드로 공유하기","Wochen-Check":"주간 성과 체크","Wie lief deine Woche? Eintragen, Budget und Sparen im Blick":"이번 주 기록, 예산, 저축을 목표와 비교하기","Vorherige Woche":"이전 주","Nächste Woche":"다음 주","Vorheriges Jahr":"이전 해","Nächstes Jahr":"다음 해",
+"Jahresziele & Plan":"올해의 목표·계획","Ziele setzen und, wenn du magst, als Karte teilen":"목표를 세우고, 원하면 카드로 공유하기","Wochen-Check":"주간 성과 체크","Woche ansehen, Gedanken notieren, Ziel für die nächste setzen":"소비습관 돌아보고 다음 주 목표 정하기","Vorherige Woche":"이전 주","Nächste Woche":"다음 주","Vorheriges Jahr":"이전 해","Nächstes Jahr":"다음 해",
 // Kategorien
 "Meine Kategorien":"내 카테고리","Auswählen, was du brauchst, und eigene anlegen":"필요한 항목을 고르고, 직접 만들기",
 "Kita & Schule":"어린이집·학교 (Kita)","Haustier":"반려동물","Studium & Sprachkurs":"학업·어학원","Auto":"자동차","Spenden":"기부 (Spenden)","Geld an die Familie":"가족에게 송금","Arbeitsmittel & Fachliteratur":"업무 용품·전문 서적 (Arbeitsmittel)","Kindergeld":"아동 수당 (Kindergeld)","Elterngeld":"부모 수당 (Elterngeld)","BAföG & Stipendium":"BAföG·장학금","Rente":"연금 (Rente)","Mieteinnahmen":"임대 수입 (Mieteinnahmen)",

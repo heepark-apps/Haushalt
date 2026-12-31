@@ -183,6 +183,7 @@ h2.sub{font-size:17px;margin:22px 0 8px;color:var(--sav)}
 #toast button{background:transparent;color:var(--bg);border:1.5px solid currentColor;border-radius:10px;min-height:40px;padding:0 12px;font:700 15px inherit;font-family:inherit;cursor:pointer}
 #status{font-size:13px;color:var(--mute);margin-top:12px}
 textarea{width:100%;min-height:120px;font:13px monospace;margin-top:10px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+textarea.t{font:16px/1.5 inherit;font-family:inherit;min-height:88px;margin-top:0;border-width:1.5px;border-radius:12px;padding:11px 12px;resize:vertical}
 @keyframes pop{from{transform:translateY(-6px);background:var(--paper)}to{transform:none}}
 .li.new{animation:pop .5s ease-out}
 @media(prefers-reduced-motion:reduce){.li.new{animation:none}}
@@ -277,7 +278,7 @@ window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#ea
       </section>
       <section class="pgsec menu" data-pg="mehr" aria-labelledby="mmh">
         <h2 id="mmh">Mehr</h2>
-        <a class="mi" href="#check"><span><b>Wochen-Check</b><small>Wie lief deine Woche? Eintragen, Budget und Sparen im Blick</small></span><i>›</i></a>
+        <a class="mi" href="#check"><span><b>Wochen-Check</b><small>Woche ansehen, Gedanken notieren, Ziel für die nächste setzen</small></span><i>›</i></a>
         <a class="mi" href="#ziele"><span><b>Jahresziele &amp; Plan</b><small>Ziele setzen und, wenn du magst, als Karte teilen</small></span><i>›</i></a>
         <a class="mi" href="#kategorien"><span><b>Meine Kategorien</b><small>Auswählen, was du brauchst, und eigene anlegen</small></span><i>›</i></a>
         <a class="mi" href="#fix"><span><b>Fixposten</b><small>Miete, Versicherungen, Abos: alles, was jeden Monat kommt</small></span><i>›</i></a>
@@ -1110,7 +1111,7 @@ function einstIn(e){let n=0;if(!isO(e))return 0;EK.forEach(k=>{if(!Object.hasOwn
 const dmsg=t=>{$("msg").textContent=t;$("dmsg").textContent=t};
 try{const t=sessionStorage.getItem("haushalt.restored");if(t){sessionStorage.removeItem("haushalt.restored");$("dmsg").textContent=t}}catch(e){}
 $("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:4,saved:new Date().toISOString(),items,diary:DY,ziele:ZI,check:CK,cats:CF,einst:einstOut()},null,1),"application/json");dmsg(T("Backup gespeichert, mit allen Einträgen und Einstellungen. Am besten in iCloud Drive oder Dateien ablegen.","백업을 저장했어요. 기록과 설정이 모두 들어 있어요. iCloud Drive나 파일 앱에 보관해 두세요."))});
-$("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};const cb=j.cats&&typeof j.cats==="object"?cfNorm(j.cats):null;if(!a.length&&!dy.length&&!Object.keys(zb).length&&!cb&&!(isO(j.einst)&&Object.keys(j.einst).length))throw 0;if(cb){const own=new Map([...CF.own,...cb.own].map(c=>[c.id,c]));CF={leg:CF.leg||cb.leg,on:[...new Set([...CF.on,...cb.on])],off:cb.off,own:[...own.values()]};saveCF();applyOwn()}else if(a.length)adoptCats(a);if(!visId(selCat))selCat=firstCat(selType);renderChips();try{localStorage.setItem("haushalt.started","1")}catch(e){}if(j.check&&j.check.w&&typeof j.check.w==="object"){CK={share:{...CK.share,...j.check.share},w:{...CK.w,...j.check.w}};saveCK()}ZI={...ZI,...zb};saveZI();
+$("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};const cb=j.cats&&typeof j.cats==="object"?cfNorm(j.cats):null;if(!a.length&&!dy.length&&!Object.keys(zb).length&&!cb&&!(j.check&&isO(j.check.w)&&Object.keys(j.check.w).length)&&!(isO(j.einst)&&Object.keys(j.einst).length))throw 0;if(cb){const own=new Map([...CF.own,...cb.own].map(c=>[c.id,c]));CF={leg:CF.leg||cb.leg,on:[...new Set([...CF.on,...cb.on])],off:cb.off,own:[...own.values()]};saveCF();applyOwn()}else if(a.length)adoptCats(a);if(!visId(selCat))selCat=firstCat(selType);renderChips();try{localStorage.setItem("haushalt.started","1")}catch(e){}if(j.check&&j.check.w&&typeof j.check.w==="object"){CK={share:{...CK.share,...j.check.share},w:{...CK.w,...j.check.w}};saveCK()}ZI={...ZI,...zb};saveZI();
   if(a.length){const m=new Map(items.map(x=>[x.id,x]));a.forEach(x=>m.set(String(x.id),x));items=[...m.values()];local.save(items)}if(dy.length){const m=new Map(DY.map(x=>[x.id,x]));dy.forEach(x=>m.set(String(x.id),x));DY=[...m.values()];saveDY()}render();const done=dy.length?T((a.length?a.length+" Einträge und ":"")+dy.length+" Tagebuch-Einträge aus dem Backup geladen.",(a.length?"기록 "+a.length+"개와 ":"")+"일기 "+dy.length+"개를 백업에서 불러왔어요."):T(a.length+" Einträge aus dem Backup geladen.","백업에서 "+a.length+"건을 불러왔어요.");let en=0,bad=false;try{en=einstIn(j.einst)}catch(err){bad=true}
   if(bad)dmsg(done+" "+T("Die Einstellungen konnten nicht vollständig gespeichert werden.","설정은 일부 저장하지 못했어요."));
   else if(en){try{sessionStorage.setItem("haushalt.restored",done+" "+T("Einstellungen und Moki sind auch wieder da.","설정과 모키도 그대로 돌아왔어요."))}catch(err){}saveImpDraft();location.reload()}
@@ -1191,12 +1192,13 @@ pg.addEventListener("click",async e=>{const c=e.target.closest(".chip");if(c){co
   if(e.target.id==="zgo"){if(!ZBLOB){$("zmsg").textContent=T("Die Karte wird noch gezeichnet. Bitte gleich nochmal tippen.","카드를 그리는 중이에요. 잠시 후 다시 눌러 주세요.");return}
     shareCard(ZBLOB,T(`ziele-${ZY}.png`,`가계부-목표-${ZY}.png`),$("zmsg"))}})}
 if(curPage()==="ziele")setTimeout(renderZiele,0);
-/* Wochen-Check (localStorage haushalt.check: {share, w:{Montag:{good,next,done}}}). Zahlen kommen aus dem eigenen Haushaltsbuch, verglichen mit den Jahreszielen. */
+/* Wochen-Check (localStorage haushalt.check: {share, w:{Montag:{habit,good,hard,next,done}}}). habit und hard sind persönlich: nur auf der Karte, wenn selbst angekreuzt. Zahlen kommen aus dem eigenen Haushaltsbuch, verglichen mit den Jahreszielen. */
 const LSCK="haushalt.check";let CK={};try{CK=JSON.parse(localStorage.getItem(LSCK)||"{}")||{}}catch(e){}if(typeof CK!=="object"||Array.isArray(CK))CK={};CK.share=CK.share||{};CK.w=CK.w||{};
 function saveCK(){try{localStorage.setItem(LSCK,JSON.stringify(CK))}catch(e){}}
 let CKW=wkStart(today()),CKBLOB=null,CKURL="",CKSEQ=0,CKT=null;
-const CKSHARE=()=>[["nick",T("Spitzname","별명")],["days",T("Eingetragene Tage","기록한 날")],["bud",T("Budget in %","예산 (%)")],["rate",T("Sparquote in %","저축률 (%)")],["good",T("Gut gelaufen","잘한 것")],["next",T("Nächste Woche","다음 주에 해 볼 것")]];
-const ckw=w=>({good:"",next:"",done:false,...(CK.w[w]||{})});
+const CKSHARE=()=>[["nick",T("Spitzname","별명")],["days",T("Eingetragene Tage","기록한 날")],["bud",T("Budget in %","예산 (%)")],["rate",T("Sparquote in %","저축률 (%)")],["good",T("Gut gelaufen","잘한 것")],["next",T("Ziel für nächste Woche","다음 주 목표")],["habit",T("Ausgabeverhalten (persönlich)","소비습관 메모 (개인적인 글)")],["hard",T("Was schwer war (persönlich)","어려웠던 점 (개인적인 글)")]];
+const ckon=k=>k==="habit"||k==="hard"?CK.share[k]===true:CK.share[k]!==false;
+const ckw=w=>({habit:"",good:"",hard:"",next:"",done:false,...(CK.w[w]||{})});
 function setCkw(o){CK.w[CKW]={...ckw(CKW),...o};saveCK();queueCkcard()}
 function ckData(){const t=today(),end=addD(CKW,6),ref=end<t?end:t,y=+ref.slice(0,4),z=ziel(y),mk=ref.slice(0,7),real=items.filter(x=>!x.demo);
   const days=[...Array(7)].map((_,i)=>addD(CKW,i)),n=days.filter(d=>MK.days.includes(d)).length,goal=z.days?Math.max(1,Math.round(z.days*7/30.4)):0;
@@ -1210,7 +1212,7 @@ function renderCheck(){const d=ckData(),pw=addD(CKW,-7),prev=ckw(pw),w=ckw(CKW),
   const bar=(l,v,r,sub)=>`<div class="zp"><div><span>${l}</span><b class="num">${v}</b></div><div class="bbar"><div style="width:${Math.min(100,Math.max(2,r*100))}%"></div></div>${sub?`<small>${sub}</small>`:""}</div>`;
   const say=d.goal&&d.n>=d.goal?T("Wochenziel geschafft! Ich bin stolz auf dich.","일주일 목표를 채웠어! 정말 잘했어."):d.n?T(`${d.n}× dabei gewesen. Jeder Tag zählt!`,`${d.n}일이나 기록했네. 하루하루가 다 소중해!`):d.cur?T("Die Woche ist noch offen. Fangen wir zusammen an?","이번 주는 아직 시작이야. 같이 해 볼까?"):T("Eine Pause ist auch okay. Schön, dass du da bist.","쉬어 가는 주도 괜찮아. 다시 와 줘서 반가워.");
   let h=`<div class="cksay">${mokiSVG({mood:d.n?"cheer":"happy",acc:MK.acc,lv:3})}<p>${say}</p></div>`;
-  if(prev.next)h+=`<label class="fx"><input type="checkbox" id="ck-done"${w.done?" checked":""}><span>${T("Vorsatz der letzten Woche","지난주에 정한 것")}: <b>${esc(prev.next)}</b></span></label>`;
+  if(prev.next)h+=`<label class="fx"><input type="checkbox" id="ck-done"${w.done?" checked":""}><span>${T("Ziel der letzten Woche","지난주 목표")}: <b>${esc(prev.next)}</b></span></label>`;
   h+=`<h3 class="l">${T("Eintragen","기록")}</h3><div class="ckd">${d.days.map((x,i)=>{const on=MK.days.includes(x);return `<div class="${on?"on":""}${x===d.t?" now":""}"><i aria-label="${on?T("eingetragen","기록함"):T("offen","기록 없음")}">${on?"✓":""}</i><span>${CKWD()[i]}</span></div>`}).join("")}</div><p class="note" style="margin-top:0">${T(`${d.n} von 7 Tagen`,`7일 중 ${d.n}일`)}${d.goal?T(` · Ziel: etwa ${d.goal} pro Woche (${d.z.days} im Monat)`,` · 목표: 일주일에 ${d.goal}일쯤 (한 달 ${d.z.days}일)`):""}</p>`;
   h+=`<h3 class="l">${T("Budget und Sparen","예산과 저축")}</h3>`;
   h+=d.budget?bar(T("Monatsbudget genutzt","이번 달 예산 사용").replace("이번 달",+d.mk.slice(5)+"월"),d.budget.pct+" %",d.budget.pct/100,T(`Vom Monat sind ${d.budget.time} % vorbei.`,`한 달의 ${d.budget.time} %가 지났어요.`)+(d.budget.pct>100?T(" Kein Stress, nächster Monat ist ein neuer Anfang."," 괜찮아요, 다음 달에 새로 시작하면 돼요."):"")):`<p class="note" style="margin-top:0">${T('Noch kein Budget. <a href="#budget">Budget festlegen</a>','아직 정한 예산이 없어요. <a href="#budget">예산 정하기</a>')}</p>`;
@@ -1219,24 +1221,30 @@ function renderCheck(){const d=ckData(),pw=addD(CKW,-7),prev=ckw(pw),w=ckw(CKW),
   if(!ZI[d.y])h+=`<a class="btn ghost" href="#ziele" style="display:grid;place-items:center;text-decoration:none;margin-top:14px">${T("Ziele festlegen","목표 세우기")}</a>`;
   $("ckbody").innerHTML=h;
   const inp=(id,l,v,ph)=>`<label class="l" for="${id}">${l}</label><input class="t" id="${id}" autocomplete="off" maxlength="60" value="${esc(v)}" placeholder="${ph}">`;
-  $("ckform").innerHTML=`<h2 class="sub" style="color:var(--ink)">${T("Für das Treffen","모임에서 나눌 이야기")}</h2>`+inp("ck-good",T("Eine Sache, die gut lief","이번 주에 잘한 것 하나"),w.good,T("z. B. Dreimal selbst gekocht","예: 세 번 집에서 요리했어요"))+inp("ck-next",T("Eine Sache für nächste Woche","다음 주에 해 볼 것 하나"),w.next,T("z. B. Einkaufszettel schreiben","예: 장보기 목록 쓰기"))
-  +`<h3 class="l">${T("Auf der Karte zeigen","카드에 보여 줄 것")}</h3><p class="note" style="margin-top:0">${T("Beträge stehen nie auf dieser Karte. Die App verschickt nichts von selbst.","이 카드에는 금액이 나오지 않아요. 앱이 스스로 보내는 것은 없어요.")}</p>`+CKSHARE().map(([k,l])=>`<label class="fx" style="margin-top:4px"><input type="checkbox" data-cs="${k}"${CK.share[k]!==false?" checked":""}><span>${l}</span></label>`).join("")
+  const area=(id,l,v,ph)=>`<label class="l" for="${id}">${l}</label><textarea class="t" id="${id}" rows="3" maxlength="300" placeholder="${ph}">${esc(v)}</textarea>`;
+  $("ckform").innerHTML=`<h2 class="sub" style="color:var(--ink)">${T("Rückblick auf die Woche","이번 주 돌아보기")}</h2><p class="note" style="margin-top:0">${T("Alles ist freiwillig. Wird automatisch gespeichert und bleibt auf diesem Gerät.","원하는 것만 채워도 괜찮아요. 자동으로 저장되고 이 기기에만 남아요.")}</p>`
+  +area("ck-habit",T("Wie habe ich diese Woche Geld ausgegeben?","이번 주 나의 소비습관은 어땠나요?"),w.habit,T("z. B. Unter der Woche wenig, am Wochenende viel auswärts gegessen","예: 평일엔 아꼈는데 주말에 외식이 많았어요"))
+  +inp("ck-good",T("Eine Sache, die gut lief","이번 주에 잘한 것 하나"),w.good,T("z. B. Dreimal selbst gekocht","예: 세 번 집에서 요리했어요"))
+  +area("ck-hard",T("Was war schwierig?","무엇이 어려웠나요?"),w.hard,T("z. B. Müde nach der Arbeit, da habe ich oft bestellt","예: 퇴근하고 피곤해서 자꾸 배달을 시켰어요"))
+  +`<h2 class="sub" style="color:var(--ink)">${T("Ziel für nächste Woche","다음 주 목표")}</h2>`+inp("ck-next",T("Ein kleines Ziel, das ich schaffen kann","해낼 수 있는 작은 목표 하나"),w.next,T("z. B. Höchstens einmal Essen bestellen","예: 배달은 한 번만 시키기"))
+  +`<h3 class="l">${T("Auf der Karte zeigen","카드에 보여 줄 것")}</h3><p class="note" style="margin-top:0">${T("Beträge stehen nie auf dieser Karte. Die App verschickt nichts von selbst.","이 카드에는 금액이 나오지 않아요. 앱이 스스로 보내는 것은 없어요.")}</p>`+CKSHARE().map(([k,l])=>`<label class="fx" style="margin-top:4px"><input type="checkbox" data-cs="${k}"${ckon(k)?" checked":""}><span>${l}</span></label>`).join("")
   +`<img class="zcard" id="ckimg" alt="${T("Vorschau der Karte","공유 카드 미리보기")}"><button type="button" class="btn primary" id="ckgo">${T("Karte teilen","카드 공유하기")}</button><p class="note" id="ckmsg" role="status"></p>`;
   drawCkcard()}
 const CKWD=()=>KO?["월","화","수","목","금","토","일"]:["Mo","Di","Mi","Do","Fr","Sa","So"];
 function queueCkcard(){CKBLOB=null;clearTimeout(CKT);CKT=setTimeout(drawCkcard,350)}
-async function drawCkcard(){clearTimeout(CKT);const seq=++CKSEQ;CKBLOB=null;const d=ckData(),w=ckw(CKW),on=k=>CK.share[k]!==false,rows=[],prev=ckw(addD(CKW,-7));
+async function drawCkcard(){clearTimeout(CKT);const seq=++CKSEQ;CKBLOB=null;const d=ckData(),w=ckw(CKW),on=ckon,rows=[],prev=ckw(addD(CKW,-7));
   if(on("days"))rows.push([T("Eintragen","기록"),T(`${d.n} von 7 Tagen`,`7일 중 ${d.n}일`)+(d.goal?T(` (Ziel ${d.goal})`,` (목표 ${d.goal}일)`):"")]);
   if(on("bud")&&d.budget)rows.push([T("Budget","예산"),T(`${d.budget.pct} % genutzt`,`${d.budget.pct} % 사용`)+T(` (Monat: ${d.budget.time} %)`,` (한 달의 ${d.budget.time} % 지남)`)]);
   if(on("rate")&&d.rate!==null)rows.push([T("Sparquote","저축률"),d.rate+" %"+(d.z.rate?T(` (Ziel ${d.z.rate} %)`,` (목표 ${d.z.rate} %)`):"")]);
   if(on("next")&&prev.next&&w.done)rows.push([T("Geschafft","해냈어요"),prev.next]);
   if(on("good")&&w.good.trim())rows.push([T("Gut gelaufen","잘한 것"),w.good.trim()]);
-  if(on("next")&&w.next.trim())rows.push([T("Als Nächstes","다음 주"),w.next.trim()]);
+  for(const [k,l] of [["habit",T("Ausgaben","소비습관")],["hard",T("Schwierig","어려웠던 점")]])if(on(k)&&w[k].trim())rows.push([l,w[k].trim()]);
+  if(on("next")&&w.next.trim())rows.push([T("Nächstes Ziel","다음 주 목표"),w.next.trim()]);
   const b=await cardPng({title:T("Mein Wochen-Check","나의 주간 체크"),nick:[on("nick")?d.z.nick.trim():"",$("cklabel").textContent].filter(Boolean).join(" · "),dots:on("days")?d.days.map((x,i)=>[CKWD()[i],MK.days.includes(x)]):[],rows});
   if(seq!==CKSEQ||!b)return;CKBLOB=b;const im=$("ckimg");if(im){if(CKURL)URL.revokeObjectURL(CKURL);CKURL=URL.createObjectURL(b);im.src=CKURL}}
 $("ckprev").addEventListener("click",()=>{CKW=addD(CKW,-7);renderCheck()});$("cknext").addEventListener("click",()=>{CKW=addD(CKW,7);renderCheck()});
 {const pg=document.querySelector('[data-pg="check"]');
-pg.addEventListener("input",e=>{const t=e.target;if(t.id==="ck-good")setCkw({good:t.value});else if(t.id==="ck-next")setCkw({next:t.value});else if(t.id==="ck-done")setCkw({done:t.checked});else if(t.dataset.cs){CK.share[t.dataset.cs]=t.checked;saveCK();queueCkcard()}});
+pg.addEventListener("input",e=>{const t=e.target;if(["ck-habit","ck-good","ck-hard","ck-next"].includes(t.id))setCkw({[t.id.slice(3)]:t.value});else if(t.id==="ck-done")setCkw({done:t.checked});else if(t.dataset.cs){CK.share[t.dataset.cs]=t.checked;saveCK();queueCkcard()}});
 pg.addEventListener("click",e=>{if(e.target.id!=="ckgo")return;if(CKBLOB)shareCard(CKBLOB,T(`wochen-check-${CKW}.png`,`주간-체크-${CKW}.png`),$("ckmsg"));else $("ckmsg").textContent=T("Die Karte wird noch gezeichnet. Bitte gleich nochmal tippen.","카드를 그리는 중이에요. 잠시 후 다시 눌러 주세요.")})}
 if(curPage()==="check")setTimeout(renderCheck,0);
 // ---- boot

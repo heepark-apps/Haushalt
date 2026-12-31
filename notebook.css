@@ -58,7 +58,7 @@ h2.sub{font-family:var(--pen);font-weight:400;font-size:25px}
 .amt{border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;padding:4px 2px}
 .amt input,.amt span{font-family:var(--type);font-weight:400}
 label.l{font-family:var(--hand);font-size:17px;color:var(--mute)}
-input.t,select.t{font-family:var(--hand);font-size:19px;border:0;border-bottom:1.5px dashed #b9a98f;border-radius:0;background:transparent;padding:8px 2px}
+input.t,select.t,textarea.t{font-family:var(--hand);font-size:19px;border:0;border-bottom:1.5px dashed #b9a98f;border-radius:0;background:transparent;padding:8px 2px}
 .chip{font-family:var(--hand);font-size:17px;background:transparent;border:1.5px solid #cdbfa8;border-radius:16px 10px 14px 9px}
 .chip i{font-family:var(--hand);font-size:14px}
 .chip[aria-pressed=true]{background:linear-gradient(transparent 40%,color-mix(in srgb,var(--c) 35%,transparent) 40% 88%,transparent 88%);border-color:var(--ink);border-width:2px}
