@@ -7,3 +7,7 @@ Beim ersten Start wählt jede Person aus, welche Zusatzkategorien passen. Unter 
 Alle Einträge werden nur im Browser des Geräts gespeichert (localStorage). Nichts wird an einen Server gesendet. Für Sicherungen: "Backup speichern" / "Backup laden".
 
 Auf dem iPhone: Seite in Safari öffnen → Teilen → "Zum Home-Bildschirm".
+
+## Urheberrecht · 저작권
+
+© 2026 Moki 가계부. Alle Rechte vorbehalten. Kopieren, Verändern und Weitergeben nur mit Erlaubnis. · 허락 없이 복사·수정·배포할 수 없습니다. Einzelheiten und Lizenzen der fremden Teile (PDF.js, Schriften): [LICENSE](LICENSE).

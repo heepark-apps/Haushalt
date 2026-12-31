@@ -1,0 +1,21 @@
+Copyright (c) 2026 Moki 가계부. Alle Rechte vorbehalten. / All rights reserved.
+
+DE: Code, Texte, Gestaltung und die Figur Moki dürfen ohne vorherige Erlaubnis
+nicht kopiert, verändert, weitergegeben oder veröffentlicht werden. Die App
+selbst darf privat unter ihrer offiziellen Adresse benutzt werden.
+Gesetzlich erlaubte Nutzungen und die Rechte, die die GitHub-Nutzungsbedingungen
+anderen GitHub-Nutzern einräumen (Ansehen und Forken auf GitHub), bleiben unberührt.
+
+KO: 코드, 글, 디자인, 모키 캐릭터를 허락 없이 복사, 수정, 배포, 공개할 수
+없습니다. 앱은 공식 주소에서 개인적으로 사용할 수 있습니다.
+
+EN: The code, texts, design and the character Moki may not be copied, modified,
+distributed or published without prior permission. The app itself may be used
+privately at its official address. Uses permitted by law, and the rights GitHub's
+Terms of Service give other GitHub users (viewing and forking on GitHub), are
+not affected.
+
+Third-party parts are NOT covered by this notice and keep their own licences:
+- lib/pdf.min.js, lib/pdf.worker.min.js: PDF.js, Apache License 2.0 (lib/PDFJS-LICENSE)
+- fonts/: Gaegu and Nanum Pen Script, SIL Open Font License 1.1;
+  Special Elite, Apache License 2.0

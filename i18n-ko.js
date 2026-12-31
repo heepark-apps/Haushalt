@@ -1,3 +1,4 @@
+/* © 2026 Moki 가계부. Alle Rechte vorbehalten. 허락 없이 복사·배포 금지. Siehe LICENSE. */
 /* Übersetzung der Oberfläche ins Koreanische (Standard). Deutsch: in "Mehr → Sprache" umschalten. */
 (function(){
 var LANG="ko";try{LANG=localStorage.getItem("haushalt.lang")||"ko"}catch(e){}
@@ -93,7 +94,7 @@ var D={
 "Meine eigenen Konten (für Umbuchungen)":"내 계좌 (계좌 간 이체 구분용)","z. B. dein Name, IBAN-Ende 1234":"예: 내 이름, IBAN 끝자리 1234",
 "Geld zwischen deinen eigenen Konten (z. B. N26 → Trade Republic) ist keine Einnahme und keine Ausgabe. Solche Buchungen werden als „Umbuchung“ erkannt und nicht gezählt. Mehrere Angaben mit Komma trennen. Bleibt nur auf diesem Gerät.":"내 계좌끼리 옮긴 돈 (예: N26 → Trade Republic)은 수입도 지출도 아니에요. 이런 거래는 „Umbuchung“으로 알아보고 계산하지 않아요. 여러 개는 쉼표로 구분하세요. 이 기기에만 저장돼요.",
 "Wenn du beim Import eine Kategorie änderst, merkt sich die App das für diesen Namen und ordnet ihn beim nächsten Mal genauso zu.":"가져오기 때 카테고리를 바꾸면, 앱이 그 이름을 기억해서 다음부터 똑같이 분류해요.",
-"Alle Einträge liegen nur auf diesem Handy. Speichere ab und zu ein Backup, z. B. in iCloud Drive.":"모든 기록은 이 폰에만 있어요. 가끔 iCloud Drive 같은 곳에 백업해 두세요.","Backup speichern":"백업 저장","Backup laden":"백업 불러오기","Als CSV exportieren":"CSV로 내보내기","Backup gespeichert. Am besten in iCloud Drive oder Dateien ablegen.":"백업을 저장했어요. iCloud Drive나 파일 앱에 두면 좋아요.","Diese Datei ist kein gültiges Backup.":"올바른 백업 파일이 아니에요.",
+"Kopieren und Weitergeben nur mit Erlaubnis.":"허락 없이 복사·배포할 수 없어요.","Alle Einträge liegen nur auf diesem Handy. Speichere ab und zu ein Backup, z. B. in iCloud Drive.":"모든 기록은 이 폰에만 있어요. 가끔 iCloud Drive 같은 곳에 백업해 두세요.","Backup speichern":"백업 저장","Backup laden":"백업 불러오기","Als CSV exportieren":"CSV로 내보내기","Backup gespeichert. Am besten in iCloud Drive oder Dateien ablegen.":"백업을 저장했어요. iCloud Drive나 파일 앱에 두면 좋아요.","Diese Datei ist kein gültiges Backup.":"올바른 백업 파일이 아니에요.",
 "Neue Version da.":"새 버전이 있어요.","Aktualisieren":"업데이트","Später":"나중에",
 // Moki
 "Deine eigenen Einträge, Woche für Woche. Sie bleiben nur auf diesem Handy und kommen mit ins Backup.":"내가 쓴 기록을 한 주씩 모아 봐요. 이 휴대폰에만 저장되고 백업에도 함께 들어가요.","Deine Einträge als Wochenkalender":"주간 달력으로 보는 내 기록","Begrüßung, Bewegung, Ton & Vibration":"인사, 움직임, 소리·진동","Tagebuch":"일기","Deine Antworten an Moki":"모키에게 한 답장 모아 보기","Deine Antworten an Moki. Sie bleiben nur auf diesem Handy und kommen mit ins Backup.":"모키에게 한 답장이 일기처럼 쌓여요. 이 휴대폰에만 저장되고 백업에도 함께 들어가요.","Bewegung":"움직임","Wie viel sich Moki zwischendurch bewegt.":"쉬는 동안 모키가 얼마나 움직일지 골라요.","Ruhig":"차분하게","Normal":"보통","Lebhaft":"활발하게",
