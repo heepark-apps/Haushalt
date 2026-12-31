@@ -397,6 +397,7 @@ window.MINBG={weiss:["#ffffff"],sand:["#f5efe6"],salbei:["#ecf1ea"],himmel:["#ea
         <h2 id="dh">Daten &amp; Backup</h2>
         <p class="note" style="margin-top:0">Alle Einträge liegen nur auf diesem Handy. Speichere ab und zu ein Backup, z. B. in iCloud Drive.</p>
       <div class="tools"><button class="btn ghost" id="backup" type="button">Backup speichern</button><label class="btn ghost filebtn" id="restorel" style="display:inline-grid;place-items:center">Backup laden<input type="file" id="restore" accept=".json,application/json"></label><button class="btn ghost" id="clrdemo" type="button" hidden></button><button class="btn ghost" id="csv" type="button">Als CSV exportieren</button></div>
+      <p class="note" id="ioshint" hidden>iPhone und iPad: Tippe auf „Backup speichern“ und wähle im Menü „In Dateien sichern“, nicht eine andere App. Mit „Backup laden“ holst du die Datei zurück.</p>
       <p class="note" id="dmsg" role="status"></p>
       <textarea id="csvbox" hidden readonly aria-label="CSV"></textarea>
       </section>
@@ -697,12 +698,20 @@ $("prev").addEventListener("click",()=>{view=view.m===1?{y:view.y-1,m:12}:{y:vie
 $("next").addEventListener("click",()=>{view=view.m===12?{y:view.y+1,m:1}:{y:view.y,m:view.m+1};render()});
 
 function dl(name,data,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:type+";charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+/* iPhone/iPad: die installierte App zeigt einen Download nur als Text an. Dort öffnet sich das Teilen-Menü ("In Dateien sichern"), sonst normaler Download.
+   Nur files übergeben: mit title/text legt iOS eine zweite Textdatei an. Ergebnis: "shared", "cancel" oder "dl". */
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+async function saveFile(name,data,type){
+  if(isIOS()&&navigator.canShare){try{const f=new File([data],name,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return "shared"}}catch(err){if(err.name==="AbortError"||err.name==="InvalidStateError")return "cancel"}}
+  dl(name,data,type);return "dl"}
+$("ioshint").hidden=!(isIOS()&&navigator.canShare);
+const savedMsg=(r,ok)=>dmsg(r==="shared"?T("Datei weitergegeben. Mit „In Dateien sichern“ liegt sie jetzt in der Dateien-App.","파일을 내보냈어요. '파일에 저장'을 골랐다면 파일 앱에 들어 있어요."):r==="cancel"?T("Nicht gespeichert. Tippe noch einmal und wähle „In Dateien sichern“.","아직 저장되지 않았어요. 다시 누르고 '파일에 저장'을 골라 주세요."):ok);
 // ---- CSV export
 $("csv").addEventListener("click",async()=>{
   const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
   const rows=[["Datum","Art","Beschreibung","Kategorie","Betrag EUR","Zahlungsart"]].concat([...items].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>{const [y,m,d]=x.date.split("-");return [d+"."+m+"."+y,{sav:"Sparen",inc:"Einnahme",exp:"Ausgabe"}[typ(x)],x.note,cat(x.cat).n,String(((cat(x.cat).neg?-1:1)*x.amount).toFixed(2)).replace(".",","),x.pay]}));
   const csv="﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n");
-  dl("haushalt-"+today()+".csv",csv,"text/csv");
+  savedMsg(await saveFile("haushalt-"+today()+".csv",csv,"text/csv"),T("CSV-Datei exportiert.","CSV 파일로 내보냈어요."));
 });
 
 // ---- CSV import (N26, Trade Republic, PayPal, other banks)
@@ -1110,7 +1119,7 @@ const EIN={
 function einstIn(e){let n=0;if(!isO(e))return 0;EK.forEach(k=>{if(!Object.hasOwn(e,k))return;const v=EIN[k](e[k],lsGet(k));if(v===null)return;localStorage.setItem("haushalt."+k,ERAW.includes(k)?v:JSON.stringify(v));n++});return n}
 const dmsg=t=>{$("msg").textContent=t;$("dmsg").textContent=t};
 try{const t=sessionStorage.getItem("haushalt.restored");if(t){sessionStorage.removeItem("haushalt.restored");$("dmsg").textContent=t}}catch(e){}
-$("backup").addEventListener("click",()=>{dl("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:4,saved:new Date().toISOString(),items,diary:DY,ziele:ZI,check:CK,cats:CF,einst:einstOut()},null,1),"application/json");dmsg(T("Backup gespeichert, mit allen Einträgen und Einstellungen. Am besten in iCloud Drive oder Dateien ablegen.","백업을 저장했어요. 기록과 설정이 모두 들어 있어요. iCloud Drive나 파일 앱에 보관해 두세요."))});
+$("backup").addEventListener("click",async()=>{savedMsg(await saveFile("haushalt-backup-"+today()+".json",JSON.stringify({app:"haushalt",version:4,saved:new Date().toISOString(),items,diary:DY,ziele:ZI,check:CK,cats:CF,einst:einstOut()},null,1),"application/json"),T("Backup gespeichert, mit allen Einträgen und Einstellungen. Am besten in iCloud Drive oder Dateien ablegen.","백업을 저장했어요. 기록과 설정이 모두 들어 있어요. iCloud Drive나 파일 앱에 보관해 두세요."))});
 $("restore").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const a=(Array.isArray(j)?j:j.items||[]).filter(x=>x&&x.id&&x.date&&typeof x.amount==="number");const dy=(Array.isArray(j.diary)?j.diary:[]).filter(x=>x&&x.id&&x.d&&typeof x.a==="string");const zb=j.ziele&&typeof j.ziele==="object"&&!Array.isArray(j.ziele)?Object.fromEntries(Object.entries(j.ziele).filter(([k,v])=>/^\d{4}$/.test(k)&&v&&typeof v==="object")):{};const cb=j.cats&&typeof j.cats==="object"?cfNorm(j.cats):null;if(!a.length&&!dy.length&&!Object.keys(zb).length&&!cb&&!(j.check&&isO(j.check.w)&&Object.keys(j.check.w).length)&&!(isO(j.einst)&&Object.keys(j.einst).length))throw 0;if(cb){const own=new Map([...CF.own,...cb.own].map(c=>[c.id,c]));CF={leg:CF.leg||cb.leg,on:[...new Set([...CF.on,...cb.on])],off:cb.off,own:[...own.values()]};saveCF();applyOwn()}else if(a.length)adoptCats(a);if(!visId(selCat))selCat=firstCat(selType);renderChips();try{localStorage.setItem("haushalt.started","1")}catch(e){}if(j.check&&j.check.w&&typeof j.check.w==="object"){CK={share:{...CK.share,...j.check.share},w:{...CK.w,...j.check.w}};saveCK()}ZI={...ZI,...zb};saveZI();
   if(a.length){const m=new Map(items.map(x=>[x.id,x]));a.forEach(x=>m.set(String(x.id),x));items=[...m.values()];local.save(items)}if(dy.length){const m=new Map(DY.map(x=>[x.id,x]));dy.forEach(x=>m.set(String(x.id),x));DY=[...m.values()];saveDY()}render();const done=dy.length?T((a.length?a.length+" Einträge und ":"")+dy.length+" Tagebuch-Einträge aus dem Backup geladen.",(a.length?"기록 "+a.length+"개와 ":"")+"일기 "+dy.length+"개를 백업에서 불러왔어요."):T(a.length+" Einträge aus dem Backup geladen.","백업에서 "+a.length+"건을 불러왔어요.");let en=0,bad=false;try{en=einstIn(j.einst)}catch(err){bad=true}
   if(bad)dmsg(done+" "+T("Die Einstellungen konnten nicht vollständig gespeichert werden.","설정은 일부 저장하지 못했어요."));
