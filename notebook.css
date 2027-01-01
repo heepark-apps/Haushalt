@@ -128,5 +128,5 @@ input.t,select.t,textarea.t{font-family:var(--hand);font-size:19px;border:0;bord
 .sr>span,.sr small,.sw3 button,.more,.petmore,.mg,.menu .mi b,.fold>summary b,.fold>summary small{font-family:var(--hand)}
 .sr{border-color:#d8c77a!important}.sr>span{font-size:19px;padding-top:0}.sr small,.fold>summary small,.shr em{font-size:16px}.sr b,#donut .dc b{font-family:var(--type);font-weight:400}
 .sw3 button,.mg,.more,.petmore{font-size:16px}.fold>summary b,.menu .mi b{font-size:19px}.fm>summary b,.hp>summary b{font-size:17px}
-#donut path{opacity:.8}#donut .dc small{font-family:var(--hand);font-size:16px}
+#donut .sl{opacity:.85}#donut .dc small{font-family:var(--hand);font-size:16px}
 .shr .cat,.more{grid-template-columns:minmax(0,1fr) 2.6em auto;column-gap:6px}.shr .cat{font-size:17px}.shr .num{min-width:4.6em}
