@@ -10,6 +10,8 @@ var WD={Mo:"월",Di:"화",Mi:"수",Do:"목",Fr:"금",Sa:"토",So:"일"};
 var MRE="(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)";
 function mk(n){return MON[n]+"월"}
 var D={
+// Übersicht
+"Nach Kategorie":"카테고리별 비중","Datum, Zahlung, Fix":"날짜·결제·고정","Hilfe":"도움말","Ansicht":"보기","Diagramm":"그래프","Einnahmen & Sparen im Detail":"수입·저축 내역","Alle Einträge nach Tag":"날짜별 모든 기록","Moki-Tipps, Kategorien, Rekorde":"팁·카테고리·기록","Elster, EÜR":"Elster·EÜR","Erfassen":"기록하기","Planen & zurückblicken":"계획하고 돌아보기","Einstellungen":"설정",
 // Jahresziele
 "Jahresziele & Plan":"올해의 목표·계획","Ziele setzen und, wenn du magst, als Karte teilen":"목표를 세우고, 원하면 카드로 공유하기","Wochen-Check":"주간 성과 체크","Woche ansehen, Gedanken notieren, Ziel für die nächste setzen":"소비습관 돌아보고 다음 주 목표 정하기","Vorherige Woche":"이전 주","Nächste Woche":"다음 주","Vorheriges Jahr":"이전 해","Nächstes Jahr":"다음 해",
 // Belege

@@ -122,3 +122,11 @@ input.t,select.t,textarea.t{font-family:var(--hand);font-size:19px;border:0;bord
 .tabbar a{font-family:var(--hand);font-size:15px;color:#6e5a43}
 .tabbar a[aria-current="page"]{color:var(--stamp);background:var(--bg);border-radius:0 0 10px 10px;margin-top:-6px;box-shadow:0 3px 4px rgba(0,0,0,.15)}
 #toast{font-family:var(--hand)}
+
+/* overview card, folds */
+.sum{background:#fff6b8;border-radius:2px;box-shadow:0 6px 10px -5px rgba(60,40,0,.4)}
+.sr>span,.sr small,.sw3 button,.more,.petmore,.mg,.menu .mi b,.fold>summary b,.fold>summary small{font-family:var(--hand)}
+.sr{border-color:#d8c77a!important}.sr>span{font-size:19px;padding-top:0}.sr small,.fold>summary small,.shr em{font-size:16px}.sr b,#donut .dc b{font-family:var(--type);font-weight:400}
+.sw3 button,.mg,.more,.petmore{font-size:16px}.fold>summary b,.menu .mi b{font-size:19px}.fm>summary b,.hp>summary b{font-size:17px}
+#donut path{opacity:.8}#donut .dc small{font-family:var(--hand);font-size:16px}
+.shr .cat,.more{grid-template-columns:minmax(0,1fr) 2.6em auto;column-gap:6px}.shr .cat{font-size:17px}.shr .num{min-width:4.6em}

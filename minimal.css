@@ -164,3 +164,10 @@ textarea,textarea.t{border-radius:0;border:1px solid var(--line)}textarea.t{back
 @keyframes mpop{40%{transform:scale(1.18)}}
 .sw.pop{animation:mpop .35s ease}
 @media(prefers-reduced-motion:reduce){.sw.pop{animation:none}}
+
+/* overview card, folds */
+.sum{background:transparent;border:1px solid var(--line);border-radius:16px}
+.sr>span{font-size:14px}.sr b{font-size:21px;font-weight:500;letter-spacing:-.01em}.sr.last b{font-size:25px}.sr small{font-size:12px}
+.sw3 button[aria-pressed=true]{background:var(--pt);color:var(--ptink)}.sw3 button{font-weight:500}
+.fold>summary b,.menu .mi b{font-size:15px;font-weight:500}.shr .num{font-weight:500}.petmore{color:var(--mute)}
+.pet:not(.open){padding:0 0 10px}
